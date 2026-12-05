@@ -107,12 +107,24 @@ describe('tool rules', () => {
   });
 
   it.each([
-    [{ category: 'patent', ids: ['US1'], by: 'name' }, '`patent` accepts no `by`'],
+    [{ category: 'patent', ids: ['US1'], by: 'name' }, '`by: "name"` is not valid for `patent`. Allowed: auto, id.'],
     [{ category: 'person', ids: ['a'], by: 'domain' }, 'a person has no domain'],
     [{ category: 'company', ids: ['a'], by: 'id' }, 'Allowed: auto, domain, li_url, name.'],
   ])('lookup refuses before sending (%#)', async (args, message) => {
     const { tools, sent } = toolset([lookupOk([])]);
     expect(messageOf(await tools.run('sprouts_entity_lookup', args))).toContain(message);
+    expect(sent).toHaveLength(0);
+  });
+
+  it.each(['id', 'auto'])('send a patent lookup no `by`, even when it says %s: its ids are record ids', async (by) => {
+    const { tools, sent } = toolset([lookupOk([])]);
+    await tools.run('sprouts_entity_lookup', { category: 'patent', ids: ['d1_x'], by });
+    expect(sent[0]?.body).toEqual({ ids: ['d1_x'] });
+  });
+
+  it('refuse a document search under the application\'s baseline filters', async () => {
+    const { tools, sent } = toolset([searchOk()], { baselineFilters: { industry: { include: ['software'] } } });
+    expect(messageOf(await tools.run('sprouts_search', { category: 'news_article', query: 'battery' }))).toContain('cannot apply the company and person constraints');
     expect(sent).toHaveLength(0);
   });
 

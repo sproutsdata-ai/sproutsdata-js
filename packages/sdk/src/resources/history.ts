@@ -11,7 +11,7 @@ export class History extends Resource {
   /**
    * One page of calls, newest first. Each row's `credits_charged` is a decimal string
    * (`"0.500"`) or `null` when the call was not metered; `latency_ms` and `request` may be
-   * `null`. A row's `id` is a digit string, which `retrieve` takes as is.
+   * `null`. A row's `id` is a digit string, or a Tools run's `run_...` id; `retrieve` takes either as is.
    */
   async list(params: HistoryParams = {}, options?: RequestOptions): Promise<W.HistoryPage> {
     return this.json('historyList', { query: historyQuery(params) }, options);

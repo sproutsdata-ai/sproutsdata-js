@@ -9,7 +9,7 @@ import { EFFORT_NAMES } from '../../src/requests/effort.js';
 import { canAfford } from '../../src/resources/helpers.js';
 import { History } from '../../src/resources/history.js';
 import { Search } from '../../src/resources/search.js';
-import type { HistoryParams, QuoteIn, VoteParams } from '../../src/types/index.js';
+import type { CreditsOut, HistoryParams, QuoteIn, VoteParams } from '../../src/types/index.js';
 import { assertValidRequest, recorded, recordedBody, respond } from '../support/answers.js';
 import { collect, rig } from '../support/rig.js';
 
@@ -46,6 +46,14 @@ describe('history', () => {
     await history.list({ action_type: 'dsp.search.fast', from: new Date(Date.UTC(2026, 10, 1)), to: '2026-11-11T00:00:00Z' });
     await expect(history.list({ action_type: ['a', 'b'] } as unknown as HistoryParams)).rejects.toThrow('action_type takes one action');
     expect(r.query()).toEqual({ action_type: 'dsp.search.fast', from: '2026-11-01T00:00:00.000Z', to: '2026-11-11T00:00:00Z' });
+    expect(r.sent).toHaveLength(1);
+  });
+
+  it('H3: action_type is at most 32 characters; an empty one is no filter, as the API reads it', async () => {
+    const r = rig([recorded('history_list', 'recent')]);
+    const history = new History(r.transport);
+    await expect(history.list({ action_type: 'x'.repeat(33) })).rejects.toThrow('action_type must be at most 32 characters');
+    await history.list({ action_type: '' });
     expect(r.sent).toHaveLength(1);
   });
 
@@ -136,13 +144,28 @@ describe('feedback', () => {
 describe('credits', () => {
   it('K1: the balance, and canAfford on available', async () => {
     // An agent run holds 17.
-    const held = { ...recordedBody<object>('credits_retrieve', 'balance'), balance: 919.215, reserved: 17, available: 902.215 };
+    const wallet = (available: number, reserved = 0) => ({ balance: available + reserved, reserved, available });
+    const wallets = { global: wallet(902.215, 17), free_platform: wallet(0), free_marketplace: wallet(0) };
+    const held = { ...recordedBody<object>('credits_retrieve', 'balance'), balance: 919.215, reserved: 17, available: 902.215, wallets };
     const r = rig([respond('credits_retrieve', 200, held)]);
     const balance = await new Credits(r.transport).retrieve();
     expect([balance.balance, balance.reserved, balance.available, balance.debt]).toEqual([919.215, 17, 902.215, 0]);
     expect([balance.status, balance.has_paid, balance.stale]).toEqual(['active', false, false]);
     expect(canAfford(balance, 902.215)).toBe(true);
     expect(canAfford(balance, 910)).toBe(false);
+  });
+
+  it('K1: canAfford counts only the wallets the work may spend', () => {
+    const wallet = (available: number) => ({ balance: available, reserved: 0, available });
+    const base = recordedBody<CreditsOut>('credits_retrieve', 'balance');
+    // 10 bought, 5 free for the platform's calls, 100 free for Tools runs only.
+    const balance: CreditsOut = { ...base, balance: 115, reserved: 0, available: 115, wallets: { global: wallet(10), free_platform: wallet(5), free_marketplace: wallet(100) } };
+    expect(canAfford(balance, 15)).toBe(true);
+    expect(canAfford(balance, 16)).toBe(false); // the marketplace's free credits do not pay for a search
+    expect(canAfford(balance, 110, 'tools')).toBe(true);
+    expect(canAfford(balance, 111, 'tools')).toBe(false);
+    const { wallets: _wallets, ...before } = balance; // an answer from before the wallets
+    expect(canAfford(before as CreditsOut, 115)).toBe(true);
   });
 
   it('K4: a quote sends what was set and reads the price', async () => {

@@ -45,6 +45,7 @@ function literalFields(route) {
     const parts = [`style: '${paging.style}'`, `items: '${paging.items}'`];
     if (paging.cursor_in !== undefined) parts.push(`cursorIn: '${paging.cursor_in}'`);
     if (paging.binds_limit === true) parts.push('bindsLimit: true');
+    if (paging.depth_capped === true) parts.push('depthCapped: true');
     if (paging.open_ended === true) parts.push('openEnded: true');
     fields.push(`paging: { ${parts.join(', ')} }`);
   }
@@ -76,6 +77,8 @@ export function renderOperations(routes, ir) {
     "  readonly cursorIn?: 'body' | 'query';",
     '  /** The cursor is bound to `limit` too: the page size must not change between pages. */',
     '  readonly bindsLimit?: true;',
+    '  /** The cursor carries its offset, and the API pages no further than 10,000 rows (`pagination.depth_exceeded`). */',
+    '  readonly depthCapped?: true;',
     '  /** The rows may still be growing: every page carries a cursor to read on from later, so a walk goes on only while `has_more` is true (an agent run\'s results while it runs). */',
     '  readonly openEnded?: true;',
     '}',

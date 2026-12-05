@@ -345,7 +345,7 @@ The credits answer has a new shape, and `credits.usage()` is gone.
 | 0.0.1 | Now |
 |---|---|
 | `credits.retrieve()` returning `platform`, `scope`, `allocated`, `shared`, `spendable`, `as_of` | `credits.retrieve()` returning `balance`, `reserved`, `available`, `debt`, `status`, `has_paid`, `rate_card`, `stale` |
-| `spendable` | `available` (the balance, less what is reserved and any debt); `canAfford(balance, n)` compares with it |
+| `spendable` | `available` (the balance, less what is reserved and any debt), the total of the three `wallets`; `canAfford(balance, n)` compares with what the platform's calls may spend (`free_platform` and `global`), `canAfford(balance, n, 'tools')` with what a Tools run may (`free_marketplace` and `global`) |
 | `allocated.expires_at` | No equivalent: credits have no fixed expiry |
 | `credits.usage({ granularity, from, to })` (this key's spend) | `credits.transactions()` / `iterTransactions()` for the ledger; `history.list()` and `history.metrics()` for calls and daily totals |
 

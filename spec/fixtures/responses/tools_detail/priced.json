@@ -91,6 +91,7 @@
     },
     "mode": "async",
     "name": "Amazon product details",
+    "not_runnable_reason": null,
     "output_schema": {
       "additionalProperties": false,
       "properties": {
@@ -222,8 +223,10 @@
       "charged": true,
       "credits": 3.0,
       "max_credits": 3.0,
-      "record_block": 10
+      "record_block": 10,
+      "source": "admin"
     },
+    "runnable": true,
     "status": "enabled",
     "summary": "Live details of one Amazon product, fetched from its product page.",
     "tags": [

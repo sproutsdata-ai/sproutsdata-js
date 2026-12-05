@@ -61,11 +61,20 @@ describe('request', () => {
 
   it('takes a key the API takes, and refuses any other before sending', () => {
     for (const good of ['k', 'x'.repeat(120), 'nightly-2026-11-28', 'job:7.retry_1', 'sdk-0f']) {
-      expect(buildHeaders(enrichmentCreate, FIXTURE_KEY, {}, { idempotencyKey: good }, false)['Idempotency-Key']).toBe(good);
+      expect(buildHeaders(search, FIXTURE_KEY, {}, { idempotencyKey: good }, false)['Idempotency-Key']).toBe(good);
     }
     // Non-ASCII could not even be written into a header: the error is the SDK's, not fetch's.
     for (const bad of ['', 'x'.repeat(121), 'line\nbreak', 'two words', 'a/b', 'caf\u00e9', 'k\u2028', 'key\n', 7]) {
-      expect(() => buildHeaders(enrichmentCreate, FIXTURE_KEY, {}, { idempotencyKey: bad as string }, false)).toThrow(/1 to 120 letters/);
+      expect(() => buildHeaders(search, FIXTURE_KEY, {}, { idempotencyKey: bad as string }, false)).toThrow(/1 to 120 letters/);
+    }
+  });
+
+  it('takes any printable key of up to 255 characters where the API stores it as given (enrichment, feedback)', () => {
+    for (const good of ['k', 'x'.repeat(255), 'two words', 'a/b', '{0f8fad5b-d9cb-469f-a165-70867728950e}']) {
+      expect(buildHeaders(enrichmentCreate, FIXTURE_KEY, {}, { idempotencyKey: good }, false)['Idempotency-Key']).toBe(good);
+    }
+    for (const bad of ['', '   ', ' k', 'x'.repeat(256), 'line\nbreak', 'caf\u00e9', 7]) {
+      expect(() => buildHeaders(enrichmentCreate, FIXTURE_KEY, {}, { idempotencyKey: bad as string }, false)).toThrow(/1 to 255 printable ASCII/);
     }
   });
 

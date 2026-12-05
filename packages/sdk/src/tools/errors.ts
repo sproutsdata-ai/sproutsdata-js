@@ -29,6 +29,8 @@ export type ErrorResult = ToolError;
 
 const RETRYABLE_CONCEPTS: ReadonlySet<string> = new Set(SHAPING.retryable_concepts);
 const MAY_HAVE_RUN_CONCEPTS: ReadonlySet<string> = new Set(SHAPING.may_have_run_concepts);
+/** Codes answered in the tool's own words, not the server's: never retryable, no `retry_after` (a spent free allowance). */
+const OWN_MESSAGE_CODES: Readonly<Record<string, string>> = SHAPING.own_message_codes;
 
 interface ErrorFields {
   readonly retryable?: boolean;
@@ -121,6 +123,9 @@ function fromStatus(failure: StatusFailure): ErrorResult {
   if (failure.concept === 'gateway') {
     return error(code, text('errors', 'gateway_no_answer', { status }), { requestId: failure.requestId ?? null });
   }
+  // Its Retry-After and next step say to wait until midnight; a model is told what happened instead.
+  const own = failure.code === undefined ? undefined : OWN_MESSAGE_CODES[failure.code];
+  if (own !== undefined) return error(code, text('errors', own), { requestId: failure.requestId ?? null });
   return error(code, statusMessage(failure), {
     retryable: failure.concept !== undefined && RETRYABLE_CONCEPTS.has(failure.concept),
     retryAfter: failure.retryAfter ?? null,

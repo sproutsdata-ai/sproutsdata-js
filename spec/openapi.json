@@ -1821,7 +1821,7 @@
             "type": "number"
           },
           "balance": {
-            "description": "Credits in the wallet (negative while in debt).",
+            "description": "Credits in all three wallets (negative while in debt).",
             "title": "Balance",
             "type": "number"
           },
@@ -1852,9 +1852,13 @@
             "type": "boolean"
           },
           "status": {
-            "description": "`active`, or `frozen` by Sprouts staff.",
+            "description": "`active`, or `frozen` by SproutsData staff.",
             "title": "Status",
             "type": "string"
+          },
+          "wallets": {
+            "$ref": "#/components/schemas/WalletsOut",
+            "description": "Each wallet; the figures above are their totals."
           }
         },
         "required": [
@@ -1864,7 +1868,8 @@
           "debt",
           "status",
           "has_paid",
-          "rate_card"
+          "rate_card",
+          "wallets"
         ],
         "title": "CreditsOut",
         "type": "object"
@@ -5707,7 +5712,7 @@
           },
           "re_enrich": {
             "default": false,
-            "description": "Look up values that are already known. Off (the default), a value already found for the same LinkedIn profile or Sprouts record comes back at no charge. Rows sent with only a name and company are looked up, and charged, each time: send `linkedin_url` or `person_id` to get repeats free.",
+            "description": "Look up values that are already known. Off (the default), a value already found for the same LinkedIn profile or SproutsData record comes back at no charge. Rows sent with only a name and company are looked up, and charged, each time: send `linkedin_url` or `person_id` to get repeats free.",
             "title": "Re Enrich",
             "type": "boolean"
           },
@@ -6366,7 +6371,7 @@
           },
           "re_enrich": {
             "default": false,
-            "description": "Look up values that are already known. Off (the default), a value already found for the same LinkedIn profile or Sprouts record comes back at no charge. Rows sent with only a name and company are looked up, and charged, each time: send `linkedin_url` or `person_id` to get repeats free.",
+            "description": "Look up values that are already known. Off (the default), a value already found for the same LinkedIn profile or SproutsData record comes back at no charge. Rows sent with only a name and company are looked up, and charged, each time: send `linkedin_url` or `person_id` to get repeats free.",
             "title": "Re Enrich",
             "type": "boolean"
           },
@@ -7683,7 +7688,7 @@
                 "type": "null"
               }
             ],
-            "description": "The Sprouts company the applicant is: a domain finds patents filed under any of that company's legal names."
+            "description": "The SproutsData company the applicant is: a domain finds patents filed under any of that company's legal names."
           },
           "classification_codes": {
             "anyOf": [
@@ -10521,6 +10526,17 @@
             ],
             "title": "Error Code"
           },
+          "error_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Reason"
+          },
           "id": {
             "title": "Id",
             "type": "string"
@@ -10839,7 +10855,7 @@
             "description": "How hard the run works: `quick`, `basic`, `standard`, `detailed` or `maximum`, or `auto` to let it choose. The earlier names (`minimal`, `low`, `medium`, `high`, `xhigh`) are still accepted."
           },
           "enrichments": {
-            "description": "Optional. Columns to fill beside those the question asks for, by name. Each is read from Sprouts data first and the web last; a column no source supports comes back null with a reason, never invented.",
+            "description": "Optional. Columns to fill beside those the question asks for, by name. Each is read from SproutsData first and the web last; a column no source supports comes back null with a reason, never invented.",
             "items": {
               "type": "string"
             },
@@ -11143,6 +11159,17 @@
               }
             ],
             "title": "Error Code"
+          },
+          "error_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Reason"
           },
           "id": {
             "title": "Id",
@@ -13464,6 +13491,53 @@
         "title": "VoteView",
         "type": "object"
       },
+      "WalletCreditsOut": {
+        "properties": {
+          "available": {
+            "description": "What no work in progress holds.",
+            "title": "Available",
+            "type": "number"
+          },
+          "balance": {
+            "description": "Credits in this wallet (global's is negative in debt).",
+            "title": "Balance",
+            "type": "number"
+          },
+          "reserved": {
+            "description": "Held from it for work in progress.",
+            "title": "Reserved",
+            "type": "number"
+          }
+        },
+        "required": [
+          "balance",
+          "reserved",
+          "available"
+        ],
+        "title": "WalletCreditsOut",
+        "type": "object"
+      },
+      "WalletsOut": {
+        "description": "The workspace's three wallets. Search, lookups, enrichment, org charts, relationships and\nagent runs spend free platform credits first, then global; Tools spend free marketplace\ncredits first, then global. Bought credits are global.",
+        "properties": {
+          "free_marketplace": {
+            "$ref": "#/components/schemas/WalletCreditsOut"
+          },
+          "free_platform": {
+            "$ref": "#/components/schemas/WalletCreditsOut"
+          },
+          "global": {
+            "$ref": "#/components/schemas/WalletCreditsOut"
+          }
+        },
+        "required": [
+          "global",
+          "free_platform",
+          "free_marketplace"
+        ],
+        "title": "WalletsOut",
+        "type": "object"
+      },
       "dsp__features__org_chart__responses__Coverage": {
         "description": "How many of the company's people the index holds, against its own employee count. `low`\nwhen it holds under 2% of 500 or more employees, or another record of the page holds more\nthan twice as many: the chart then shows a sliver of the company.",
         "properties": {
@@ -13639,7 +13713,7 @@
     }
   },
   "info": {
-    "title": "Sprouts Data API"
+    "title": "SproutsData API"
   },
   "openapi": "3.1.0",
   "paths": {
@@ -19803,7 +19877,7 @@
     },
     "/v1/search": {
       "post": {
-        "description": "Search one category of the Sprouts corpus, named by `category`: companies and\npeople, or a document corpus (patents, research papers, ...). Each category has its own\n`filters` and `sort` fields; the body's schema lists them per category.\n\n`mode` decides how `query` is read; `resolved_search` says what it was understood to\nmean. Page with `next_cursor`, sending the same body each time.",
+        "description": "Search one category of the SproutsData corpus, named by `category`: companies and\npeople, or a document corpus (patents, research papers, ...). Each category has its own\n`filters` and `sort` fields; the body's schema lists them per category.\n\n`mode` decides how `query` is read; `resolved_search` says what it was understood to\nmean. Page with `next_cursor`, sending the same body each time.",
         "operationId": "search",
         "parameters": [
           {

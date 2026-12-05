@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 — Unreleased
+## 0.1.0 — 2026-12-05
 
 The SDK realigned to the new Sprouts Data Platform API. **Breaking** for
 code written against the published `0.0.1`: [MIGRATION.md](MIGRATION.md) shows
@@ -134,6 +134,38 @@ every changed call with its replacement.
 
 ### Changed because the API changed
 
+- **Synced to the shared spec at sproutsdata-py `1b3cab1`** (the API at its 2026-12-05
+  release):
+  - `credits.retrieve()` returns `wallets`: `global` (bought credits), `free_platform`
+    and `free_marketplace`, each with `balance`, `reserved` and `available`; the
+    top-level figures are their totals. `canAfford(credits, n)` now compares `n` with
+    what the platform's calls may spend (free platform and global credits), and
+    `canAfford(credits, n, 'tools')` with what a Tools run may (free marketplace and
+    global): free marketplace credits never pay for a search, nor free platform ones
+    for a Tools run.
+  - `credits.free_daily_cap` (429): a workspace that has never bought credits has
+    spent its daily free allowance for an action. A `RateLimitError`, thrown at once
+    and never retried (its `Retry-After` is the next UTC midnight); `extra` carries
+    `action`, `daily_cap_credits`, `used_credits` and `resets_at`.
+  - Usage-history rows carry `error_reason`, one short sentence on why a call failed.
+  - Every Tools catalog entry and quote carries `runnable` and `not_runnable_reason`
+    (`not_priced`, `unavailable` or `null`), and `price.source` (`admin` or `catalog`).
+  - `lists.iterItems` counts the rows under `results`, where the API pages them: a
+    walk with `maxResults` stopped counting before, so it fetched, and on this billed
+    route paid for, rows it never yielded.
+  - A Tools run start's `Idempotency-Key` is optional, as the API treats it (the SDK
+    still always sends one).
+  - Tools: the lookup tool takes `by` `id` or `auto` for patents, trends and academic
+    reports (sent as no `by`) and `auto` for the named document categories (the
+    default stays `id`); a document search under the application's baseline filters
+    is refused before sending (`documents_conflict_with_application`); `sort` takes at
+    least one clause and an anchor's `value` at most 512 characters.
+  - Tools: `credits.free_daily_cap` is answered in the tool's own words (the free
+    daily allowance is used up and resets at 00:00 UTC, the next day), with
+    `retryable: false` and no `retry_after`, so a model is never told to wait or call
+    again. A `job_opening` search may name only `include_domains` or
+    `exclude_domains`, with no `query` or `filters`, as the API takes it.
+
 The API changed these after the rest of this release was written; the SDK follows it.
 
 - **A key that is not valid answers `auth.invalid_key`** (401, `AuthenticationError`):
@@ -210,8 +242,38 @@ The API changed these after the rest of this release was written; the SDK follow
   LinkedIn profile or Sprouts record. A row sent with only a name and a company is
   looked up, and charged, each time.
 
+### Fixed
+
+- **Local checks no longer refuse what the API accepts.** A person lookup refuses
+  `by` `li_url` or `id` only when a `{ name, company }` value names an employer, as
+  the API does (`{ name }` alone, or an empty `company`, is sent). Lengths are
+  counted in characters, as the API counts them, so an emoji counts once in a
+  `query`, a keyword or any other bounded text. A domain is blank only as the API
+  reads it (U+FEFF is not whitespace there; U+001C to U+001F are).
+- **A `funding_rounds` round that names nothing is refused locally**, with the
+  API's words: each round needs a stage, a date, `down_round` or investors.
+- **Walks past 10,000 rows where the API allows it.** The 10,000-row paging limit is
+  the search cursor's, so it now applies only to the operations that use it (search,
+  similar, the entity lookups, agent runs, relationships, the org chart). A list's
+  items (a list holds up to 50,000), the credit ledger, the usage history, feedback,
+  enrichment jobs and Tools runs page on until their last row instead of throwing
+  `PaginationDepthExceededError`.
+- **The Idempotency-Key each route takes.** Enrichment jobs and lookups and
+  `feedback.create` store the key as given, so they take any printable key of 1 to
+  255 characters (a UUID in braces, a key with spaces); the billed reads and Tools
+  runs keep the 1 to 120 letters, digits or `._:-` their billing needs.
+- `history.list` takes an empty `action_type`, which the API reads as no filter.
+- Docs: a lookup that continued as an enrichment job is listed by
+  `enrichment.list`; a usage-history row of a Tools run has its `run_...` id; the
+  document lookups' default `by` is `auto` (ids when every value is a `d1_...` id).
+
 ### Added
 
+- **`exports.download(jobId, { asFile: true })`**: a finished export's file as an `ExportFile`, with
+  what the export headers say about it (`rows`, `skipped`, `fieldTier`,
+  `creditsCharged`), as `searchExport` and `lists.export` answer at once. A header that is
+  missing or unreadable is `undefined`, never an error. Without `asFile`, `download` still
+  returns the CSV text alone.
 - **The Tools API (`client.tools`).** A catalog of ready-made data tools, each run by its id
   (`<area>/<name>`) with its own input: `categories`, `groups`, `group`, `list`, `retrieve`
   (its `input_schema`, `output_schema` and price) and `quote`, all free; and

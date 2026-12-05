@@ -13,6 +13,7 @@ export type ErrorCode =
   | "auth.unavailable"
   | "auth.workspace_required"
   | "company.not_found"
+  | "credits.free_daily_cap"
   | "credits.idempotency_key_reused"
   | "credits.insufficient"
   | "credits.no_card_on_file"
@@ -167,6 +168,15 @@ export const ERROR_CODES: Readonly<Record<ErrorCode, CodeInfo>> = {
    */
   "company.not_found": { status: 404, concept: "not_found" },
   /**
+   * A workspace that has never bought credits has spent its daily allowance of
+   * free credits for this action (search, look-alikes, lookups, relationships,
+   * org charts, enrichment or a Tools run). Nothing was charged and the answer
+   * is withheld. `extra` carries `action`, `daily_cap_credits`, `used_credits`
+   * and `resets_at`; its Retry-After is the next UTC midnight, so it is raised
+   * at once. Buying credits removes the limit.
+   */
+  "credits.free_daily_cap": { status: 429, concept: "rate_limit" },
+  /**
    * This Idempotency-Key already started another credit purchase. Purchases are
    * dashboard-only; an API key never gets this far.
    */
@@ -203,8 +213,8 @@ export const ERROR_CODES: Readonly<Record<ErrorCode, CodeInfo>> = {
    */
   "credits.unavailable": { status: 503, concept: "service_unavailable" },
   /**
-   * Sprouts staff froze this workspace's wallet: nothing can be charged until
-   * it is unfrozen. Contact support. Never retried.
+   * SproutsData staff froze this workspace's wallet: nothing can be charged
+   * until it is unfrozen. Contact support. Never retried.
    */
   "credits.wallet_frozen": { status: 402, concept: "wallet_frozen" },
   /**

@@ -133,7 +133,7 @@ try {
 | `OrgChartCompanyAmbiguousError` | 422 `org_chart.company_ambiguous` | The domain or page names several companies; nothing was charged. `candidates` | Call again with a `company_ref`; see [Org charts](org-chart.md#an-ambiguous-company) |
 | `CursorInvalidError` | 422 `pagination.cursor_invalid` | The cursor does not belong to this request | Resend it with the same arguments, or start again |
 | `CursorExpiredError` | 422 `pagination.cursor_expired` | The cursor is over 24 hours old | Start again from page 1 |
-| `PaginationDepthExceededError` | 422 `pagination.depth_exceeded` | Past 10,000 results | Narrow the request |
+| `PaginationDepthExceededError` | 422 `pagination.depth_exceeded` | Past 10,000 results of a search, lookup, agent run, relationship or org-chart walk | Narrow the request |
 | `NotFoundError` | 404 `agents.run_not_found`, `history.not_found`, `feedback.not_found`, `lists.not_found`, `export.not_found` | No such resource for this workspace | Check the id |
 | `NotFoundError` | 404 `feedback.subject_not_found` | The request a report names is not (yet) in the history | Report again shortly; see [Feedback](feedback.md) |
 | `ResultsExpiredError` | 410 `agents.results_expired`, `enrichment.results_expired` | A run's or an enrichment job's rows are no longer kept; a `NotFoundError` | Start the run or the job again |
@@ -142,6 +142,7 @@ try {
 | `ConflictError` | 409 `lists.item_cap_reached` | Over a list size limit; nothing was added | Save fewer records |
 | `ConflictError` | 409 `idempotency.conflict` | The `idempotencyKey` was used today for a different request; nothing was charged | Send the new request under a new key |
 | `RateLimitError` | 429 `quota.burst_exceeded` | Over a per-minute limit. `limit`, `window`, `operation`, `scope` | Wait `retryAfter` seconds (the SDK already did, within the cap) |
+| `RateLimitError` | 429 `credits.free_daily_cap` | A workspace that has never bought credits has spent its daily free credits for this action. Nothing was charged. `err.extra` holds `action`, `daily_cap_credits`, `used_credits` and `resets_at`; `retryAfter` is the seconds to the next UTC midnight. Thrown at once, never retried | Wait for `resets_at`, or buy credits (no daily limit) |
 | `ConcurrencyLimitError` | 429 `quota.concurrency_exceeded` | The key already has as many agent runs going as it may (two), the workspace as many as it may across its keys (four), or the engine is full; `err.extra.scope` says which. A `RateLimitError`, thrown at once | Follow or cancel a run, then start again |
 | `InternalServerError` | 500 `internal` | An unexpected server error, after the work began | Retried where a repeat is free or carries its key; otherwise the message says it may have been charged. Quote `requestId` if it persists |
 | `FeatureNotAvailableError` | 501 `not_implemented` | The server cannot do this yet (today: listing runs) | Not transient |
@@ -256,8 +257,10 @@ Every `keyed` operation sends an `Idempotency-Key`: `enrichment.create`, where
 the server requires one, and `enrichment.lookup`,
 `feedback.create` and the billed calls (search, look-alikes, entity lookups,
 relationships, org charts). The SDK sends the `idempotencyKey` you pass in the
-call's options (1 to 120 letters, digits or `._:-`, as the API takes it; anything
-else throws `ClientValidationError` before sending), or generates `sdk-<32 hex>`, and resends the same
+call's options (1 to 120 letters, digits or `._:-`, as the API takes it; on
+`enrichment.create`, `enrichment.lookup` and `feedback.create`, which store it as
+given, any printable ASCII of 1 to 255 characters; anything else throws
+`ClientValidationError` before sending), or generates `sdk-<32 hex>`, and resends the same
 key on every retry of that call. That is what makes them safe to retry after a
 lost answer. Pass your own key when a retry may come from somewhere the SDK
 cannot see, such as another process or a job queued again after a crash. A page walk

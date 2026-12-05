@@ -2,6 +2,7 @@
   "body": {
     "available": false,
     "max_credits": 0.0,
+    "not_runnable_reason": "not_priced",
     "price": {
       "basis": "per_call",
       "charged": false,
@@ -9,6 +10,7 @@
       "max_credits": 0.0,
       "record_block": 10
     },
+    "runnable": false,
     "tool": "linkedin/company"
   },
   "headers": {

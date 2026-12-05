@@ -41,7 +41,7 @@ export class Entities extends Resource {
     return project(answer, params.fields);
   }
 
-  /** Patents by id (up to 100), such as a search row's `d1_...` id; no `by`. `fields` is sent. */
+  /** Patents by id (up to 100), such as a search row's `d1_...` id; `by` (`auto` or `id`) may be left out. `fields` is sent. */
   async patents(params: W.DocumentLookup, options?: RequestOptions): Promise<W.EntitiesEnvelope> {
     return this.json('entitiesPatents', { body: documentBody('entities.patents', params) }, options);
   }
@@ -56,22 +56,26 @@ export class Entities extends Resource {
     return this.json('entitiesAcademicReports', { body: documentBody('entities.academicReports', params) }, options);
   }
 
-  /** News articles by headline (the server's default `by`) or by id (`by: 'id'`): 50 headlines or 100 ids. */
+  /**
+   * News articles by headline or by id: 50 headlines or 100 ids. The default `by` (`auto`) reads
+   * the values as ids when every one is a search row's `d1_...` id, and as headlines otherwise;
+   * `by: 'id'` or `by: 'name'` says which.
+   */
   async news(params: W.NamedDocumentLookup, options?: RequestOptions): Promise<W.EntitiesEnvelope> {
     return this.json('entitiesNews', { body: namedDocumentBody('entities.news', params) }, options);
   }
 
-  /** Market reports by title (the default) or by id, as `news`. */
+  /** Market reports by title or by id, as `news`. */
   async marketReports(params: W.NamedDocumentLookup, options?: RequestOptions): Promise<W.EntitiesEnvelope> {
     return this.json('entitiesMarketReports', { body: namedDocumentBody('entities.marketReports', params) }, options);
   }
 
-  /** Funding rounds by the raising company's name (the default) or by id, as `news`. */
+  /** Funding rounds by the raising company's name or by id, as `news`. */
   async fundings(params: W.NamedDocumentLookup, options?: RequestOptions): Promise<W.EntitiesEnvelope> {
     return this.json('entitiesFundings', { body: namedDocumentBody('entities.fundings', params) }, options);
   }
 
-  /** Job openings by role (the default) or by id, as `news`. */
+  /** Job openings by role or by id, as `news`. */
   async jobOpenings(params: W.NamedDocumentLookup, options?: RequestOptions): Promise<W.EntitiesEnvelope> {
     return this.json('entitiesJobOpenings', { body: namedDocumentBody('entities.jobOpenings', params) }, options);
   }

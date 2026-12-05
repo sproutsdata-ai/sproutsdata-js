@@ -73,9 +73,12 @@ do {
    page.
 2. **A cursor expires after 24 hours.** An expired one throws
    `CursorExpiredError`: start again from page 1, which opens a new session.
-3. **Paging stops at 10,000 results.** A walk that would go past them throws
-   `PaginationDepthExceededError` before asking for that page. Narrow the
-   request to reach the rest.
+3. **A search pages no further than 10,000 results.** On search, look-alikes,
+   entity lookups, agent runs, relationships and the org chart, a walk that would
+   go past them throws `PaginationDepthExceededError` before asking for that page.
+   Narrow the request to reach the rest. The other lists (a list's items, the
+   credit ledger, the usage history, feedback, enrichment jobs, Tools runs) have
+   no such limit.
 4. **A short page is not the last page.** Rows can be removed after a page is
    cut (Do-Not-Contact rules, for example), so the walks go on while
    `next_cursor` is set, whatever the page's size. Do the same in your own

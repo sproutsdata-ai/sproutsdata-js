@@ -56,9 +56,12 @@ export class Pager {
     return typeof limit === 'number' ? limit : DEFAULT_PAGE_SIZE;
   }
 
-  /** Whether the page after this one (which had `rows` rows) would start at or past the depth cap. */
+  /**
+   * Whether the page after this one (which had `rows` rows) would start at or past the depth cap,
+   * on an operation that has one (`depthCapped`: the search cursor's; the other lists page on).
+   */
   atDepthCap(rows: number): boolean {
-    return this.offset + rows >= MAX_PAGINATION_DEPTH;
+    return this.paging.depthCapped === true && this.offset + rows >= MAX_PAGINATION_DEPTH;
   }
 
   /**

@@ -8,7 +8,7 @@
 
 import type * as W from '../generated/wire.js';
 import type { AnchorParam, DocumentSearchParams, SearchParams, SimilarParams } from '../types/index.js';
-import { isObject, present, refuse } from './build.js';
+import { isBlank, isObject, present, refuse } from './build.js';
 import { checkKeywordTree } from './filters.js';
 import { checkShape } from './shape.js';
 
@@ -38,17 +38,6 @@ const NOT_NARROWING: Readonly<Record<string, readonly string[]>> = { patent: ['s
 // body), with these words. An unchecked one would be charged for the whole index.
 const BLANK_QUERY = '`query` cannot be blank; send words, or leave it out';
 const BLANK_AUTO_QUERY = '`query` cannot be blank; send the question in words';
-// The API trims a query as Python's `str.strip` does, so blank means Python's whitespace (U+001C to
-// U+001F and U+0085 included, U+FEFF not), not `String.prototype.trim`'s.
-const PYTHON_WHITESPACE: ReadonlySet<string> = new Set([
-  ...'\t\n\v\f\r \u001c\u001d\u001e\u001f\u0085\u00a0\u1680\u2028\u2029\u202f\u205f\u3000'.split(''),
-  ...Array.from({ length: 11 }, (_, i) => String.fromCharCode(0x2000 + i)),
-]);
-
-function isBlank(text: string): boolean {
-  for (const char of text) if (!PYTHON_WHITESPACE.has(char)) return false;
-  return true;
-}
 // `deep` gets its own reason, as the API gives it, not a list of the modes left.
 const NO_DEEP = '`deep` search is no longer offered: start an agent run (`runs.create`) to have an agent work a question out, or search with `mode` `fast` or `auto`';
 
@@ -70,7 +59,7 @@ export function searchBody(params: SearchParams): W.SearchBody {
 
 /** The body's category and the request type it picks; refused if it names none (null included). */
 function categoryOf(body: W.SearchBody): [string, string] {
-  const category: unknown = body.category; // a caller without types may send null, which the API refuses
+  const category: unknown = body.category; // a caller without types may send null; the SDK refuses it rather than guess (the API reads it as `auto`)
   const type = typeof category === 'string' ? TYPES[category] : undefined;
   if (type === undefined || typeof category !== 'string') {
     refuse(WHAT, `category must be one of ${Object.keys(TYPES).join(', ')} (got ${JSON.stringify(category)})`);
@@ -78,7 +67,7 @@ function categoryOf(body: W.SearchBody): [string, string] {
   return [category, type];
 }
 
-/** The look-alike body for `params` (a bare-string anchor is a domain), checked locally. */
+/** The look-alike body for `params` (a bare-string anchor is sent as `{ value }`, which the API classifies), checked locally. */
 export function similarBody(params: SimilarParams): W.SimilarRequest {
   if (typeof params.anchors === 'string') refuse('similar', 'anchors must be a list of anchors');
   const category: unknown = params.category; // a caller without types may send any
@@ -188,5 +177,5 @@ function checkDomains(include: readonly string[] | undefined, exclude: readonly 
   if (domains.length > 0 && present(company)) {
     refuse(WHAT, '`include_domains`/`exclude_domains` and a `company` filter are two ways to say the same thing; send one');
   }
-  if (domains.some((domain) => domain.trim() === '')) refuse(WHAT, 'a domain cannot be blank');
+  if (domains.some(isBlank)) refuse(WHAT, 'a domain cannot be blank');
 }

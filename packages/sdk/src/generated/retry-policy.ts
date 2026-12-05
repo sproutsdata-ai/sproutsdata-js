@@ -28,7 +28,7 @@ export const OUTCOMES: readonly Outcome[] = [
     name: "never_retried_code",
     network: [],
     statuses: [],
-    codes: ["credits.refused","quota.concurrency_exceeded","tools.not_priced","tools.spend_cap_exceeded","tools.too_many_runs","tools.tool_disabled","tools.units_mismatch"],
+    codes: ["credits.free_daily_cap","credits.refused","quota.concurrency_exceeded","tools.not_priced","tools.spend_cap_exceeded","tools.too_many_runs","tools.tool_disabled","tools.units_mismatch"],
     retryAfter: null,
     mayHaveRun: false,
     decisions: { safe: "raise", billed: "raise", keyed: "raise", once: "raise" },

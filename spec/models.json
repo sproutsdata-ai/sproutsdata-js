@@ -5428,7 +5428,7 @@
           }
         },
         {
-          "description": "Credits in the wallet (negative while in debt).",
+          "description": "Credits in all three wallets (negative while in debt).",
           "name": "balance",
           "required": true,
           "type": {
@@ -5477,11 +5477,19 @@
           }
         },
         {
-          "description": "`active`, or `frozen` by Sprouts staff.",
+          "description": "`active`, or `frozen` by SproutsData staff.",
           "name": "status",
           "required": true,
           "type": {
             "prim": "string"
+          }
+        },
+        {
+          "description": "Each wallet; the figures above are their totals.",
+          "name": "wallets",
+          "required": true,
+          "type": {
+            "ref": "WalletsOut"
           }
         }
       ],
@@ -8181,7 +8189,7 @@
         },
         {
           "default": false,
-          "description": "Look up values that are already known. Off (the default), a value already found for the same LinkedIn profile or Sprouts record comes back at no charge. Rows sent with only a name and company are looked up, and charged, each time: send `linkedin_url` or `person_id` to get repeats free.",
+          "description": "Look up values that are already known. Off (the default), a value already found for the same LinkedIn profile or SproutsData record comes back at no charge. Rows sent with only a name and company are looked up, and charged, each time: send `linkedin_url` or `person_id` to get repeats free.",
           "name": "re_enrich",
           "required": false,
           "type": {
@@ -8500,7 +8508,7 @@
         },
         {
           "default": false,
-          "description": "Look up values that are already known. Off (the default), a value already found for the same LinkedIn profile or Sprouts record comes back at no charge. Rows sent with only a name and company are looked up, and charged, each time: send `linkedin_url` or `person_id` to get repeats free.",
+          "description": "Look up values that are already known. Off (the default), a value already found for the same LinkedIn profile or SproutsData record comes back at no charge. Rows sent with only a name and company are looked up, and charged, each time: send `linkedin_url` or `person_id` to get repeats free.",
           "name": "re_enrich",
           "required": false,
           "type": {
@@ -15992,7 +16000,7 @@
           }
         },
         {
-          "description": "The Sprouts company the applicant is: a domain finds patents filed under any of that company's legal names.",
+          "description": "The SproutsData company the applicant is: a domain finds patents filed under any of that company's legal names.",
           "name": "applied_by_company",
           "required": false,
           "type": {
@@ -20538,6 +20546,20 @@
           }
         },
         {
+          "name": "error_reason",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        },
+        {
           "name": "id",
           "required": true,
           "type": {
@@ -20952,7 +20974,7 @@
           "constraints": {
             "maxItems": 20
           },
-          "description": "Optional. Columns to fill beside those the question asks for, by name. Each is read from Sprouts data first and the web last; a column no source supports comes back null with a reason, never invented.",
+          "description": "Optional. Columns to fill beside those the question asks for, by name. Each is read from SproutsData first and the web last; a column no source supports comes back null with a reason, never invented.",
           "name": "enrichments",
           "required": false,
           "type": {
@@ -21353,6 +21375,20 @@
         {
           "name": "error_code",
           "required": true,
+          "type": {
+            "union": [
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "error_reason",
+          "required": false,
           "type": {
             "union": [
               {
@@ -23550,6 +23586,24 @@
           }
         },
         {
+          "description": "`null` when runnable. `not_priced`: the tool has no price, so a start answers 503 `tools.not_priced`. `unavailable`: the tool is retired, paused, switched off or not run in this environment, so a start answers 410 or 503 `tools.tool_disabled`, or 503 `upstream.unavailable`. New reasons may be added.",
+          "name": "not_runnable_reason",
+          "required": true,
+          "type": {
+            "union": [
+              {
+                "literal": "not_priced"
+              },
+              {
+                "literal": "unavailable"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        },
+        {
           "name": "output_schema",
           "required": true,
           "type": {
@@ -23577,6 +23631,14 @@
           "required": true,
           "type": {
             "ref": "ToolPrice"
+          }
+        },
+        {
+          "description": "Whether a run start would be tried now: the same check a start makes, so a tool that is not runnable is refused.",
+          "name": "runnable",
+          "required": true,
+          "type": {
+            "prim": "boolean"
           }
         },
         {
@@ -23848,7 +23910,7 @@
     },
     "ToolPrice": {
       "additional": false,
-      "description": "What a run of the tool costs, as the API charges it. `per_10_records`: `credits` for each 10 records a run returns (10 records are one block, 11 are two). `per_call`: a tool that answers with one record costs `credits` a call. `max_credits` is a run of the most records the tool can return. A tool with no price (`charged: false`, `credits: 0`) cannot run. New bases may be added.",
+      "description": "What a run of the tool costs, as the API charges it. `per_10_records`: `credits` for each 10 records a run returns (10 records are one block, 11 are two). `per_call`: a tool that answers with one record costs `credits` a call. `max_credits` is a run of the most records the tool can return. `source` says where a charged price comes from: `admin`, a price set for the tool, or `catalog`, the Tools service's own price, the default. A tool with no price (`charged: false`, `credits: 0`, no `source`) cannot run. New bases and sources may be added.",
       "direction": "output",
       "fields": [
         {
@@ -23885,6 +23947,20 @@
           "type": {
             "prim": "integer"
           }
+        },
+        {
+          "name": "source",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "literal": "admin"
+              },
+              {
+                "literal": "catalog"
+              }
+            ]
+          }
         }
       ],
       "kind": "object",
@@ -23893,7 +23969,7 @@
     },
     "ToolQuote": {
       "additional": false,
-      "description": "What one input would cost, before it runs; free. `max_credits` is what a run of it holds (the records it can return, priced per 10) and the most it can be charged. `available: false`: the tool cannot run.",
+      "description": "What one input would cost, before it runs; free. `max_credits` is what a run of it holds (the records it can return, priced per 10) and the most it can be charged. `runnable: false` (and `available: false`): the tool cannot run, and `not_runnable_reason` says why.",
       "direction": "output",
       "fields": [
         {
@@ -23911,10 +23987,36 @@
           }
         },
         {
+          "description": "`null` when runnable. `not_priced`: the tool has no price, so a start answers 503 `tools.not_priced`. `unavailable`: the tool is retired, paused, switched off or not run in this environment, so a start answers 410 or 503 `tools.tool_disabled`, or 503 `upstream.unavailable`. New reasons may be added.",
+          "name": "not_runnable_reason",
+          "required": true,
+          "type": {
+            "union": [
+              {
+                "literal": "not_priced"
+              },
+              {
+                "literal": "unavailable"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        },
+        {
           "name": "price",
           "required": true,
           "type": {
             "ref": "ToolPrice"
+          }
+        },
+        {
+          "description": "Whether a run start would be tried now: the same check a start makes, so a tool that is not runnable is refused.",
+          "name": "runnable",
+          "required": true,
+          "type": {
+            "prim": "boolean"
           }
         },
         {
@@ -24498,6 +24600,24 @@
           }
         },
         {
+          "description": "`null` when runnable. `not_priced`: the tool has no price, so a start answers 503 `tools.not_priced`. `unavailable`: the tool is retired, paused, switched off or not run in this environment, so a start answers 410 or 503 `tools.tool_disabled`, or 503 `upstream.unavailable`. New reasons may be added.",
+          "name": "not_runnable_reason",
+          "required": true,
+          "type": {
+            "union": [
+              {
+                "literal": "not_priced"
+              },
+              {
+                "literal": "unavailable"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        },
+        {
           "name": "personal_data",
           "required": true,
           "type": {
@@ -24509,6 +24629,14 @@
           "required": true,
           "type": {
             "ref": "ToolPrice"
+          }
+        },
+        {
+          "description": "Whether a run start would be tried now: the same check a start makes, so a tool that is not runnable is refused.",
+          "name": "runnable",
+          "required": true,
+          "type": {
+            "prim": "boolean"
           }
         },
         {
@@ -26449,6 +26577,70 @@
       "kind": "object",
       "origin": "api",
       "schema": "VoteView"
+    },
+    "WalletCreditsOut": {
+      "additional": false,
+      "direction": "output",
+      "fields": [
+        {
+          "description": "What no work in progress holds.",
+          "name": "available",
+          "required": true,
+          "type": {
+            "prim": "number"
+          }
+        },
+        {
+          "description": "Credits in this wallet (global's is negative in debt).",
+          "name": "balance",
+          "required": true,
+          "type": {
+            "prim": "number"
+          }
+        },
+        {
+          "description": "Held from it for work in progress.",
+          "name": "reserved",
+          "required": true,
+          "type": {
+            "prim": "number"
+          }
+        }
+      ],
+      "kind": "object",
+      "origin": "api",
+      "schema": "WalletCreditsOut"
+    },
+    "WalletsOut": {
+      "additional": false,
+      "description": "The workspace's three wallets. Search, lookups, enrichment, org charts, relationships and\nagent runs spend free platform credits first, then global; Tools spend free marketplace\ncredits first, then global. Bought credits are global.",
+      "direction": "output",
+      "fields": [
+        {
+          "name": "free_marketplace",
+          "required": true,
+          "type": {
+            "ref": "WalletCreditsOut"
+          }
+        },
+        {
+          "name": "free_platform",
+          "required": true,
+          "type": {
+            "ref": "WalletCreditsOut"
+          }
+        },
+        {
+          "name": "global",
+          "required": true,
+          "type": {
+            "ref": "WalletCreditsOut"
+          }
+        }
+      ],
+      "kind": "object",
+      "origin": "api",
+      "schema": "WalletsOut"
     }
   },
   "version": 1

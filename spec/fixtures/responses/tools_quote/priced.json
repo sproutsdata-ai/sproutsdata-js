@@ -2,13 +2,16 @@
   "body": {
     "available": true,
     "max_credits": 3.0,
+    "not_runnable_reason": null,
     "price": {
       "basis": "per_10_records",
       "charged": true,
       "credits": 3.0,
       "max_credits": 1500.0,
-      "record_block": 10
+      "record_block": 10,
+      "source": "admin"
     },
+    "runnable": true,
     "tool": "linkedin/job-find-by-keyword"
   },
   "headers": {

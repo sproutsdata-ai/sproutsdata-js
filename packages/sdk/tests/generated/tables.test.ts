@@ -32,6 +32,7 @@ function pagingOf(op: (typeof OPERATIONS)[keyof typeof OPERATIONS]): Route['pagi
     items: paging.items,
     ...('cursorIn' in paging ? { cursor_in: paging.cursorIn } : {}),
     ...('bindsLimit' in paging ? { binds_limit: paging.bindsLimit } : {}),
+    ...('depthCapped' in paging ? { depth_capped: paging.depthCapped } : {}),
     ...('openEnded' in paging ? { open_ended: paging.openEnded } : {}),
   };
 }

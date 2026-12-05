@@ -710,7 +710,7 @@ export interface CreditsOut {
    */
   readonly available: number;
   /**
-   * Credits in the wallet (negative while in debt).
+   * Credits in all three wallets (negative while in debt).
    */
   readonly balance: number;
   /**
@@ -735,9 +735,13 @@ export interface CreditsOut {
    */
   readonly stale: boolean;
   /**
-   * `active`, or `frozen` by Sprouts staff.
+   * `active`, or `frozen` by SproutsData staff.
    */
   readonly status: string;
+  /**
+   * Each wallet; the figures above are their totals.
+   */
+  readonly wallets: WalletsOut;
 }
 
 /**
@@ -1200,7 +1204,7 @@ export interface EnrichmentJobRequest {
   readonly name?: string | null;
   /**
    * Look up values that are already known. Off (the default), a value already
-   * found for the same LinkedIn profile or Sprouts record comes back at no
+   * found for the same LinkedIn profile or SproutsData record comes back at no
    * charge. Rows sent with only a name and company are looked up, and charged,
    * each time: send `linkedin_url` or `person_id` to get repeats free.
    */
@@ -1290,7 +1294,7 @@ export interface EnrichmentLookupRequest {
   readonly items: readonly EnrichmentItem[];
   /**
    * Look up values that are already known. Off (the default), a value already
-   * found for the same LinkedIn profile or Sprouts record comes back at no
+   * found for the same LinkedIn profile or SproutsData record comes back at no
    * charge. Rows sent with only a name and company are looked up, and charged,
    * each time: send `linkedin_url` or `person_id` to get repeats free.
    */
@@ -2914,8 +2918,8 @@ export interface PatentFilters {
    */
   readonly application_type?: TermsFilter | null;
   /**
-   * The Sprouts company the applicant is: a domain finds patents filed under
-   * any of that company's legal names.
+   * The SproutsData company the applicant is: a domain finds patents filed
+   * under any of that company's legal names.
    */
   readonly applied_by_company?: EntityFilter | null;
   /**
@@ -3654,6 +3658,7 @@ export interface RunDetail {
   readonly credits_charged: string | null;
   readonly environment: "live";
   readonly error_code: string | null;
+  readonly error_reason: string | null;
   readonly id: string;
   readonly latency_ms: number | null;
   readonly occurred_at: string;
@@ -3751,7 +3756,7 @@ export interface RunRequest {
   readonly effort?: Effort;
   /**
    * Optional. Columns to fill beside those the question asks for, by name. Each
-   * is read from Sprouts data first and the web last; a column no source
+   * is read from SproutsData first and the web last; a column no source
    * supports comes back null with a reason, never invented.
    */
   readonly enrichments?: readonly string[];
@@ -3872,6 +3877,7 @@ export interface RunSummary {
   readonly credits_charged: string | null;
   readonly environment: "live";
   readonly error_code: string | null;
+  readonly error_reason: string | null;
   readonly id: string;
   readonly latency_ms: number | null;
   readonly occurred_at: string;
@@ -4406,9 +4412,22 @@ export interface ToolDetail {
   readonly latency: ToolLatency;
   readonly mode: "sync" | "async" | (string & {});
   readonly name: string;
+  /**
+   * `null` when runnable. `not_priced`: the tool has no price, so a start
+   * answers 503 `tools.not_priced`. `unavailable`: the tool is retired, paused,
+   * switched off or not run in this environment, so a start answers 410 or 503
+   * `tools.tool_disabled`, or 503 `upstream.unavailable`. New reasons may be
+   * added.
+   */
+  readonly not_runnable_reason: "not_priced" | "unavailable" | (string & {}) | null;
   readonly output_schema: Readonly<Record<string, unknown>> | null;
   readonly personal_data: boolean;
   readonly price: ToolPrice;
+  /**
+   * Whether a run start would be tried now: the same check a start makes, so a
+   * tool that is not runnable is refused.
+   */
+  readonly runnable: boolean;
   readonly status: "enabled" | "hidden" | "retired" | "paused" | (string & {});
   readonly summary: string;
   readonly tags: readonly string[];
@@ -4456,8 +4475,11 @@ export interface ToolList {
  * What a run of the tool costs, as the API charges it. `per_10_records`:
  * `credits` for each 10 records a run returns (10 records are one block, 11 are
  * two). `per_call`: a tool that answers with one record costs `credits` a call.
- * `max_credits` is a run of the most records the tool can return. A tool with
- * no price (`charged: false`, `credits: 0`) cannot run. New bases may be added.
+ * `max_credits` is a run of the most records the tool can return. `source` says
+ * where a charged price comes from: `admin`, a price set for the tool, or
+ * `catalog`, the Tools service's own price, the default. A tool with no price
+ * (`charged: false`, `credits: 0`, no `source`) cannot run. New bases and
+ * sources may be added.
  */
 export interface ToolPrice {
   readonly basis: string;
@@ -4465,17 +4487,32 @@ export interface ToolPrice {
   readonly credits: number;
   readonly max_credits: number;
   readonly record_block: number;
+  readonly source: "admin" | "catalog" | (string & {});
 }
 
 /**
  * What one input would cost, before it runs; free. `max_credits` is what a run
  * of it holds (the records it can return, priced per 10) and the most it can be
- * charged. `available: false`: the tool cannot run.
+ * charged. `runnable: false` (and `available: false`): the tool cannot run, and
+ * `not_runnable_reason` says why.
  */
 export interface ToolQuote {
   readonly available: boolean;
   readonly max_credits: number;
+  /**
+   * `null` when runnable. `not_priced`: the tool has no price, so a start
+   * answers 503 `tools.not_priced`. `unavailable`: the tool is retired, paused,
+   * switched off or not run in this environment, so a start answers 410 or 503
+   * `tools.tool_disabled`, or 503 `upstream.unavailable`. New reasons may be
+   * added.
+   */
+  readonly not_runnable_reason: "not_priced" | "unavailable" | (string & {}) | null;
   readonly price: ToolPrice;
+  /**
+   * Whether a run start would be tried now: the same check a start makes, so a
+   * tool that is not runnable is refused.
+   */
+  readonly runnable: boolean;
   readonly tool: string;
 }
 
@@ -4551,8 +4588,21 @@ export interface ToolSummary {
   readonly id: string;
   readonly latency: ToolLatency;
   readonly name: string;
+  /**
+   * `null` when runnable. `not_priced`: the tool has no price, so a start
+   * answers 503 `tools.not_priced`. `unavailable`: the tool is retired, paused,
+   * switched off or not run in this environment, so a start answers 410 or 503
+   * `tools.tool_disabled`, or 503 `upstream.unavailable`. New reasons may be
+   * added.
+   */
+  readonly not_runnable_reason: "not_priced" | "unavailable" | (string & {}) | null;
   readonly personal_data: boolean;
   readonly price: ToolPrice;
+  /**
+   * Whether a run start would be tried now: the same check a start makes, so a
+   * tool that is not runnable is refused.
+   */
+  readonly runnable: boolean;
   readonly summary: string;
   readonly tags: readonly string[];
   readonly units: ToolUnits;
@@ -4979,4 +5029,31 @@ export interface VoteView {
   readonly text: string | null;
   readonly vote: string;
   readonly vote_id: string;
+}
+
+export interface WalletCreditsOut {
+  /**
+   * What no work in progress holds.
+   */
+  readonly available: number;
+  /**
+   * Credits in this wallet (global's is negative in debt).
+   */
+  readonly balance: number;
+  /**
+   * Held from it for work in progress.
+   */
+  readonly reserved: number;
+}
+
+/**
+ * The workspace's three wallets. Search, lookups, enrichment, org charts,
+ * relationships and agent runs spend free platform credits first, then global;
+ * Tools spend free marketplace credits first, then global. Bought credits are
+ * global.
+ */
+export interface WalletsOut {
+  readonly free_marketplace: WalletCreditsOut;
+  readonly free_platform: WalletCreditsOut;
+  readonly global: WalletCreditsOut;
 }

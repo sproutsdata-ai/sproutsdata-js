@@ -1,0 +1,44 @@
+{
+  "name": "free_daily_cap_is_never_retried",
+  "description": "A workspace that has never bought credits and has spent its daily free allowance for an action answers 429 credits.free_daily_cap. A 429 is otherwise retried, and this one carries a Retry-After, but the allowance resets only at the next UTC midnight, so it is raised at once, with its `extra`.",
+  "request": {
+    "method": "POST",
+    "path": "/v1/search",
+    "body": {
+      "category": "company",
+      "query": "fintech in Berlin"
+    }
+  },
+  "responses": [
+    {
+      "status": 429,
+      "headers": {
+        "X-Request-Id": "req_cap",
+        "Retry-After": "30"
+      },
+      "body": {
+        "type": "https://dashboard.sproutsdata.ai/errors/credits-free-daily-cap",
+        "title": "Daily free limit reached",
+        "status": 429,
+        "code": "credits.free_daily_cap",
+        "detail": "This workspace has reached its daily limit of 200 free credits for dsp.search.auto (200 used today). It resets at 00:00 UTC; buying credits removes the limit.",
+        "extra": {
+          "action": "dsp.search.auto",
+          "daily_cap_credits": 200,
+          "used_credits": 200,
+          "resets_at": "2026-12-06T00:00:00Z"
+        }
+      }
+    }
+  ],
+  "expect": {
+    "attempts": 1,
+    "no_sleep": true,
+    "error": {
+      "concept": "rate_limit",
+      "status": 429,
+      "code": "credits.free_daily_cap",
+      "request_id": "req_cap"
+    }
+  }
+}

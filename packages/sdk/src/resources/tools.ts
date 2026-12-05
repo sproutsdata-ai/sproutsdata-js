@@ -65,8 +65,9 @@ export class Tools extends Resource {
 
   /**
    * What a run of `tool` with `input` would cost, before it runs. Free; nothing runs.
-   * `max_credits` is what the run would hold, and the most it can be charged; `available` false
-   * means the tool cannot run (it has no price, or is retired).
+   * `max_credits` is what the run would hold, and the most it can be charged; `runnable` false
+   * means the tool cannot run, and `not_runnable_reason` says why (`not_priced`, or
+   * `unavailable`: retired, paused or switched off).
    *
    * @throws {ClientValidationError} `tool` is not an id; nothing was sent.
    * @throws {InvalidRequestError} `input` does not match the tool's `input_schema`

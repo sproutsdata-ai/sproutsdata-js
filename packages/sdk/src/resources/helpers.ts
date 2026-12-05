@@ -6,12 +6,13 @@
 
 import { asRecords, type AnyRecord, type RecordTypes } from '../core/records.js';
 import type * as W from '../generated/wire.js';
+import { isBlank } from '../requests/build.js';
 import type { LookupRef } from '../types/index.js';
 
 const DOCUMENT_ID_PREFIX = 'd1_';
 /** The `by` each document category's lookup takes a search row's `d1_...` id with. */
 const DOCUMENT_BY: Readonly<Record<string, LookupRef['by']>> = {
-  // Patents, trends and academic reports are looked up by id alone: they take no `by`.
+  // Patents, trends and academic reports are looked up by id; their `by` (`auto` or `id`) may be left out.
   patent: undefined,
   trend: undefined,
   academic_report: undefined,
@@ -23,8 +24,8 @@ const DOCUMENT_BY: Readonly<Record<string, LookupRef['by']>> = {
 
 /**
  * How to look a search row up in `client.entities`, or `undefined` when it cannot be. The API's
- * own `lookup_ref` is used when the row carries it (so a row narrowed by `fields` stays lookable);
- * a row without one is read the same way the API would. A company
+ * own `lookup_ref` is used when the row carries it; a row without one (a row narrowed by `fields`
+ * drops it) is read the same way the API would. A company
  * by its domain, else its LinkedIn page; a person by their LinkedIn URL; a document by its `d1_...`
  * id, which the lookups accept as an id. A company or person row with neither has nothing a lookup
  * takes: a company's `id` is its sealed reference, which the org chart takes as `company_ref` but
@@ -35,7 +36,7 @@ export function lookupRef(hit: W.SearchHit): LookupRef | undefined {
   return servedRef(hit) ?? readRef(hit);
 }
 
-/** The API's own `lookup_ref`; documents keep their own `by` rule (ids only on patents, trends, papers). */
+/** The API's own `lookup_ref`; documents keep their own `by` rule (left out on patents, trends, papers, whose lookup reads an id by default). */
 function servedRef(hit: W.SearchHit): LookupRef | undefined {
   // Typed as always there, but an answer from before the field existed has none: `!` covers both.
   const served = hit.lookup_ref;
@@ -47,10 +48,10 @@ function servedRef(hit: W.SearchHit): LookupRef | undefined {
 /** A row without `lookup_ref`, read the way the API would. */
 function readRef(hit: W.SearchHit): LookupRef | undefined {
   const domain = hit['domain'];
-  if (hit.category === 'company' && typeof domain === 'string' && domain !== '') return { category: hit.category, by: 'domain', value: domain };
+  if (hit.category === 'company' && typeof domain === 'string' && !isBlank(domain)) return { category: hit.category, by: 'domain', value: domain };
   if (hit.category === 'company' || hit.category === 'person') {
     const url = hit['linkedin_url'];
-    return typeof url === 'string' && url !== '' ? { category: hit.category, by: 'li_url', value: url } : undefined;
+    return typeof url === 'string' && !isBlank(url) ? { category: hit.category, by: 'li_url', value: url } : undefined;
   }
   if (!(hit.category in DOCUMENT_BY) || !hit.id.startsWith(DOCUMENT_ID_PREFIX)) return undefined;
   return { category: hit.category, by: DOCUMENT_BY[hit.category], value: hit.id };
@@ -84,7 +85,19 @@ export function recordsOf(hit: W.EntityHit): AnyRecord[] {
   return asRecords(hit.category, hit.matches);
 }
 
-/** Whether `credits` can be spent now: compared with `available` (the balance, less what is reserved and any debt). */
-export function canAfford(balance: W.CreditsOut, credits: number): boolean {
-  return balance.available >= credits;
+/**
+ * Whether `credits` can be spent now on `spender`'s work: compared with what the wallets that
+ * work may draw on have `available` (their balance, less what is reserved and any debt). The
+ * platform's calls (search, lookups, look-alikes, enrichment, org charts, relationships, agent
+ * runs) spend free platform credits, then global ones; Tools runs (`'tools'`) free marketplace
+ * credits, then global ones. Neither spends the other's free credits, so the total `available`
+ * can be more than either may spend. A balance without `wallets` is compared with `available`.
+ */
+export function canAfford(balance: W.CreditsOut, credits: number, spender: 'platform' | 'tools' = 'platform'): boolean {
+  // Typed as always there, but an answer from before the wallets has none.
+  const given: unknown = Reflect.get(balance, 'wallets');
+  if (typeof given !== 'object' || given === null) return balance.available >= credits;
+  const { wallets } = balance;
+  const free = spender === 'tools' ? wallets.free_marketplace : wallets.free_platform;
+  return free.available + wallets.global.available >= credits;
 }

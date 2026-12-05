@@ -39,7 +39,7 @@ export class Enrichment extends Resource {
     return this.json('enrichmentCreate', { body: jobBody(params) }, options);
   }
 
-  /** One page of the workspace's jobs, newest first, as each was last read. Free. A lookup that became a job is not listed. */
+  /** One page of the workspace's jobs, newest first, as each was last read. Free. A lookup that continued as a job is listed too. */
   async list(params: EnrichmentListParams = {}, options?: RequestOptions): Promise<W.EnrichmentJobList> {
     return this.json('enrichmentList', { query: pageQuery('enrichment.list', params, MAX_JOBS_PAGE) }, options);
   }

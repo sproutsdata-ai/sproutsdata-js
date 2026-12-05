@@ -57,6 +57,8 @@ export interface ShapingSpec {
   readonly partial_row_fields: readonly string[];
   readonly default_projection: Readonly<Record<string, readonly string[]>>;
   readonly domain_categories: readonly string[];
+  /** The categories a search may narrow by a domain list alone, with no `query` or `filters` (`job_opening`). */
+  readonly domains_alone_categories: readonly string[];
   readonly lookup_by: Readonly<Record<string, { readonly accepts: readonly string[]; readonly default: string | null }>>;
   readonly search_id_pattern: string;
   readonly document_categories: readonly string[];
@@ -67,6 +69,8 @@ export interface ShapingSpec {
   readonly retryable_concepts: readonly string[];
   /** The error concepts whose work may have run: their message says a repeat can be charged. */
   readonly may_have_run_concepts: readonly string[];
+  /** The error codes a tool answers in its own words: code -> its `messages.json` `errors` entry. Never retryable. */
+  readonly own_message_codes: Readonly<Record<string, string>>;
 }
 
 /** `spec/tools/messages.json`, without its `$comment` and `version`: sections of `{placeholder}` templates. */

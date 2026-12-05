@@ -18,6 +18,7 @@
           "typical_seconds": 120
         },
         "name": "Amazon product by best sellers url",
+        "not_runnable_reason": "not_priced",
         "personal_data": false,
         "price": {
           "basis": "per_10_records",
@@ -26,6 +27,7 @@
           "max_credits": 0.0,
           "record_block": 10
         },
+        "runnable": false,
         "summary": "Returns Amazon product found by best sellers url, from the category url you give.",
         "tags": [
           "amazon",
@@ -47,6 +49,7 @@
           "typical_seconds": 120
         },
         "name": "Amazon product by category url",
+        "not_runnable_reason": "not_priced",
         "personal_data": false,
         "price": {
           "basis": "per_10_records",
@@ -55,6 +58,7 @@
           "max_credits": 0.0,
           "record_block": 10
         },
+        "runnable": false,
         "summary": "Returns Amazon product found by category url, from the url you give.",
         "tags": [
           "amazon",
@@ -76,6 +80,7 @@
           "typical_seconds": 120
         },
         "name": "Amazon product by keyword",
+        "not_runnable_reason": "not_priced",
         "personal_data": false,
         "price": {
           "basis": "per_10_records",
@@ -84,6 +89,7 @@
           "max_credits": 0.0,
           "record_block": 10
         },
+        "runnable": false,
         "summary": "Returns Amazon product found by keyword, from the keyword you give.",
         "tags": [
           "amazon",
@@ -105,6 +111,7 @@
           "typical_seconds": 120
         },
         "name": "Amazon product by upc",
+        "not_runnable_reason": "not_priced",
         "personal_data": false,
         "price": {
           "basis": "per_10_records",
@@ -113,6 +120,7 @@
           "max_credits": 0.0,
           "record_block": 10
         },
+        "runnable": false,
         "summary": "Returns Amazon product found by upc, from the upc you give.",
         "tags": [
           "amazon",
@@ -134,14 +142,17 @@
           "typical_seconds": 20
         },
         "name": "Amazon product details",
+        "not_runnable_reason": null,
         "personal_data": false,
         "price": {
           "basis": "per_call",
           "charged": true,
           "credits": 3.0,
           "max_credits": 3.0,
-          "record_block": 10
+          "record_block": 10,
+          "source": "admin"
         },
+        "runnable": true,
         "summary": "Live details of one Amazon product, fetched from its product page.",
         "tags": [
           "amazon",
@@ -168,6 +179,7 @@
           "typical_seconds": 60
         },
         "name": "Amazon products global",
+        "not_runnable_reason": "not_priced",
         "personal_data": false,
         "price": {
           "basis": "per_call",
@@ -176,6 +188,7 @@
           "max_credits": 0.0,
           "record_block": 10
         },
+        "runnable": false,
         "summary": "Returns Amazon products global details for the url you give.",
         "tags": [
           "amazon",
@@ -198,6 +211,7 @@
           "typical_seconds": 120
         },
         "name": "Amazon products global by best sellers url",
+        "not_runnable_reason": "not_priced",
         "personal_data": false,
         "price": {
           "basis": "per_10_records",
@@ -206,6 +220,7 @@
           "max_credits": 0.0,
           "record_block": 10
         },
+        "runnable": false,
         "summary": "Returns Amazon products global found by best sellers url, from the url you give.",
         "tags": [
           "amazon",
@@ -228,6 +243,7 @@
           "typical_seconds": 120
         },
         "name": "Amazon products global by brand",
+        "not_runnable_reason": "not_priced",
         "personal_data": false,
         "price": {
           "basis": "per_10_records",
@@ -236,6 +252,7 @@
           "max_credits": 0.0,
           "record_block": 10
         },
+        "runnable": false,
         "summary": "Returns Amazon products global found by brand, from the url you give.",
         "tags": [
           "amazon",
@@ -258,6 +275,7 @@
           "typical_seconds": 120
         },
         "name": "Amazon products global by category url",
+        "not_runnable_reason": "not_priced",
         "personal_data": false,
         "price": {
           "basis": "per_10_records",
@@ -266,6 +284,7 @@
           "max_credits": 0.0,
           "record_block": 10
         },
+        "runnable": false,
         "summary": "Returns Amazon products global found by category url, from the url you give.",
         "tags": [
           "amazon",
@@ -288,6 +307,7 @@
           "typical_seconds": 120
         },
         "name": "Amazon products global by keywords",
+        "not_runnable_reason": "not_priced",
         "personal_data": false,
         "price": {
           "basis": "per_10_records",
@@ -296,6 +316,7 @@
           "max_credits": 0.0,
           "record_block": 10
         },
+        "runnable": false,
         "summary": "Returns Amazon products global found by keywords, from the keywords and domain you give.",
         "tags": [
           "amazon",
@@ -318,6 +339,7 @@
           "typical_seconds": 120
         },
         "name": "Amazon products global by seller",
+        "not_runnable_reason": "not_priced",
         "personal_data": false,
         "price": {
           "basis": "per_10_records",
@@ -326,6 +348,7 @@
           "max_credits": 0.0,
           "record_block": 10
         },
+        "runnable": false,
         "summary": "Returns Amazon products global found by seller, from the url you give.",
         "tags": [
           "amazon",
@@ -348,6 +371,7 @@
           "typical_seconds": 120
         },
         "name": "Amazon products search",
+        "not_runnable_reason": "not_priced",
         "personal_data": false,
         "price": {
           "basis": "per_10_records",
@@ -356,6 +380,7 @@
           "max_credits": 0.0,
           "record_block": 10
         },
+        "runnable": false,
         "summary": "Returns Amazon products search for the keyword you give.",
         "tags": [
           "amazon",

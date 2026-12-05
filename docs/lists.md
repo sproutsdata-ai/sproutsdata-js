@@ -213,6 +213,12 @@ else console.log('export job', result.job.job_id, result.job.status);
 - `exports.download(jobId)` returns the finished file as CSV text, with the
   byte-order mark removed. A file is kept for 24 hours; after that, or for an
   unknown job, it throws `NotFoundError` (`export.not_found`).
+- `exports.download(jobId, { asFile: true })` returns the same file as an `ExportFile`
+  (`{ kind: 'file', csv, rows, skipped, fieldTier, creditsCharged }`), read
+  from the export headers. A header that is missing or unreadable is
+  `undefined`, never an error. The job was charged when its file was made, so
+  the download sends no `X-Credits-Charged` and `creditsCharged` is
+  `undefined`.
 
 An export job reads the list when it runs, not when it was started. An export
 with more rows than one export may hold throws `InvalidRequestError`

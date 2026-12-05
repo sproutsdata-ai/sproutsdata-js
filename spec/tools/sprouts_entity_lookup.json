@@ -43,7 +43,7 @@
           "name",
           "id"
         ],
-        "description": "What the ids are. `company`: auto, domain, li_url or name. `person`: auto, li_url or name. `news_article`, `funding_round`, `job_opening`, `market_report`: id (the default) or name (a headline, the funded company, a job title or a report title; one name can match several documents). `patent`, `trend`, `academic_report`: omit it, their ids already are record ids. Omit it for company and person only when you hold record ids."
+        "description": "What the ids are. `company`: auto, domain, li_url or name. `person`: auto, li_url or name. `news_article`, `funding_round`, `job_opening`, `market_report`: id (the default), name (a headline, the funded company, a job title or a report title; one name can match several documents) or auto (ids when every value is a `d1_...` id, names otherwise; up to 50 values). `patent`, `trend`, `academic_report`: id or auto, which are the same; omit it, their ids already are record ids. Omit it for company and person to classify each value (`auto`)."
       },
       "employers": {
         "type": "array",
@@ -97,7 +97,7 @@
         }
       },
       "by": {
-        "description": "What the ids are. `company`: auto, domain, li_url or name. `person`: auto, li_url or name. `news_article`, `funding_round`, `job_opening`, `market_report`: id (the default) or name (a headline, the funded company, a job title or a report title; one name can match several documents). `patent`, `trend`, `academic_report`: omit it, their ids already are record ids. Omit it for company and person only when you hold record ids.",
+        "description": "What the ids are. `company`: auto, domain, li_url or name. `person`: auto, li_url or name. `news_article`, `funding_round`, `job_opening`, `market_report`: id (the default), name (a headline, the funded company, a job title or a report title; one name can match several documents) or auto (ids when every value is a `d1_...` id, names otherwise; up to 50 values). `patent`, `trend`, `academic_report`: id or auto, which are the same; omit it, their ids already are record ids. Omit it for company and person to classify each value (`auto`).",
         "type": [
           "string",
           "null"

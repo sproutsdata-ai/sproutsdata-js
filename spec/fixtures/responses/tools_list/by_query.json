@@ -12,14 +12,17 @@
           "typical_seconds": 20
         },
         "name": "Amazon product details",
+        "not_runnable_reason": null,
         "personal_data": false,
         "price": {
           "basis": "per_call",
           "charged": true,
           "credits": 3.0,
           "max_credits": 3.0,
-          "record_block": 10
+          "record_block": 10,
+          "source": "admin"
         },
+        "runnable": true,
         "summary": "Live details of one Amazon product, fetched from its product page.",
         "tags": [
           "amazon",
@@ -46,6 +49,7 @@
           "typical_seconds": 120
         },
         "name": "Amazon product by best sellers url",
+        "not_runnable_reason": "not_priced",
         "personal_data": false,
         "price": {
           "basis": "per_10_records",
@@ -54,6 +58,7 @@
           "max_credits": 0.0,
           "record_block": 10
         },
+        "runnable": false,
         "summary": "Returns Amazon product found by best sellers url, from the category url you give.",
         "tags": [
           "amazon",
@@ -75,6 +80,7 @@
           "typical_seconds": 120
         },
         "name": "Amazon product by category url",
+        "not_runnable_reason": "not_priced",
         "personal_data": false,
         "price": {
           "basis": "per_10_records",
@@ -83,6 +89,7 @@
           "max_credits": 0.0,
           "record_block": 10
         },
+        "runnable": false,
         "summary": "Returns Amazon product found by category url, from the url you give.",
         "tags": [
           "amazon",

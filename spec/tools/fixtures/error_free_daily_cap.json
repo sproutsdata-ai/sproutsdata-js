@@ -1,0 +1,50 @@
+{
+  "description": "A workspace on free credits that has spent its daily allowance for searches answers `429 credits.free_daily_cap`, with a `Retry-After` until 00:00 UTC and a next step that says to retry then. The tool answers in its own words: the free allowance is used up and resets the next day; not retryable, no `retry_after`, so the model is never told to wait or call again. (Run with retries disabled; the SDK never retries it anyway.)",
+  "tool": "sprouts_search",
+  "options": {},
+  "arguments": {
+    "query": "fintech companies in Berlin"
+  },
+  "response": {
+    "status": 429,
+    "headers": {
+      "X-Request-Id": "req_7f0c2d9e11",
+      "Retry-After": "41200"
+    },
+    "body": {
+      "type": "https://dashboard.sproutsdata.ai/errors/credits-free-daily-cap",
+      "title": "Daily free limit reached",
+      "status": 429,
+      "code": "credits.free_daily_cap",
+      "detail": "This workspace has reached its daily limit of 200 free credits for dsp.search.auto (200 used today). It resets at 00:00 UTC; buying credits removes the limit.",
+      "request_id": "req_7f0c2d9e11",
+      "next_step": "Buy credits to remove the daily free limit, or retry after 00:00 UTC (`Retry-After`).",
+      "extra": {
+        "action": "dsp.search.auto",
+        "daily_cap_credits": 200,
+        "used_credits": 200,
+        "resets_at": "2026-12-06T00:00:00Z"
+      }
+    }
+  },
+  "expected_request": {
+    "method": "POST",
+    "path": "/v1/search",
+    "body": {
+      "category": "company",
+      "limit": 10,
+      "mode": "auto",
+      "query": "fintech companies in Berlin"
+    }
+  },
+  "expected_output": {
+    "error": {
+      "code": "credits.free_daily_cap",
+      "field_errors": [],
+      "message": "This workspace has used up its free credits for this kind of call today. The free daily allowance resets at 00:00 UTC, the next day; buying credits removes the limit. Tell the user; a call before then is refused the same way.",
+      "request_id": "req_7f0c2d9e11",
+      "retry_after": null,
+      "retryable": false
+    }
+  }
+}

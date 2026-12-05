@@ -36,13 +36,16 @@ Every tool carries its `price`:
 `max_credits` on a tool is a run of the most records it can return, which for a tool that
 lists records can be large: a ceiling, not the price. Quote the input you mean to run
 instead: the quote's `max_credits` is what that run holds, and the most it can be charged.
-A tool with no price (`available: false`) cannot run.
+A tool with `runnable: false` cannot run, and `not_runnable_reason` says why:
+`not_priced` (a start answers 503 `tools.not_priced`) or `unavailable` (retired,
+paused or switched off). `price.source` is `admin` (a price set for the tool) or
+`catalog` (the Tools service's own).
 
 ## Find a tool, quote it, run it
 
 ```ts
 const found = await client.tools.list({ q: 'linkedin jobs by keyword', limit: 5 });
-for (const tool of found.items) console.log(tool.id, tool.price.basis, tool.price.credits, tool.available);
+for (const tool of found.items) console.log(tool.id, tool.price.basis, tool.price.credits, tool.runnable);
 
 const detail = await client.tools.retrieve('linkedin/job-find-by-keyword');
 console.log(detail.input_schema);

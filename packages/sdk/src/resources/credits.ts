@@ -11,7 +11,10 @@ import { Resource } from './resource.js';
 export class Credits extends Resource {
   /**
    * The balance: `balance`, `reserved` (held for runs), `available`, `debt`, `status`.
-   * `canAfford(credits, n)` compares `n` with `available`. A `frozen` wallet spends nothing
+   * `wallets` holds the three wallets the totals add up: `global` (bought credits),
+   * `free_platform` and `free_marketplace`. `canAfford(credits, n)` compares `n` with what the
+   * platform's calls may spend (free platform and global credits; `canAfford(credits, n, 'tools')`
+   * for a Tools run: free marketplace and global). A `frozen` wallet spends nothing
    * until Sprouts unfreezes it; a billed call then throws `WalletFrozenError`. `stale` says the
    * balance was read from a cache while the ledger was unreachable.
    */

@@ -87,6 +87,17 @@ describe('lists', () => {
     expect(all.results).toBeDefined();
     expect(r.sent.slice(2).map((s) => s.method)).toEqual(['DELETE', 'PATCH', 'GET', 'DELETE']);
   });
+
+  it('L4: a walk with maxResults counts the rows under `results`, and asks for no billed page it does not need', async () => {
+    const first = { ...recordedBody<{ results: unknown[] }>('lists_items', 'first_page'), next_cursor: 'c1', has_more: true };
+    const wanted = first.results.length;
+    expect(wanted).toBeGreaterThan(0);
+    const r = rig([respond('lists_items', 200, first), respond('lists_items', 200, first)]);
+    const rows = await collect(new Lists(r.transport).iterItems('l1', { limit: 25, maxResults: wanted + 1 }));
+    expect(rows).toHaveLength(wanted + 1);
+    expect(r.query(0)).toEqual({ limit: '25' });
+    expect(r.query(1)).toEqual({ limit: '1', cursor: 'c1' }); // only the row still wanted
+  });
 });
 
 describe('exports', () => {
@@ -101,9 +112,10 @@ describe('exports', () => {
   });
 
   it('X1: an answer that is neither is thrown', async () => {
-    const r = rig([{ status: 204 }, { status: 200, body: { not: 'csv' } }]);
+    const r = rig([{ status: 204 }, { status: 200, body: { not: 'csv' } }, { status: 200, body: { not: 'csv' } }]);
     await expect(new Lists(r.transport).export('l1')).rejects.toBeInstanceOf(APIResponseValidationError);
     await expect(new Exports(r.transport).download('j1')).rejects.toBeInstanceOf(APIResponseValidationError);
+    await expect(new Exports(r.transport).download('j1', { asFile: true })).rejects.toBeInstanceOf(APIResponseValidationError);
   });
 
   it('X2: list export takes offset and limit', async () => {
@@ -131,6 +143,16 @@ describe('exports', () => {
     expect(done.status).toBe('done');
     expect(r.clock.sleeps).toEqual([500, 750]);
     expect(text).toBe('entity_category,entity_id\r\ncompany,example-1.de\r\n');
+  });
+
+  it('X4: download asFile reads what the export headers say, and a missing or unreadable one as unknown', async () => {
+    const r = rig([recorded('exports_download', 'file'), { status: 200, raw_body: 'a\r\n', content_type: 'text/csv', headers: { 'x-export-row-count': 'many', 'x-export-skipped': '-1' } }]);
+    const exports = new Exports(r.transport);
+    const file = await exports.download('j1', { asFile: true });
+    expect([file.kind, file.rows, file.skipped, file.fieldTier, file.creditsCharged]).toEqual(['file', 50, 0, 'unlocked', undefined]);
+    expect(file.csv.length).toBeGreaterThan(0);
+    const odd = await exports.download('j2', { asFile: true });
+    expect([odd.csv, odd.rows, odd.skipped, odd.fieldTier, odd.creditsCharged]).toEqual(['a\r\n', undefined, undefined, undefined, undefined]);
   });
 
   it('X4: wait keeps the spec rhythm by default (spec/defaults.json exportWait)', async () => {

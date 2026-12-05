@@ -74,14 +74,17 @@ python -m scripts.gen_tool_schemas --check    # CI: fails while either is stale
 4. **Rules** (`messages.json` → `rules`), the first that applies refusing the
    call: search needs `query` or `filters` (`needs_query_or_filters`), where a
    `filters` that is `{}` once nulls are removed and a `query` that is empty or
-   only whitespace both count as absent; a `query` of only whitespace beside
+   only whitespace both count as absent, except that a category in `shaping.json`
+   → `domains_alone_categories` (`job_opening`, as the API takes it) may name only
+   `include_domains` or `exclude_domains`; a `query` of only whitespace beside
    filters is refused (`query_blank`), not dropped: the API refuses it;
    `category: "auto"` needs a `query`, `mode: "auto"`, and no filters, domains
    or `sort` (an empty `sort` too), and cannot run under
    baseline filters; domain lists need a domain category; a document category
    takes no `filters` (they are company and person filters:
-   `documents_take_no_filters`) and no `partial_matches`
-   (`partial_matches_entities_only`); a sort field may appear once; a lookup `by`
+   `documents_take_no_filters`), cannot run under baseline filters, which are
+   company and person filters too (`documents_conflict_with_application`), and
+   takes no `partial_matches` (`partial_matches_entities_only`); a sort field may appear once; a lookup `by`
    must be one the category accepts (`shaping.json` → `lookup_by`); a lookup's
    `employers` is for `person` only (`employers_person_only`), with `by` `name` or
    `auto` once defaulted (`employers_need_name`), and holds one entry per id
@@ -89,16 +92,20 @@ python -m scripts.gen_tool_schemas --check    # CI: fails while either is stale
 5. **Baseline filters** merge into the model's per sub-key: a filter the model
    did not set is added whole; one it did set keeps its own keys, and takes the
    application's value for every key the application sets. Each key whose value
-   changed adds an `application_filter` caveat. Not applied to `category: "auto"`.
+   changed adds an `application_filter` caveat. Only `company` and `person`
+   searches take them (`auto` and the document categories are refused under them).
 6. **Row cap** — `limit` above the toolset's `max_results` (1–25, default 25) is
    lowered to it, with a `limit_capped` caveat when the model asked explicitly.
 7. **The request.** Search sends `mode`, `category` (`auto` included), `limit`
-   and whatever else was given; `fields` is never sent, because `/v1/search` and
-   `/v1/similar` refuse it. Look-alike sends each anchor with its `by` and
+   and whatever else was given; `fields` is never sent: the API answers every field
+   without it, and the tools project rows themselves (`shaping.json`), the same way
+   for every category. Look-alike sends each anchor with its `by` and
    `weight`, and no `category` (companies are the only one). Lookup sends `ids`,
    and `by` when given or when the category has a default (`auto` for company and
-   person, `id` for the four named document categories, whose server default
-   would read a record id as a name). An id with an employer (its `employers`
+   person, `id` for the four named document categories, whose server default,
+   `auto`, would cap the call at 50 values as a name search does, where ids take
+   100). Patents, trends and academic reports accept `id` or `auto`, which are
+   the same, and are sent no `by`. An id with an employer (its `employers`
    entry, trimmed, not empty) is sent as `{"name": id, "company": employer}`, the
    others as they are. `fields` is sent for document categories and applied to the
    records returned for company and person, whose lookups take none. `cursor` is
@@ -238,7 +245,13 @@ answer (concept `gateway`: a 408, a 502, or a 504 without the API's code;
 (`connection_error`) after the request was sent. The SDK's own retries resend the
 call's key and are charged once; by the time a tool reports one of these, those
 retries are spent. A code that says a repeat cannot help (`quota.concurrency_exceeded`,
-`credits.refused`) has its own concept and is not retryable. A free tool would need
+`credits.refused`) has its own concept and is not retryable. A code in `shaping.json` →
+`own_message_codes` is answered in the tool's own words instead (the `messages.json`
+→ `errors` entry it names), with `retryable: false`, `retry_after: null` and no
+`field_errors`, keeping its `code` and `request_id`: `credits.free_daily_cap`, a
+workspace that has spent its free daily allowance, which the API answers as a 429
+whose `Retry-After` and next step say to wait until 00:00 UTC. A model is told the
+allowance is used up and resets the next day, never to wait or call again. A free tool would need
 its own list. A request that never left is
 retryable. An unreadable success is `response_invalid`.
 

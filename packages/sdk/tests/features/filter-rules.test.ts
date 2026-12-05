@@ -38,9 +38,31 @@ const REFUSED: readonly [string, object, object, string | RegExp][] = [
   ['topic size', { category: 'news_article', query: 'x' }, { topic: { or: Array.from({ length: 101 }, (_, i) => `k${String(i)}`) } }, 'filters.topic: at most 100 keywords'],
   ['topic blank', { category: 'trend', query: 'x' }, { topic: '  ' }, 'filters.topic: a keyword cannot be blank'],
   ['match_all', { category: 'funding_round', query: 'x' }, { investors: {} }, 'filters.investors: requires at least one entry in include or exclude'],
+  ['funding round', COMPANY, { funding_rounds: { rounds: [{}] } }, 'filters.funding_rounds.rounds[0]: each round needs a stage, a date, down_round or investors'],
+  ['funding round, down_round false', COMPANY, { funding_rounds: { rounds: [{ stages: ['series_a'] }, { down_round: false }] } }, 'rounds[1]: each round needs a stage'],
 ];
 
 describe('filter rules', () => {
+  it('a round that names something passes', () => {
+    expect(() => searchBody({ ...COMPANY, filters: { funding_rounds: { rounds: [{ down_round: true }, { gte: '2025-01-01' }] } } })).not.toThrow();
+  });
+
+  it('a keyword is counted in characters, as the API counts it: an emoji is one', () => {
+    expect(() => {
+      checkKeywordTree('search', '\u{1F680}'.repeat(60));
+    }).not.toThrow();
+    expect(() => {
+      checkKeywordTree('search', '\u{1F680}'.repeat(101));
+    }).toThrow('at most 100 characters');
+    expect(() => searchBody({ category: 'company', query: '\u{1F680}'.repeat(1500) })).not.toThrow();
+    expect(() => searchBody({ category: 'company', query: '\u{1F680}'.repeat(2001) })).toThrow('query: must be at most 2000 characters');
+  });
+
+  it('a domain is blank only as Python reads it (U+FEFF is not whitespace there)', () => {
+    expect(() => searchBody({ ...COMPANY, include_domains: ['\u001c'] })).toThrow('a domain cannot be blank');
+    expect(() => searchBody({ ...COMPANY, include_domains: ['\ufeff'] })).not.toThrow();
+  });
+
   it.each(REFUSED)('S7: %s is refused as the server refuses it', (_, base, filters, reason) => {
     expect(() => searchBody({ ...base, filters })).toThrow(reason);
   });

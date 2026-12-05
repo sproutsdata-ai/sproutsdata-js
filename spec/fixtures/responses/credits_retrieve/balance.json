@@ -7,7 +7,24 @@
     "rate_card": "2026-10-model-a",
     "reserved": 1.0,
     "stale": false,
-    "status": "active"
+    "status": "active",
+    "wallets": {
+      "free_marketplace": {
+        "available": 0.0,
+        "balance": 0.0,
+        "reserved": 0.0
+      },
+      "free_platform": {
+        "available": 0.0,
+        "balance": 0.0,
+        "reserved": 0.0
+      },
+      "global": {
+        "available": 948.43,
+        "balance": 949.43,
+        "reserved": 1.0
+      }
+    }
   },
   "headers": {
     "content-type": "application/json",

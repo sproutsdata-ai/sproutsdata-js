@@ -1,0 +1,32 @@
+{
+  "description": "An application's baseline filters are company and person filters, which a document search does not take: a patent search under them is refused before any request, as `category: \"auto\"` is, rather than sent with filters the API would refuse.",
+  "tool": "sprouts_search",
+  "options": {
+    "baseline_filters": {
+      "geo": {
+        "places": [
+          {
+            "value": "united states",
+            "level": "country"
+          }
+        ]
+      }
+    }
+  },
+  "arguments": {
+    "category": "patent",
+    "query": "solid-state battery electrolytes"
+  },
+  "response": null,
+  "expected_request": null,
+  "expected_output": {
+    "error": {
+      "code": "invalid_arguments",
+      "field_errors": [],
+      "message": "A `patent` search cannot apply the company and person constraints this application sets on every search. Search `company` or `person`.",
+      "request_id": null,
+      "retry_after": null,
+      "retryable": false
+    }
+  }
+}

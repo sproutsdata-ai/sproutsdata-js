@@ -94,6 +94,21 @@ function checkRequestId(value: string): string {
   return value;
 }
 
+/**
+ * The operations whose key the API stores as given rather than passing it on to its billing
+ * service: any value of 1 to 255 characters that is not blank (API: the enrichment routes'
+ * `MAX_IDEMPOTENCY_KEY`, and the feedback route's `Header(max_length=255)`). A header carries
+ * printable ASCII only, so that is what such a key may hold. Every other keyed route takes the
+ * narrower `DEFAULTS.idempotencyKeyPattern`.
+ */
+const FREE_FORM_KEYS: ReadonlySet<string> = new Set(['enrichmentCreate', 'enrichmentLookup', 'feedbackCreate']);
+const FREE_FORM_KEY = /^[\x20-\x7e]{1,255}$/;
+
+function keyAccepted(operation: string, key: string): boolean {
+  if (FREE_FORM_KEYS.has(operation)) return FREE_FORM_KEY.test(key) && key.trim() !== '' && key.trim() === key;
+  return DEFAULTS.idempotencyKeyPattern.test(key);
+}
+
 /** The caller's key, a fresh one, or none: only keyed operations read one. */
 function idempotencyKey(operation: OperationSpec & { readonly name: string }, given: string | undefined): string | undefined {
   if (operation.idempotency === 'none') {
@@ -102,10 +117,11 @@ function idempotencyKey(operation: OperationSpec & { readonly name: string }, gi
   }
   if (given === undefined) return newIdempotencyKey();
   // Checked at run time: callers are not all typed.
-  if (typeof given !== 'string' || !DEFAULTS.idempotencyKeyPattern.test(given)) {
-    throw new ClientValidationError(
-      `idempotencyKey must be 1 to 120 letters, digits or '.', '_', ':' or '-', as the API takes it: ${JSON.stringify(given)}.`,
-    );
+  if (typeof given !== 'string' || !keyAccepted(operation.name, given)) {
+    const rule = FREE_FORM_KEYS.has(operation.name)
+      ? '1 to 255 printable ASCII characters, without leading or trailing spaces'
+      : "1 to 120 letters, digits or '.', '_', ':' or '-'";
+    throw new ClientValidationError(`idempotencyKey must be ${rule}, as the API takes it: ${JSON.stringify(given)}.`);
   }
   return given;
 }

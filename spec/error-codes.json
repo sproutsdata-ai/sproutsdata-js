@@ -1,6 +1,6 @@
 {
   "$comment": "The error taxonomy every SDK maps: every code the API can send an API-key caller, at the version spec/openapi.json describes. Staff-only and internal codes (privacy.*) are left out. The Tools API's (tools.*, /tools/v1/*, in tools-api.json) are in; the codes a finished Tools run carries in its `error`, which are never an HTTP answer, are under `run_codes`. `concept` is the language-neutral name conformance cases use; each SDK maps it to an idiomatic class. `retry` is normative: an SDK that retries a code marked false is a bug. A code may be sent with a status other than its usual one (request.invalid on a 400): map by code, and by status only when the code is unknown.",
-  "version": 8,
+  "version": 9,
   "problem_media_type": "application/problem+json",
   "docs_base": "https://dashboard.sproutsdata.ai/errors/",
   "type_uri_rule": "docs_base + code with '.' and '_' replaced by '-'",
@@ -128,6 +128,19 @@
       "meaning": "An org chart call (the chart, its departments, locations or people) named a domain or LinkedIn page that no company record holds. Nothing was charged. Check the domain, or find the company with a search first. A company the index holds but has no org chart data for is a 422 instead."
     },
     {
+      "code": "credits.free_daily_cap",
+      "status": 429,
+      "concept": "rate_limit",
+      "retry": false,
+      "meaning": "A workspace that has never bought credits has spent its daily allowance of free credits for this action (search, look-alikes, lookups, relationships, org charts, enrichment or a Tools run). Nothing was charged and the answer is withheld. `extra` carries `action`, `daily_cap_credits`, `used_credits` and `resets_at`; its Retry-After is the next UTC midnight, so it is raised at once. Buying credits removes the limit.",
+      "extra_fields": [
+        "action",
+        "daily_cap_credits",
+        "used_credits",
+        "resets_at"
+      ]
+    },
+    {
       "code": "credits.idempotency_key_reused",
       "status": 409,
       "concept": "conflict",
@@ -178,7 +191,7 @@
       "status": 402,
       "concept": "wallet_frozen",
       "retry": false,
-      "meaning": "Sprouts staff froze this workspace's wallet: nothing can be charged until it is unfrozen. Contact support. Never retried."
+      "meaning": "SproutsData staff froze this workspace's wallet: nothing can be charged until it is unfrozen. Contact support. Never retried."
     },
     {
       "code": "enrichment.idempotency_key_reused",

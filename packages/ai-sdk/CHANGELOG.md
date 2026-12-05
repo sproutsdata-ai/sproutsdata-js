@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 — Unreleased
+## 0.1.0 — 2026-12-05
 
 - The lookup tool shows every candidate a name matches, up to 10, each with how it
   matched (`match`), and how many match in all (`total`, `has_more`); it takes a

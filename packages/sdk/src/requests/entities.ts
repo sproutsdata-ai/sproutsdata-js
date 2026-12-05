@@ -32,11 +32,16 @@ export function companyBody(what: string, params: CompanyLookupParams): W.Compan
 /** A person lookup's body, as `companyBody`; a `{ name, company }` value needs `by` `name` or `auto`. */
 export function personBody(what: string, params: PersonLookupParams): W.PersonLookup {
   const by = params.by === undefined ? 'auto' : (params.by ?? 'id');
-  if (Array.isArray(params.ids) && params.ids.some(isObject) && !NAMED_WITH_EMPLOYER.has(by)) {
+  // The API refuses only a value that names an employer (`PersonLookup.companies()`).
+  if (Array.isArray(params.ids) && params.ids.some(namesEmployer) && !NAMED_WITH_EMPLOYER.has(by)) {
     refuse(what, '`{name, company}` values need `by` `name` or `auto`');
   }
   const body: W.PersonLookup = { ids: params.ids, by, ...cursorOf(params) };
   return checked(what, body, 'PersonLookup', by !== 'id', 'resolving by `by`');
+}
+
+function namesEmployer(value: unknown): boolean {
+  return isObject(value) && typeof value['company'] === 'string' && value['company'] !== '';
 }
 
 /** A lookup by id of a patent, trend or academic report. */

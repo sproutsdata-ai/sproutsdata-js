@@ -153,7 +153,7 @@ export interface WaitOptions {
 /** How to fetch a search row again with `client.entities`: pass `ids: [value]`, and `by` when set. */
 export interface LookupRef {
   readonly category: W.ResultCategory;
-  /** `undefined`: the category's lookup takes ids only (patents, trends, academic reports). */
+  /** `undefined`: the category's lookup reads ids by default, so none is needed (patents, trends, academic reports). */
   readonly by: 'domain' | 'li_url' | 'id' | undefined;
   readonly value: string;
 }
@@ -178,9 +178,14 @@ export interface EnrichmentResultsParams {
   readonly cursor?: string;
 }
 
-/** A time window: each bound a `Date` or an ISO 8601 string. */
+/**
+ * A time window: each bound a `Date` (sent as its instant) or an ISO 8601 string (sent as is).
+ * A bare date as `to` (`'2026-11-30'`) covers that whole day, as the API reads it; a `Date` is
+ * an instant, so `to: new Date('2026-11-30')` stops at that day's midnight, UTC.
+ */
 export interface TimeWindow {
   readonly from?: Date | string;
+  /** The latest call (exclusive); a bare date (`YYYY-MM-DD`) covers that whole day. */
   readonly to?: Date | string;
 }
 

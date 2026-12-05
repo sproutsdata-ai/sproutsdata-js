@@ -15,6 +15,7 @@ export const REQUEST_ID_PATTERN: RegExp = /^[A-Za-z0-9_.:-]{1,128}$/;
 /** The server pages no further than this many results into one request. */
 export const MAX_PAGINATION_DEPTH = 10_000;
 
+
 /** The page size the server uses when a request sends no `limit`. */
 export const DEFAULT_PAGE_SIZE = 10;
 

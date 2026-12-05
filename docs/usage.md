@@ -29,9 +29,16 @@ if (!canAfford(credits, 50)) console.warn('Fewer than 50 credits available');
 | `has_paid` | Whether the workspace has paid for credits. |
 | `rate_card` | The price list the workspace is billed on. |
 | `stale` | The balance was read from a cache while the ledger was unreachable. |
+| `wallets` | The three wallets the figures above add up: `global`, `free_platform`, `free_marketplace`, each with its `balance`, `reserved` and `available`. |
 
-`canAfford(credits, n)` compares `n` with `available`. Credits do not come in
-lots and have no fixed expiry.
+`wallets` breaks the totals down: `global` (bought credits), `free_platform` and
+`free_marketplace`. Search, lookups, look-alikes, enrichment, org charts,
+relationships and agent runs spend free platform credits first, then global
+ones; Tools runs spend free marketplace credits first, then global ones.
+`canAfford(credits, n)` compares `n` with what the platform's calls may spend
+(`free_platform` and `global`); `canAfford(credits, n, 'tools')` with what a
+Tools run may (`free_marketplace` and `global`). Credits do not come in lots and
+have no fixed expiry.
 
 A billed call the workspace cannot pay for throws `InsufficientCreditsError`
 (402) and charges nothing; `err.availableCredits` and `err.requiredCredits` say
@@ -113,7 +120,8 @@ for await (const call of client.history.iterList({ action_type: 'dsp.search.fast
 - `credits_charged` is a decimal string (`"0.500"`), or `null` when the call
   was not metered. `latency_ms` may be `null`.
 - `status` is `pending`, `ok` or `failed`; `error_code` says why a call failed,
-  in the same codes the errors carry.
+  in the same codes the errors carry, and `error_reason` in one short sentence
+  safe to show (either may be absent).
 
 History rows are written in background batches after each answer, so a call
 made a moment ago may not be listed yet.
@@ -131,7 +139,8 @@ if (latest !== undefined) {
 }
 ```
 
-A row's `id` is a digit string, which `retrieve` takes as it is. An unknown id
+A row's `id` is a digit string (a Tools run's row has its `run_...` id), which
+`retrieve` takes as it is. An unknown id
 throws `NotFoundError` (`history.not_found`).
 
 `snapshot_state` is `present` when the answer was kept, `absent` when it was

@@ -17,7 +17,7 @@ export class Search extends Resource {
    * was sent with, so the server charges it once.
    *
    * `category` defaults to `company`; `auto` lets the question pick it (and takes only `query`,
-   * `mode`, `limit` and `cursor`). Document categories take their own `filters` and `sort`.
+   * `mode`, `partial_matches`, `fields`, `limit` and `cursor`). Document categories take their own `filters` and `sort`.
    *
    * @throws {ClientValidationError} The server would refuse these parameters (nothing is sent).
    * @throws {InsufficientCreditsError} Not enough credits for the call.

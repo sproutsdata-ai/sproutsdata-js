@@ -8,7 +8,7 @@
  */
 
 import { REQUEST_SHAPES, type RequestField, type RequestShape } from '../generated/request-shapes.js';
-import { isObject, present, refuse } from './build.js';
+import { chars, isObject, present, refuse } from './build.js';
 import { checkKeywordTree, KEYWORD_TREES, RULES } from './filters.js';
 
 /** Refuse `body` unless the server would accept it as a `type`. */
@@ -39,7 +39,7 @@ function checkMember(what: string, shape: RequestShape, name: string, value: unk
 
 function checkField(what: string, value: unknown, field: RequestField, path: string): void {
   if (typeof value === 'string' || Array.isArray(value)) {
-    bound(what, path, value.length, field.minLength, field.maxLength, typeof value === 'string' ? ' characters' : ' entries');
+    bound(what, path, typeof value === 'string' ? chars(value) : value.length, field.minLength, field.maxLength, typeof value === 'string' ? ' characters' : ' entries');
   }
   if (typeof value === 'number') bound(what, path, value, field.minimum, field.maximum, '');
   if (typeof value === 'string' && field.pattern !== undefined && !field.pattern.test(value)) {

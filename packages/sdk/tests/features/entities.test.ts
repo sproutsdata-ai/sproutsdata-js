@@ -121,6 +121,12 @@ describe('entities', () => {
     expect(r.sent).toHaveLength(0);
   });
 
+  it.each(['li_url', 'id'] as const)('N8: a `{name}` value with no employer is not refused (by %s), as the API does not', async (by) => {
+    const r = rig([recorded('entities_persons', 'by_name_with_employer')]);
+    await new Entities(r.transport).persons({ ids: [{ name: 'Alex Example' }, { name: 'Ada', company: '' }], by });
+    expect(r.sent).toHaveLength(1);
+  });
+
   it('N8: a value is checked as the server checks it', async () => {
     const entities = new Entities(rig([]).transport);
     await expect(entities.companies({ ids: [{ name: 'Acme' }] as never })).rejects.toThrow('entities.companies: ids[0]: must be a string');

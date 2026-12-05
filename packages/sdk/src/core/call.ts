@@ -155,6 +155,13 @@ function count(raw: string | undefined): number | undefined {
   return COUNT.test(text) ? Number(text) : undefined;
 }
 
+/** Call an operation that answers with a CSV file, and get its text with what its headers say about it. */
+export async function callCsvFile<K extends OperationName>(transport: Transport, name: K, input: Input<K>, options?: RequestOptions): Promise<ExportFile> {
+  const answer = await transport.send(operation(name), input, options);
+  if (answer.kind !== 'csv') throw new APIResponseValidationError(`${name} answered without a CSV file.`, { status: answer.meta.status, requestId: answer.meta.requestId });
+  return exportFile(answer.text, answer.meta.headers);
+}
+
 /** Call an operation that answers with a CSV file, and get its text. */
 export async function callCsv<K extends OperationName>(transport: Transport, name: K, input: Input<K>, options?: RequestOptions): Promise<string> {
   const answer = await transport.send(operation(name), input, options);

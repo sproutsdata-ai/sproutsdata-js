@@ -10,6 +10,48 @@ in `tools/` and the behavioural cases in `conformance/`.
 
 ---
 
+## 2026-12-05 — three wallets, a daily cap on free credits, whether a tool can run
+
+- **openapi.json**: `CreditsOut.wallets` (required): the workspace's three wallets, `global`,
+  `free_platform` and `free_marketplace` (`WalletsOut`, each a `WalletCreditsOut` with
+  `balance`, `reserved` and `available`); the top-level figures are their totals. Search,
+  lookups, look-alikes, enrichment, org charts, relationships and agent runs spend free
+  platform credits first, Tools runs free marketplace credits; bought credits are global.
+  `RunSummary.error_reason` and `RunDetail.error_reason` (optional): why a failed call
+  failed, one short sentence safe to show. Descriptions spell the company `SproutsData`.
+- **error-codes.json** (version 9): `credits.free_daily_cap` (429, `rate_limit`, never
+  retried): a workspace that has never bought credits has spent its daily free allowance for
+  an action. `extra` carries `action`, `daily_cap_credits`, `used_credits` and `resets_at`;
+  its `Retry-After` is the next UTC midnight. **retry-policy.json** (version 7) raises it at
+  once, with a conformance case (`retry/free-daily-cap-is-never-retried`).
+- **tools-api.json**: every catalog tool (`ToolSummary`, `ToolDetail`, a group's tools) and
+  every quote carries `runnable` and `not_runnable_reason` (`not_priced`, `unavailable` or
+  `null`); `available` is `false` too when it cannot run. `ToolPrice.source`: `admin` (a
+  price set for the tool) or `catalog` (the Tools service's own price, now every tool's
+  default). A Tools run start may answer `429 credits.free_daily_cap`.
+- **routes.json** (version 7): a list's items page under `results` (was `items`, which the
+  API stopped sending when lists took the standard envelope). `paging.depth_capped` marks the
+  cursors the API stops at 10,000 rows (search, look-alikes, lookups, org chart people,
+  relationships, agent runs); the others (a list's items, history, the ledger, feedback,
+  enrichment jobs, Tools runs) page as far as there are rows. A Tools run start's
+  `Idempotency-Key` is `optional`, as the API treats it (the SDKs still always send one).
+- **tools/**: `shaping.json` (version 8): patents, trends and academic reports accept `by`
+  `id` or `auto` (the same thing, so it is not sent); the four named document categories
+  accept `auto` too, and still default to `id` (`auto` caps a call at 50 values).
+  `messages.json` (version 9): `documents_conflict_with_application`, a document search
+  under the application's baseline filters, which are company and person filters the API
+  would refuse there; with a parity fixture. The search tool's `sort` takes at least one
+  clause, and a look-alike anchor's `value` at most 512 characters, as the API checks.
+- **tools/**, further: `shaping.json` (version 9) `own_message_codes` names the codes a tool
+  answers in its own words: `credits.free_daily_cap` gets `messages.json` (version 10)
+  `errors.free_daily_cap` (the free daily allowance is used up and resets at 00:00 UTC, the
+  next day), `retryable: false` and no `retry_after`, so a model is never told to wait or call
+  again (`fixtures/error_free_daily_cap.json`). `domains_alone_categories` (`job_opening`): a
+  job opening search may name only `include_domains` or `exclude_domains`, as the API takes it
+  (`fixtures/search_job_openings_by_domain.json`).
+- **Fixtures**: the credit balance carries `wallets`, and the Tools catalog and quotes
+  `runnable`, `not_runnable_reason` and `price.source`, as the API now answers them.
+
 ## 2026-12-03 — a tool's name may be long, its id at most 80 characters
 
 - **tools-api.json**: a tool's `{name}` path segment takes up to 78 characters (was 39): the

@@ -4,14 +4,14 @@
  * the HTTP, the retries and the paging rules are the core's.
  */
 
-import { callAnswer, callCsv, callExport, callJson, callPages, callStream, type Input, type JsonBody } from '../core/call.js';
+import { callAnswer, callCsv, callCsvFile, callExport, callJson, callPages, callStream, type Input, type JsonBody } from '../core/call.js';
 import type { Clock } from '../core/clock.js';
 import type { PageInput } from '../core/pagination.js';
 import type { ServerSentEvent } from '../core/sse.js';
 import type { RequestOptions, Transport } from '../core/transport.js';
 import type { OperationMap, OperationName } from '../generated/operations.js';
 import { checkMaxResults } from '../requests/build.js';
-import type { ExportResult } from '../types/index.js';
+import type { ExportFile, ExportResult } from '../types/index.js';
 
 export class Resource {
   readonly #transport: Transport;
@@ -54,6 +54,11 @@ export class Resource {
   /** Call an operation that answers with a CSV file. */
   protected csv<K extends OperationName>(name: K, input: Input<K>, options?: RequestOptions): Promise<string> {
     return callCsv(this.#transport, name, input, options);
+  }
+
+  /** Call an operation that answers with a CSV file, and read what its headers say about it. */
+  protected csvFile<K extends OperationName>(name: K, input: Input<K>, options?: RequestOptions): Promise<ExportFile> {
+    return callCsvFile(this.#transport, name, input, options);
   }
 
   /** Call an operation that answers with no body. */

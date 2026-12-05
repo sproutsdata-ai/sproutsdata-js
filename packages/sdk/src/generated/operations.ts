@@ -17,6 +17,8 @@ export interface Paging {
   readonly cursorIn?: 'body' | 'query';
   /** The cursor is bound to `limit` too: the page size must not change between pages. */
   readonly bindsLimit?: true;
+  /** The cursor carries its offset, and the API pages no further than 10,000 rows (`pagination.depth_exceeded`). */
+  readonly depthCapped?: true;
   /** The rows may still be growing: every page carries a cursor to read on from later, so a walk goes on only while `has_more` is true (an agent run's results while it runs). */
   readonly openEnded?: true;
 }
@@ -44,15 +46,15 @@ export interface Operations {
   readonly enrichmentLookup: { readonly method: 'POST'; readonly path: '/v1/enrichment/lookups'; readonly routeClass: 'keyed'; readonly response: 'json'; readonly idempotency: 'optional' };
   readonly enrichmentResults: { readonly method: 'GET'; readonly path: '/v1/enrichment/jobs/{job_id}/results'; readonly routeClass: 'safe'; readonly response: 'json'; readonly idempotency: 'none'; readonly paging: { readonly style: 'cursor'; readonly items: 'results'; readonly cursorIn: 'query' } };
   readonly enrichmentRetrieve: { readonly method: 'GET'; readonly path: '/v1/enrichment/jobs/{job_id}'; readonly routeClass: 'safe'; readonly response: 'json'; readonly idempotency: 'none' };
-  readonly entitiesAcademicReports: { readonly method: 'POST'; readonly path: '/v1/entities/academic-reports'; readonly routeClass: 'keyed'; readonly response: 'json'; readonly idempotency: 'optional'; readonly paging: { readonly style: 'cursor'; readonly items: 'results'; readonly cursorIn: 'body' } };
-  readonly entitiesCompanies: { readonly method: 'POST'; readonly path: '/v1/entities/companies'; readonly routeClass: 'keyed'; readonly response: 'json'; readonly idempotency: 'optional'; readonly paging: { readonly style: 'cursor'; readonly items: 'results'; readonly cursorIn: 'body' } };
-  readonly entitiesFundings: { readonly method: 'POST'; readonly path: '/v1/entities/fundings'; readonly routeClass: 'keyed'; readonly response: 'json'; readonly idempotency: 'optional'; readonly paging: { readonly style: 'cursor'; readonly items: 'results'; readonly cursorIn: 'body' } };
-  readonly entitiesJobOpenings: { readonly method: 'POST'; readonly path: '/v1/entities/job-openings'; readonly routeClass: 'keyed'; readonly response: 'json'; readonly idempotency: 'optional'; readonly paging: { readonly style: 'cursor'; readonly items: 'results'; readonly cursorIn: 'body' } };
-  readonly entitiesMarketReports: { readonly method: 'POST'; readonly path: '/v1/entities/market-reports'; readonly routeClass: 'keyed'; readonly response: 'json'; readonly idempotency: 'optional'; readonly paging: { readonly style: 'cursor'; readonly items: 'results'; readonly cursorIn: 'body' } };
-  readonly entitiesNews: { readonly method: 'POST'; readonly path: '/v1/entities/news'; readonly routeClass: 'keyed'; readonly response: 'json'; readonly idempotency: 'optional'; readonly paging: { readonly style: 'cursor'; readonly items: 'results'; readonly cursorIn: 'body' } };
-  readonly entitiesPatents: { readonly method: 'POST'; readonly path: '/v1/entities/patents'; readonly routeClass: 'keyed'; readonly response: 'json'; readonly idempotency: 'optional'; readonly paging: { readonly style: 'cursor'; readonly items: 'results'; readonly cursorIn: 'body' } };
-  readonly entitiesPersons: { readonly method: 'POST'; readonly path: '/v1/entities/persons'; readonly routeClass: 'keyed'; readonly response: 'json'; readonly idempotency: 'optional'; readonly paging: { readonly style: 'cursor'; readonly items: 'results'; readonly cursorIn: 'body' } };
-  readonly entitiesTrends: { readonly method: 'POST'; readonly path: '/v1/entities/trends'; readonly routeClass: 'keyed'; readonly response: 'json'; readonly idempotency: 'optional'; readonly paging: { readonly style: 'cursor'; readonly items: 'results'; readonly cursorIn: 'body' } };
+  readonly entitiesAcademicReports: { readonly method: 'POST'; readonly path: '/v1/entities/academic-reports'; readonly routeClass: 'keyed'; readonly response: 'json'; readonly idempotency: 'optional'; readonly paging: { readonly style: 'cursor'; readonly items: 'results'; readonly cursorIn: 'body'; readonly depthCapped: true } };
+  readonly entitiesCompanies: { readonly method: 'POST'; readonly path: '/v1/entities/companies'; readonly routeClass: 'keyed'; readonly response: 'json'; readonly idempotency: 'optional'; readonly paging: { readonly style: 'cursor'; readonly items: 'results'; readonly cursorIn: 'body'; readonly depthCapped: true } };
+  readonly entitiesFundings: { readonly method: 'POST'; readonly path: '/v1/entities/fundings'; readonly routeClass: 'keyed'; readonly response: 'json'; readonly idempotency: 'optional'; readonly paging: { readonly style: 'cursor'; readonly items: 'results'; readonly cursorIn: 'body'; readonly depthCapped: true } };
+  readonly entitiesJobOpenings: { readonly method: 'POST'; readonly path: '/v1/entities/job-openings'; readonly routeClass: 'keyed'; readonly response: 'json'; readonly idempotency: 'optional'; readonly paging: { readonly style: 'cursor'; readonly items: 'results'; readonly cursorIn: 'body'; readonly depthCapped: true } };
+  readonly entitiesMarketReports: { readonly method: 'POST'; readonly path: '/v1/entities/market-reports'; readonly routeClass: 'keyed'; readonly response: 'json'; readonly idempotency: 'optional'; readonly paging: { readonly style: 'cursor'; readonly items: 'results'; readonly cursorIn: 'body'; readonly depthCapped: true } };
+  readonly entitiesNews: { readonly method: 'POST'; readonly path: '/v1/entities/news'; readonly routeClass: 'keyed'; readonly response: 'json'; readonly idempotency: 'optional'; readonly paging: { readonly style: 'cursor'; readonly items: 'results'; readonly cursorIn: 'body'; readonly depthCapped: true } };
+  readonly entitiesPatents: { readonly method: 'POST'; readonly path: '/v1/entities/patents'; readonly routeClass: 'keyed'; readonly response: 'json'; readonly idempotency: 'optional'; readonly paging: { readonly style: 'cursor'; readonly items: 'results'; readonly cursorIn: 'body'; readonly depthCapped: true } };
+  readonly entitiesPersons: { readonly method: 'POST'; readonly path: '/v1/entities/persons'; readonly routeClass: 'keyed'; readonly response: 'json'; readonly idempotency: 'optional'; readonly paging: { readonly style: 'cursor'; readonly items: 'results'; readonly cursorIn: 'body'; readonly depthCapped: true } };
+  readonly entitiesTrends: { readonly method: 'POST'; readonly path: '/v1/entities/trends'; readonly routeClass: 'keyed'; readonly response: 'json'; readonly idempotency: 'optional'; readonly paging: { readonly style: 'cursor'; readonly items: 'results'; readonly cursorIn: 'body'; readonly depthCapped: true } };
   readonly exportsDownload: { readonly method: 'GET'; readonly path: '/v1/exports/{job_id}/file'; readonly routeClass: 'safe'; readonly response: 'csv'; readonly idempotency: 'none' };
   readonly exportsRetrieve: { readonly method: 'GET'; readonly path: '/v1/exports/{job_id}'; readonly routeClass: 'safe'; readonly response: 'json'; readonly idempotency: 'none' };
   readonly feedbackCreate: { readonly method: 'POST'; readonly path: '/v1/feedback'; readonly routeClass: 'keyed'; readonly response: 'json'; readonly idempotency: 'optional' };
@@ -68,28 +70,28 @@ export interface Operations {
   readonly listsCreate: { readonly method: 'POST'; readonly path: '/v1/lists'; readonly routeClass: 'once'; readonly response: 'json'; readonly idempotency: 'none' };
   readonly listsDelete: { readonly method: 'DELETE'; readonly path: '/v1/lists/{list_id}'; readonly routeClass: 'once'; readonly response: 'empty'; readonly idempotency: 'none' };
   readonly listsExport: { readonly method: 'POST'; readonly path: '/v1/lists/{list_id}/export'; readonly routeClass: 'billed'; readonly response: 'csv_or_job'; readonly idempotency: 'none' };
-  readonly listsItems: { readonly method: 'GET'; readonly path: '/v1/lists/{list_id}/items'; readonly routeClass: 'billed'; readonly response: 'json'; readonly idempotency: 'none'; readonly paging: { readonly style: 'cursor'; readonly items: 'items'; readonly cursorIn: 'query' } };
+  readonly listsItems: { readonly method: 'GET'; readonly path: '/v1/lists/{list_id}/items'; readonly routeClass: 'billed'; readonly response: 'json'; readonly idempotency: 'none'; readonly paging: { readonly style: 'cursor'; readonly items: 'results'; readonly cursorIn: 'query' } };
   readonly listsList: { readonly method: 'GET'; readonly path: '/v1/lists'; readonly routeClass: 'safe'; readonly response: 'json'; readonly idempotency: 'none' };
   readonly listsRemoveItems: { readonly method: 'DELETE'; readonly path: '/v1/lists/{list_id}/items'; readonly routeClass: 'safe'; readonly response: 'json'; readonly idempotency: 'none' };
   readonly listsRename: { readonly method: 'PATCH'; readonly path: '/v1/lists/{list_id}'; readonly routeClass: 'safe'; readonly response: 'json'; readonly idempotency: 'none' };
   readonly orgChart: { readonly method: 'POST'; readonly path: '/v1/org-chart'; readonly routeClass: 'keyed'; readonly response: 'json'; readonly idempotency: 'optional' };
   readonly orgChartDepartments: { readonly method: 'POST'; readonly path: '/v1/org-chart/departments'; readonly routeClass: 'keyed'; readonly response: 'json'; readonly idempotency: 'optional' };
   readonly orgChartLocations: { readonly method: 'POST'; readonly path: '/v1/org-chart/locations'; readonly routeClass: 'keyed'; readonly response: 'json'; readonly idempotency: 'optional' };
-  readonly orgChartPeople: { readonly method: 'POST'; readonly path: '/v1/org-chart/people'; readonly routeClass: 'keyed'; readonly response: 'json'; readonly idempotency: 'optional'; readonly paging: { readonly style: 'cursor'; readonly items: 'results'; readonly cursorIn: 'body' } };
+  readonly orgChartPeople: { readonly method: 'POST'; readonly path: '/v1/org-chart/people'; readonly routeClass: 'keyed'; readonly response: 'json'; readonly idempotency: 'optional'; readonly paging: { readonly style: 'cursor'; readonly items: 'results'; readonly cursorIn: 'body'; readonly depthCapped: true } };
   readonly orgChartTaxonomy: { readonly method: 'GET'; readonly path: '/v1/org-chart/taxonomy'; readonly routeClass: 'safe'; readonly response: 'json'; readonly idempotency: 'none' };
-  readonly relationships: { readonly method: 'POST'; readonly path: '/v1/relationships'; readonly routeClass: 'keyed'; readonly response: 'json'; readonly idempotency: 'optional'; readonly paging: { readonly style: 'cursor'; readonly items: 'results'; readonly cursorIn: 'body' } };
+  readonly relationships: { readonly method: 'POST'; readonly path: '/v1/relationships'; readonly routeClass: 'keyed'; readonly response: 'json'; readonly idempotency: 'optional'; readonly paging: { readonly style: 'cursor'; readonly items: 'results'; readonly cursorIn: 'body'; readonly depthCapped: true } };
   readonly relationshipsAsk: { readonly method: 'POST'; readonly path: '/v1/relationships/ask'; readonly routeClass: 'keyed'; readonly response: 'json'; readonly idempotency: 'optional' };
   readonly relationshipsInstitutions: { readonly method: 'POST'; readonly path: '/v1/relationships/institutions'; readonly routeClass: 'keyed'; readonly response: 'json'; readonly idempotency: 'optional' };
-  readonly relationshipsReach: { readonly method: 'POST'; readonly path: '/v1/relationships/reach'; readonly routeClass: 'keyed'; readonly response: 'json'; readonly idempotency: 'optional'; readonly paging: { readonly style: 'cursor'; readonly items: 'results'; readonly cursorIn: 'body'; readonly bindsLimit: true } };
+  readonly relationshipsReach: { readonly method: 'POST'; readonly path: '/v1/relationships/reach'; readonly routeClass: 'keyed'; readonly response: 'json'; readonly idempotency: 'optional'; readonly paging: { readonly style: 'cursor'; readonly items: 'results'; readonly cursorIn: 'body'; readonly bindsLimit: true; readonly depthCapped: true } };
   readonly runsCancel: { readonly method: 'POST'; readonly path: '/v1/agents/runs/{run_id}/cancel'; readonly routeClass: 'safe'; readonly response: 'json'; readonly idempotency: 'none' };
   readonly runsCreate: { readonly method: 'POST'; readonly path: '/v1/agents/runs'; readonly routeClass: 'billed'; readonly response: 'json'; readonly idempotency: 'none' };
   readonly runsEvents: { readonly method: 'GET'; readonly path: '/v1/agents/runs/{run_id}/events'; readonly routeClass: 'safe'; readonly response: 'sse'; readonly idempotency: 'none' };
-  readonly runsList: { readonly method: 'GET'; readonly path: '/v1/agents/runs'; readonly routeClass: 'safe'; readonly response: 'json'; readonly idempotency: 'none'; readonly paging: { readonly style: 'cursor'; readonly items: 'results'; readonly cursorIn: 'query' } };
-  readonly runsResults: { readonly method: 'GET'; readonly path: '/v1/agents/runs/{run_id}/results'; readonly routeClass: 'safe'; readonly response: 'json'; readonly idempotency: 'none'; readonly paging: { readonly style: 'cursor'; readonly items: 'results'; readonly cursorIn: 'query'; readonly openEnded: true } };
+  readonly runsList: { readonly method: 'GET'; readonly path: '/v1/agents/runs'; readonly routeClass: 'safe'; readonly response: 'json'; readonly idempotency: 'none'; readonly paging: { readonly style: 'cursor'; readonly items: 'results'; readonly cursorIn: 'query'; readonly depthCapped: true } };
+  readonly runsResults: { readonly method: 'GET'; readonly path: '/v1/agents/runs/{run_id}/results'; readonly routeClass: 'safe'; readonly response: 'json'; readonly idempotency: 'none'; readonly paging: { readonly style: 'cursor'; readonly items: 'results'; readonly cursorIn: 'query'; readonly depthCapped: true; readonly openEnded: true } };
   readonly runsRetrieve: { readonly method: 'GET'; readonly path: '/v1/agents/runs/{run_id}'; readonly routeClass: 'safe'; readonly response: 'json'; readonly idempotency: 'none' };
-  readonly search: { readonly method: 'POST'; readonly path: '/v1/search'; readonly routeClass: 'keyed'; readonly response: 'json'; readonly idempotency: 'optional'; readonly paging: { readonly style: 'cursor'; readonly items: 'results'; readonly cursorIn: 'body' } };
+  readonly search: { readonly method: 'POST'; readonly path: '/v1/search'; readonly routeClass: 'keyed'; readonly response: 'json'; readonly idempotency: 'optional'; readonly paging: { readonly style: 'cursor'; readonly items: 'results'; readonly cursorIn: 'body'; readonly depthCapped: true } };
   readonly searchExport: { readonly method: 'POST'; readonly path: '/v1/search/export'; readonly routeClass: 'billed'; readonly response: 'csv_or_job'; readonly idempotency: 'none' };
-  readonly similar: { readonly method: 'POST'; readonly path: '/v1/similar'; readonly routeClass: 'keyed'; readonly response: 'json'; readonly idempotency: 'optional'; readonly paging: { readonly style: 'cursor'; readonly items: 'results'; readonly cursorIn: 'body' } };
+  readonly similar: { readonly method: 'POST'; readonly path: '/v1/similar'; readonly routeClass: 'keyed'; readonly response: 'json'; readonly idempotency: 'optional'; readonly paging: { readonly style: 'cursor'; readonly items: 'results'; readonly cursorIn: 'body'; readonly depthCapped: true } };
   readonly sorts: { readonly method: 'GET'; readonly path: '/v1/sorts/{category}'; readonly routeClass: 'safe'; readonly response: 'json'; readonly idempotency: 'none' };
   readonly toolsCancelRun: { readonly method: 'POST'; readonly path: '/tools/v1/runs/{run_id}/cancel'; readonly routeClass: 'safe'; readonly response: 'json'; readonly idempotency: 'none' };
   readonly toolsCategories: { readonly method: 'GET'; readonly path: '/tools/v1/categories'; readonly routeClass: 'safe'; readonly response: 'json'; readonly idempotency: 'none' };
@@ -100,7 +102,7 @@ export interface Operations {
   readonly toolsQuote: { readonly method: 'POST'; readonly path: '/tools/v1/tools/{area}/{name}/quote'; readonly routeClass: 'safe'; readonly response: 'json'; readonly idempotency: 'none' };
   readonly toolsRun: { readonly method: 'GET'; readonly path: '/tools/v1/runs/{run_id}'; readonly routeClass: 'safe'; readonly response: 'json'; readonly idempotency: 'none' };
   readonly toolsRuns: { readonly method: 'GET'; readonly path: '/tools/v1/runs'; readonly routeClass: 'safe'; readonly response: 'json'; readonly idempotency: 'none'; readonly paging: { readonly style: 'cursor'; readonly items: 'items'; readonly cursorIn: 'query' } };
-  readonly toolsStartRun: { readonly method: 'POST'; readonly path: '/tools/v1/runs'; readonly routeClass: 'keyed'; readonly response: 'json'; readonly idempotency: 'required' };
+  readonly toolsStartRun: { readonly method: 'POST'; readonly path: '/tools/v1/runs'; readonly routeClass: 'keyed'; readonly response: 'json'; readonly idempotency: 'optional' };
 }
 
 /** Every operation the SDK wraps, by its SDK name. */
@@ -116,15 +118,15 @@ export const OPERATIONS: Operations = {
   enrichmentLookup: { method: 'POST', path: '/v1/enrichment/lookups', routeClass: 'keyed', response: 'json', idempotency: 'optional' },
   enrichmentResults: { method: 'GET', path: '/v1/enrichment/jobs/{job_id}/results', routeClass: 'safe', response: 'json', idempotency: 'none', paging: { style: 'cursor', items: 'results', cursorIn: 'query' } },
   enrichmentRetrieve: { method: 'GET', path: '/v1/enrichment/jobs/{job_id}', routeClass: 'safe', response: 'json', idempotency: 'none' },
-  entitiesAcademicReports: { method: 'POST', path: '/v1/entities/academic-reports', routeClass: 'keyed', response: 'json', idempotency: 'optional', paging: { style: 'cursor', items: 'results', cursorIn: 'body' } },
-  entitiesCompanies: { method: 'POST', path: '/v1/entities/companies', routeClass: 'keyed', response: 'json', idempotency: 'optional', paging: { style: 'cursor', items: 'results', cursorIn: 'body' } },
-  entitiesFundings: { method: 'POST', path: '/v1/entities/fundings', routeClass: 'keyed', response: 'json', idempotency: 'optional', paging: { style: 'cursor', items: 'results', cursorIn: 'body' } },
-  entitiesJobOpenings: { method: 'POST', path: '/v1/entities/job-openings', routeClass: 'keyed', response: 'json', idempotency: 'optional', paging: { style: 'cursor', items: 'results', cursorIn: 'body' } },
-  entitiesMarketReports: { method: 'POST', path: '/v1/entities/market-reports', routeClass: 'keyed', response: 'json', idempotency: 'optional', paging: { style: 'cursor', items: 'results', cursorIn: 'body' } },
-  entitiesNews: { method: 'POST', path: '/v1/entities/news', routeClass: 'keyed', response: 'json', idempotency: 'optional', paging: { style: 'cursor', items: 'results', cursorIn: 'body' } },
-  entitiesPatents: { method: 'POST', path: '/v1/entities/patents', routeClass: 'keyed', response: 'json', idempotency: 'optional', paging: { style: 'cursor', items: 'results', cursorIn: 'body' } },
-  entitiesPersons: { method: 'POST', path: '/v1/entities/persons', routeClass: 'keyed', response: 'json', idempotency: 'optional', paging: { style: 'cursor', items: 'results', cursorIn: 'body' } },
-  entitiesTrends: { method: 'POST', path: '/v1/entities/trends', routeClass: 'keyed', response: 'json', idempotency: 'optional', paging: { style: 'cursor', items: 'results', cursorIn: 'body' } },
+  entitiesAcademicReports: { method: 'POST', path: '/v1/entities/academic-reports', routeClass: 'keyed', response: 'json', idempotency: 'optional', paging: { style: 'cursor', items: 'results', cursorIn: 'body', depthCapped: true } },
+  entitiesCompanies: { method: 'POST', path: '/v1/entities/companies', routeClass: 'keyed', response: 'json', idempotency: 'optional', paging: { style: 'cursor', items: 'results', cursorIn: 'body', depthCapped: true } },
+  entitiesFundings: { method: 'POST', path: '/v1/entities/fundings', routeClass: 'keyed', response: 'json', idempotency: 'optional', paging: { style: 'cursor', items: 'results', cursorIn: 'body', depthCapped: true } },
+  entitiesJobOpenings: { method: 'POST', path: '/v1/entities/job-openings', routeClass: 'keyed', response: 'json', idempotency: 'optional', paging: { style: 'cursor', items: 'results', cursorIn: 'body', depthCapped: true } },
+  entitiesMarketReports: { method: 'POST', path: '/v1/entities/market-reports', routeClass: 'keyed', response: 'json', idempotency: 'optional', paging: { style: 'cursor', items: 'results', cursorIn: 'body', depthCapped: true } },
+  entitiesNews: { method: 'POST', path: '/v1/entities/news', routeClass: 'keyed', response: 'json', idempotency: 'optional', paging: { style: 'cursor', items: 'results', cursorIn: 'body', depthCapped: true } },
+  entitiesPatents: { method: 'POST', path: '/v1/entities/patents', routeClass: 'keyed', response: 'json', idempotency: 'optional', paging: { style: 'cursor', items: 'results', cursorIn: 'body', depthCapped: true } },
+  entitiesPersons: { method: 'POST', path: '/v1/entities/persons', routeClass: 'keyed', response: 'json', idempotency: 'optional', paging: { style: 'cursor', items: 'results', cursorIn: 'body', depthCapped: true } },
+  entitiesTrends: { method: 'POST', path: '/v1/entities/trends', routeClass: 'keyed', response: 'json', idempotency: 'optional', paging: { style: 'cursor', items: 'results', cursorIn: 'body', depthCapped: true } },
   exportsDownload: { method: 'GET', path: '/v1/exports/{job_id}/file', routeClass: 'safe', response: 'csv', idempotency: 'none' },
   exportsRetrieve: { method: 'GET', path: '/v1/exports/{job_id}', routeClass: 'safe', response: 'json', idempotency: 'none' },
   feedbackCreate: { method: 'POST', path: '/v1/feedback', routeClass: 'keyed', response: 'json', idempotency: 'optional' },
@@ -140,28 +142,28 @@ export const OPERATIONS: Operations = {
   listsCreate: { method: 'POST', path: '/v1/lists', routeClass: 'once', response: 'json', idempotency: 'none' },
   listsDelete: { method: 'DELETE', path: '/v1/lists/{list_id}', routeClass: 'once', response: 'empty', idempotency: 'none' },
   listsExport: { method: 'POST', path: '/v1/lists/{list_id}/export', routeClass: 'billed', response: 'csv_or_job', idempotency: 'none' },
-  listsItems: { method: 'GET', path: '/v1/lists/{list_id}/items', routeClass: 'billed', response: 'json', idempotency: 'none', paging: { style: 'cursor', items: 'items', cursorIn: 'query' } },
+  listsItems: { method: 'GET', path: '/v1/lists/{list_id}/items', routeClass: 'billed', response: 'json', idempotency: 'none', paging: { style: 'cursor', items: 'results', cursorIn: 'query' } },
   listsList: { method: 'GET', path: '/v1/lists', routeClass: 'safe', response: 'json', idempotency: 'none' },
   listsRemoveItems: { method: 'DELETE', path: '/v1/lists/{list_id}/items', routeClass: 'safe', response: 'json', idempotency: 'none' },
   listsRename: { method: 'PATCH', path: '/v1/lists/{list_id}', routeClass: 'safe', response: 'json', idempotency: 'none' },
   orgChart: { method: 'POST', path: '/v1/org-chart', routeClass: 'keyed', response: 'json', idempotency: 'optional' },
   orgChartDepartments: { method: 'POST', path: '/v1/org-chart/departments', routeClass: 'keyed', response: 'json', idempotency: 'optional' },
   orgChartLocations: { method: 'POST', path: '/v1/org-chart/locations', routeClass: 'keyed', response: 'json', idempotency: 'optional' },
-  orgChartPeople: { method: 'POST', path: '/v1/org-chart/people', routeClass: 'keyed', response: 'json', idempotency: 'optional', paging: { style: 'cursor', items: 'results', cursorIn: 'body' } },
+  orgChartPeople: { method: 'POST', path: '/v1/org-chart/people', routeClass: 'keyed', response: 'json', idempotency: 'optional', paging: { style: 'cursor', items: 'results', cursorIn: 'body', depthCapped: true } },
   orgChartTaxonomy: { method: 'GET', path: '/v1/org-chart/taxonomy', routeClass: 'safe', response: 'json', idempotency: 'none' },
-  relationships: { method: 'POST', path: '/v1/relationships', routeClass: 'keyed', response: 'json', idempotency: 'optional', paging: { style: 'cursor', items: 'results', cursorIn: 'body' } },
+  relationships: { method: 'POST', path: '/v1/relationships', routeClass: 'keyed', response: 'json', idempotency: 'optional', paging: { style: 'cursor', items: 'results', cursorIn: 'body', depthCapped: true } },
   relationshipsAsk: { method: 'POST', path: '/v1/relationships/ask', routeClass: 'keyed', response: 'json', idempotency: 'optional' },
   relationshipsInstitutions: { method: 'POST', path: '/v1/relationships/institutions', routeClass: 'keyed', response: 'json', idempotency: 'optional' },
-  relationshipsReach: { method: 'POST', path: '/v1/relationships/reach', routeClass: 'keyed', response: 'json', idempotency: 'optional', paging: { style: 'cursor', items: 'results', cursorIn: 'body', bindsLimit: true } },
+  relationshipsReach: { method: 'POST', path: '/v1/relationships/reach', routeClass: 'keyed', response: 'json', idempotency: 'optional', paging: { style: 'cursor', items: 'results', cursorIn: 'body', bindsLimit: true, depthCapped: true } },
   runsCancel: { method: 'POST', path: '/v1/agents/runs/{run_id}/cancel', routeClass: 'safe', response: 'json', idempotency: 'none' },
   runsCreate: { method: 'POST', path: '/v1/agents/runs', routeClass: 'billed', response: 'json', idempotency: 'none' },
   runsEvents: { method: 'GET', path: '/v1/agents/runs/{run_id}/events', routeClass: 'safe', response: 'sse', idempotency: 'none' },
-  runsList: { method: 'GET', path: '/v1/agents/runs', routeClass: 'safe', response: 'json', idempotency: 'none', paging: { style: 'cursor', items: 'results', cursorIn: 'query' } },
-  runsResults: { method: 'GET', path: '/v1/agents/runs/{run_id}/results', routeClass: 'safe', response: 'json', idempotency: 'none', paging: { style: 'cursor', items: 'results', cursorIn: 'query', openEnded: true } },
+  runsList: { method: 'GET', path: '/v1/agents/runs', routeClass: 'safe', response: 'json', idempotency: 'none', paging: { style: 'cursor', items: 'results', cursorIn: 'query', depthCapped: true } },
+  runsResults: { method: 'GET', path: '/v1/agents/runs/{run_id}/results', routeClass: 'safe', response: 'json', idempotency: 'none', paging: { style: 'cursor', items: 'results', cursorIn: 'query', depthCapped: true, openEnded: true } },
   runsRetrieve: { method: 'GET', path: '/v1/agents/runs/{run_id}', routeClass: 'safe', response: 'json', idempotency: 'none' },
-  search: { method: 'POST', path: '/v1/search', routeClass: 'keyed', response: 'json', idempotency: 'optional', paging: { style: 'cursor', items: 'results', cursorIn: 'body' } },
+  search: { method: 'POST', path: '/v1/search', routeClass: 'keyed', response: 'json', idempotency: 'optional', paging: { style: 'cursor', items: 'results', cursorIn: 'body', depthCapped: true } },
   searchExport: { method: 'POST', path: '/v1/search/export', routeClass: 'billed', response: 'csv_or_job', idempotency: 'none' },
-  similar: { method: 'POST', path: '/v1/similar', routeClass: 'keyed', response: 'json', idempotency: 'optional', paging: { style: 'cursor', items: 'results', cursorIn: 'body' } },
+  similar: { method: 'POST', path: '/v1/similar', routeClass: 'keyed', response: 'json', idempotency: 'optional', paging: { style: 'cursor', items: 'results', cursorIn: 'body', depthCapped: true } },
   sorts: { method: 'GET', path: '/v1/sorts/{category}', routeClass: 'safe', response: 'json', idempotency: 'none' },
   toolsCancelRun: { method: 'POST', path: '/tools/v1/runs/{run_id}/cancel', routeClass: 'safe', response: 'json', idempotency: 'none' },
   toolsCategories: { method: 'GET', path: '/tools/v1/categories', routeClass: 'safe', response: 'json', idempotency: 'none' },
@@ -172,7 +174,7 @@ export const OPERATIONS: Operations = {
   toolsQuote: { method: 'POST', path: '/tools/v1/tools/{area}/{name}/quote', routeClass: 'safe', response: 'json', idempotency: 'none' },
   toolsRun: { method: 'GET', path: '/tools/v1/runs/{run_id}', routeClass: 'safe', response: 'json', idempotency: 'none' },
   toolsRuns: { method: 'GET', path: '/tools/v1/runs', routeClass: 'safe', response: 'json', idempotency: 'none', paging: { style: 'cursor', items: 'items', cursorIn: 'query' } },
-  toolsStartRun: { method: 'POST', path: '/tools/v1/runs', routeClass: 'keyed', response: 'json', idempotency: 'required' },
+  toolsStartRun: { method: 'POST', path: '/tools/v1/runs', routeClass: 'keyed', response: 'json', idempotency: 'optional' },
 };
 
 export type OperationName = keyof Operations;

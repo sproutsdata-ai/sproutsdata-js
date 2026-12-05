@@ -1,0 +1,161 @@
+{
+  "description": "A job opening search may name only a domain list: the API reads `include_domains` as narrowing it on its own (\"every opening at example-pay.io\"), so the tool sends it with no `query` or `filters`.",
+  "tool": "sprouts_search",
+  "options": {},
+  "arguments": {
+    "category": "job_opening",
+    "include_domains": [
+      "example-pay.io"
+    ],
+    "limit": 5
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "X-Request-Id": "req_4be1c0a7d2"
+    },
+    "body": {
+      "attribution": [],
+      "columns": null,
+      "degradation": [],
+      "has_more": false,
+      "meta": {
+        "as_of": "2026-12-05T09:00:00Z",
+        "credential": "api_key",
+        "credits_balance": 940.5,
+        "credits_charged": 0.2,
+        "environment": "live",
+        "request_id": "req_4be1c0a7d2"
+      },
+      "next_cursor": null,
+      "resolved_search": null,
+      "results": [
+        {
+          "category": "job_opening",
+          "id": "d1_jobExample0AbCdEf",
+          "title": "Senior Backend Engineer",
+          "company": {
+            "name": "Example Payments",
+            "domain": "example-pay.io"
+          },
+          "location": {
+            "city": "Berlin"
+          },
+          "posted_at": "2026-11-21T00:00:00Z",
+          "url": "https://example-pay.io/careers/0",
+          "score": 0.8,
+          "lookup_ref": {
+            "by": "id",
+            "id": "d1_jobExample0AbCdEf",
+            "route": "/v1/entities/job-openings"
+          },
+          "match_score": null,
+          "matched_filters": null,
+          "unmet": null
+        },
+        {
+          "category": "job_opening",
+          "id": "d1_jobExample1AbCdEf",
+          "title": "Product Designer",
+          "company": {
+            "name": "Example Payments",
+            "domain": "example-pay.io"
+          },
+          "location": {
+            "city": "Lisbon"
+          },
+          "posted_at": "2026-11-22T00:00:00Z",
+          "url": "https://example-pay.io/careers/1",
+          "score": 0.7,
+          "lookup_ref": {
+            "by": "id",
+            "id": "d1_jobExample1AbCdEf",
+            "route": "/v1/entities/job-openings"
+          },
+          "match_score": null,
+          "matched_filters": null,
+          "unmet": null
+        }
+      ],
+      "suggestion": null,
+      "total": 2,
+      "total_is_estimate": false
+    }
+  },
+  "expected_request": {
+    "method": "POST",
+    "path": "/v1/search",
+    "body": {
+      "category": "job_opening",
+      "include_domains": [
+        "example-pay.io"
+      ],
+      "limit": 5,
+      "mode": "auto"
+    }
+  },
+  "expected_output": {
+    "caveats": [],
+    "has_more": false,
+    "interpreted_as": {
+      "conflicts": [],
+      "filters": {},
+      "source": "none"
+    },
+    "next_cursor": null,
+    "request_id": "req_4be1c0a7d2",
+    "results": [
+      {
+        "category": "job_opening",
+        "company": {
+          "domain": "example-pay.io",
+          "name": "Example Payments"
+        },
+        "id": "d1_jobExample0AbCdEf",
+        "location": {
+          "city": "Berlin"
+        },
+        "lookup": {
+          "by": "id",
+          "value": "d1_jobExample0AbCdEf"
+        },
+        "lookup_ref": {
+          "by": "id",
+          "id": "d1_jobExample0AbCdEf",
+          "route": "/v1/entities/job-openings"
+        },
+        "posted_at": "2026-11-21T00:00:00Z",
+        "score": 0.8,
+        "title": "Senior Backend Engineer",
+        "url": "https://example-pay.io/careers/0"
+      },
+      {
+        "category": "job_opening",
+        "company": {
+          "domain": "example-pay.io",
+          "name": "Example Payments"
+        },
+        "id": "d1_jobExample1AbCdEf",
+        "location": {
+          "city": "Lisbon"
+        },
+        "lookup": {
+          "by": "id",
+          "value": "d1_jobExample1AbCdEf"
+        },
+        "lookup_ref": {
+          "by": "id",
+          "id": "d1_jobExample1AbCdEf",
+          "route": "/v1/entities/job-openings"
+        },
+        "posted_at": "2026-11-22T00:00:00Z",
+        "score": 0.7,
+        "title": "Product Designer",
+        "url": "https://example-pay.io/careers/1"
+      }
+    ],
+    "suggestion": null,
+    "total": 2,
+    "total_is_estimate": false
+  }
+}

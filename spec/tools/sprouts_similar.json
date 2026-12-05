@@ -23,6 +23,7 @@
             "value": {
               "type": "string",
               "minLength": 1,
+              "maxLength": 512,
               "description": "A domain (preferred), LinkedIn company URL or company name."
             },
             "by": {
@@ -191,7 +192,7 @@
           "type": "object",
           "properties": {
             "value": {
-              "description": "A domain (preferred), LinkedIn company URL or company name. Not empty.",
+              "description": "A domain (preferred), LinkedIn company URL or company name. 1-512 characters.",
               "type": "string"
             },
             "by": {

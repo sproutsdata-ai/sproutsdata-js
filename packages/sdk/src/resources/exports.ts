@@ -10,7 +10,7 @@ import { waitFor } from '../core/wait.js';
 import { DEFAULTS } from '../generated/defaults.js';
 import type * as W from '../generated/wire.js';
 import { searchExportBody } from '../requests/lists.js';
-import type { ExportResult, SearchExportParams, WaitOptions } from '../types/index.js';
+import type { ExportFile, ExportResult, SearchExportParams, WaitOptions } from '../types/index.js';
 import { Resource } from './resource.js';
 
 const PACE = DEFAULTS.exportWait;
@@ -23,12 +23,21 @@ export class Exports extends Resource {
   }
 
   /**
-   * A finished job's file, as CSV text (the byte-order mark removed).
+   * A finished job's file, as CSV text (the byte-order mark removed). With `{ asFile: true }`,
+   * the file as an `ExportFile` instead, with what the answer says about it: `rows`, `skipped`,
+   * `fieldTier` and `creditsCharged`, from the export headers (`X-Export-Row-Count`,
+   * `X-Export-Skipped`, `X-Export-Field-Tier`, `X-Credits-Charged`). A header the answer leaves out
+   * or that cannot be read is `undefined`, never an error. The job was charged when its file was
+   * made, so the download itself sends no charge: `creditsCharged` is then `undefined`.
    *
    * @throws {NotFoundError} No such job, or its file has expired (`export.not_found`).
    */
-  async download(jobId: string, options?: RequestOptions): Promise<string> {
-    return this.csv('exportsDownload', { path: { job_id: jobId } }, options);
+  async download(jobId: string, options: RequestOptions & { readonly asFile: true }): Promise<ExportFile>;
+  async download(jobId: string, options?: RequestOptions & { readonly asFile?: false }): Promise<string>;
+  async download(jobId: string, options: RequestOptions & { readonly asFile?: boolean } = {}): Promise<string | ExportFile> {
+    const { asFile, ...request } = options;
+    const input = { path: { job_id: jobId } };
+    return asFile === true ? this.csvFile('exportsDownload', input, request) : this.csv('exportsDownload', input, request);
   }
 
   /**

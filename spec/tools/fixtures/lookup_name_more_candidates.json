@@ -1,0 +1,278 @@
+{
+  "description": "A company name matching more companies than one value shows: ten candidates, each `contains`, with `total` 14 and `has_more`. The caveat says to look them up by domain instead. The answer's own `has_more` and `next_cursor` say another page holds more values.",
+  "tool": "sprouts_entity_lookup",
+  "options": {},
+  "arguments": {
+    "category": "company",
+    "ids": [
+      "Atlas",
+      "Northwind"
+    ],
+    "by": "name"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "X-Request-Id": "req_5b2e81c4d0"
+    },
+    "body": {
+      "results": [
+        {
+          "id": "Atlas",
+          "query": "Atlas",
+          "matched_by": "name",
+          "category": "company",
+          "found": true,
+          "matches": [
+            {
+              "id": "atlas-robotics.com",
+              "account_name": "Atlas Robotics",
+              "domain": "atlas-robotics.com",
+              "industry": "Industrial Machinery",
+              "employee_count": 320,
+              "country": "United States",
+              "query": "Atlas",
+              "matched_by": "name",
+              "match": "contains"
+            },
+            {
+              "id": "atlas-health.com",
+              "account_name": "Atlas Health",
+              "domain": "atlas-health.com",
+              "industry": "Hospitals & Health Care",
+              "employee_count": 1200,
+              "country": "United States",
+              "query": "Atlas",
+              "matched_by": "name",
+              "match": "contains"
+            },
+            {
+              "id": "atlas-capital.com",
+              "account_name": "Atlas Capital",
+              "domain": "atlas-capital.com",
+              "industry": "Financial Services",
+              "employee_count": 85,
+              "country": "United States",
+              "query": "Atlas",
+              "matched_by": "name",
+              "match": "contains"
+            },
+            {
+              "id": "atlas-freight.com",
+              "account_name": "Atlas Freight",
+              "domain": "atlas-freight.com",
+              "industry": "Transportation & Logistics",
+              "employee_count": 640,
+              "country": "United States",
+              "query": "Atlas",
+              "matched_by": "name",
+              "match": "contains"
+            },
+            {
+              "id": "atlas-labs.com",
+              "account_name": "Atlas Labs",
+              "domain": "atlas-labs.com",
+              "industry": "Biotechnology",
+              "employee_count": 210,
+              "country": "United States",
+              "query": "Atlas",
+              "matched_by": "name",
+              "match": "contains"
+            },
+            {
+              "id": "atlas-energy.com",
+              "account_name": "Atlas Energy",
+              "domain": "atlas-energy.com",
+              "industry": "Renewables & Environment",
+              "employee_count": 450,
+              "country": "United States",
+              "query": "Atlas",
+              "matched_by": "name",
+              "match": "contains"
+            },
+            {
+              "id": "atlas-media.com",
+              "account_name": "Atlas Media",
+              "domain": "atlas-media.com",
+              "industry": "Media & Entertainment",
+              "employee_count": 60,
+              "country": "United States",
+              "query": "Atlas",
+              "matched_by": "name",
+              "match": "contains"
+            },
+            {
+              "id": "atlas-foods.com",
+              "account_name": "Atlas Foods",
+              "domain": "atlas-foods.com",
+              "industry": "Food & Beverages",
+              "employee_count": 900,
+              "country": "United States",
+              "query": "Atlas",
+              "matched_by": "name",
+              "match": "contains"
+            },
+            {
+              "id": "atlas-security.com",
+              "account_name": "Atlas Security",
+              "domain": "atlas-security.com",
+              "industry": "Computer & Network Security",
+              "employee_count": 140,
+              "country": "United States",
+              "query": "Atlas",
+              "matched_by": "name",
+              "match": "contains"
+            },
+            {
+              "id": "atlas-studio.com",
+              "account_name": "Atlas Studio",
+              "domain": "atlas-studio.com",
+              "industry": "Design",
+              "employee_count": 25,
+              "country": "United States",
+              "query": "Atlas",
+              "matched_by": "name",
+              "match": "contains"
+            }
+          ],
+          "total": 14,
+          "has_more": true
+        }
+      ],
+      "total": 2,
+      "total_is_estimate": false,
+      "has_more": true,
+      "next_cursor": "cur_page2_example",
+      "attribution": [],
+      "degradation": [],
+      "meta": {
+        "request_id": "req_5b2e81c4d0",
+        "as_of": "2026-12-02T09:00:00Z",
+        "credential": "api_key",
+        "credits_charged": 1.0,
+        "credits_balance": 99.0
+      }
+    }
+  },
+  "expected_request": {
+    "method": "POST",
+    "path": "/v1/entities/companies",
+    "body": {
+      "ids": [
+        "Atlas",
+        "Northwind"
+      ],
+      "by": "name"
+    }
+  },
+  "expected_output": {
+    "caveats": [
+      "more_candidates: Atlas — each matches more companies than are shown (`total`). Look them up by domain or LinkedIn page instead."
+    ],
+    "has_more": true,
+    "next_cursor": "cur_page2_example",
+    "request_id": "req_5b2e81c4d0",
+    "results": [
+      {
+        "found": true,
+        "has_more": true,
+        "matched_by": "name",
+        "matches": [
+          {
+            "account_name": "Atlas Robotics",
+            "country": "United States",
+            "domain": "atlas-robotics.com",
+            "employee_count": 320,
+            "id": "atlas-robotics.com",
+            "industry": "Industrial Machinery",
+            "match": "contains"
+          },
+          {
+            "account_name": "Atlas Health",
+            "country": "United States",
+            "domain": "atlas-health.com",
+            "employee_count": 1200,
+            "id": "atlas-health.com",
+            "industry": "Hospitals & Health Care",
+            "match": "contains"
+          },
+          {
+            "account_name": "Atlas Capital",
+            "country": "United States",
+            "domain": "atlas-capital.com",
+            "employee_count": 85,
+            "id": "atlas-capital.com",
+            "industry": "Financial Services",
+            "match": "contains"
+          },
+          {
+            "account_name": "Atlas Freight",
+            "country": "United States",
+            "domain": "atlas-freight.com",
+            "employee_count": 640,
+            "id": "atlas-freight.com",
+            "industry": "Transportation & Logistics",
+            "match": "contains"
+          },
+          {
+            "account_name": "Atlas Labs",
+            "country": "United States",
+            "domain": "atlas-labs.com",
+            "employee_count": 210,
+            "id": "atlas-labs.com",
+            "industry": "Biotechnology",
+            "match": "contains"
+          },
+          {
+            "account_name": "Atlas Energy",
+            "country": "United States",
+            "domain": "atlas-energy.com",
+            "employee_count": 450,
+            "id": "atlas-energy.com",
+            "industry": "Renewables & Environment",
+            "match": "contains"
+          },
+          {
+            "account_name": "Atlas Media",
+            "country": "United States",
+            "domain": "atlas-media.com",
+            "employee_count": 60,
+            "id": "atlas-media.com",
+            "industry": "Media & Entertainment",
+            "match": "contains"
+          },
+          {
+            "account_name": "Atlas Foods",
+            "country": "United States",
+            "domain": "atlas-foods.com",
+            "employee_count": 900,
+            "id": "atlas-foods.com",
+            "industry": "Food & Beverages",
+            "match": "contains"
+          },
+          {
+            "account_name": "Atlas Security",
+            "country": "United States",
+            "domain": "atlas-security.com",
+            "employee_count": 140,
+            "id": "atlas-security.com",
+            "industry": "Computer & Network Security",
+            "match": "contains"
+          },
+          {
+            "account_name": "Atlas Studio",
+            "country": "United States",
+            "domain": "atlas-studio.com",
+            "employee_count": 25,
+            "id": "atlas-studio.com",
+            "industry": "Design",
+            "match": "contains"
+          }
+        ],
+        "query": "Atlas",
+        "total": 14
+      }
+    ],
+    "total": 2
+  }
+}

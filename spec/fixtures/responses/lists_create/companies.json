@@ -1,0 +1,29 @@
+{
+  "body": {
+    "category": "company",
+    "created_at": "2026-12-01T19:19:42.528172Z",
+    "created_by": "user:2",
+    "id": "a0fd954f-5e24-401b-a62f-5bfd1ecbe361",
+    "item_count": 0,
+    "name": "E2E prospects f43fb62a",
+    "updated_at": "2026-12-01T19:19:42.528172Z"
+  },
+  "headers": {
+    "content-type": "application/json",
+    "ratelimit-limit": "2000",
+    "ratelimit-remaining": "1999",
+    "ratelimit-reset": "18",
+    "x-request-id": "11ad98d059ef4e6db6b027e75e7d0b8c"
+  },
+  "operation": "lists_create",
+  "request": {
+    "body": {
+      "category": "company",
+      "name": "E2E prospects f43fb62a"
+    },
+    "method": "POST",
+    "path": "/v1/lists",
+    "query": {}
+  },
+  "status": 201
+}

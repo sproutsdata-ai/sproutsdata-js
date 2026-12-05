@@ -1,0 +1,42 @@
+{
+  "body": {
+    "code": "tools.input_invalid",
+    "detail": "The input does not match the input schema of amazon/product.",
+    "extra": {
+      "errors": [
+        {
+          "arg": "args",
+          "message": "unexpected argument; allowed: asin, url"
+        },
+        {
+          "arg": "args",
+          "message": "provide exactly one of: url, asin"
+        }
+      ]
+    },
+    "instance": "/tools/v1/tools/amazon/product/quote",
+    "request_id": "73c2c8d031914d8fbba55510f03a17ab",
+    "status": 422,
+    "title": "Invalid input",
+    "type": "https://dashboard.sproutsdata.ai/errors/tools-input-invalid"
+  },
+  "headers": {
+    "content-type": "application/problem+json",
+    "ratelimit-limit": "2000",
+    "ratelimit-remaining": "1997",
+    "ratelimit-reset": "43",
+    "x-request-id": "73c2c8d031914d8fbba55510f03a17ab"
+  },
+  "operation": "tools_quote",
+  "request": {
+    "body": {
+      "input": {
+        "title": "not an argument"
+      }
+    },
+    "method": "POST",
+    "path": "/tools/v1/tools/amazon/product/quote",
+    "query": {}
+  },
+  "status": 422
+}

@@ -19,6 +19,8 @@
       "results": [
         {
           "id": "stripe.com",
+          "query": "stripe.com",
+          "matched_by": "domain",
           "category": "company",
           "found": true,
           "matches": [
@@ -77,15 +79,24 @@
                 "min": 5001,
                 "max": 10000
               },
-              "job_openings": 412
+              "job_openings": 412,
+              "query": "stripe.com",
+              "matched_by": "domain",
+              "match": "exact"
             }
-          ]
+          ],
+          "total": 1,
+          "has_more": false
         },
         {
           "id": "unknown-example.com",
+          "query": "unknown-example.com",
+          "matched_by": "domain",
           "category": "company",
           "found": false,
-          "matches": []
+          "matches": [],
+          "total": 0,
+          "has_more": false
         }
       ],
       "total": 2,
@@ -97,7 +108,7 @@
       "coverage": null,
       "attribution": [
         {
-          "source_corpus": "companies",
+          "source_corpus": "gtm_index",
           "domain": null,
           "as_of": "2026-09-28T00:00:00Z",
           "url": null,
@@ -107,10 +118,11 @@
       "degradation": [],
       "columns": null,
       "meta": {
-        "request_id": "req_e4b1f07c22",
-        "environment": "test",
         "as_of": "2026-10-01T09:12:44Z",
-        "credential": "api_key"
+        "credential": "api_key",
+        "credits_charged": null,
+        "environment": "live",
+        "request_id": "req_e4b1f07c22"
       }
     }
   },
@@ -127,13 +139,14 @@
   },
   "expected_output": {
     "caveats": [],
-    "environment": "test",
+    "has_more": false,
+    "next_cursor": null,
     "request_id": "req_e4b1f07c22",
     "results": [
       {
-        "ambiguous": false,
         "found": true,
-        "id": "stripe.com",
+        "has_more": false,
+        "matched_by": "domain",
         "matches": [
           {
             "account_name": "Stripe",
@@ -147,6 +160,7 @@
             "industry": "Financial Services",
             "linkedin_url": "https://www.linkedin.com/company/stripe",
             "location": "South San Francisco, California, United States",
+            "match": "exact",
             "revenue": 14300000000,
             "sub_industry": "Payments",
             "technology": [
@@ -169,14 +183,19 @@
             ],
             "total_funding": 9400000000
           }
-        ]
+        ],
+        "query": "stripe.com",
+        "total": 1
       },
       {
-        "ambiguous": false,
         "found": false,
-        "id": "unknown-example.com",
-        "matches": []
+        "has_more": false,
+        "matched_by": "domain",
+        "matches": [],
+        "query": "unknown-example.com",
+        "total": 0
       }
-    ]
+    ],
+    "total": 2
   }
 }

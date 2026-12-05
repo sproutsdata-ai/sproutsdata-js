@@ -1,0 +1,96 @@
+{
+  "description": "A misspelt company name that only a typo match found: the record is `fuzzy`, and the caveat says it is a suggestion to confirm before using it.",
+  "tool": "sprouts_entity_lookup",
+  "options": {},
+  "arguments": {
+    "category": "company",
+    "ids": [
+      "Strpe"
+    ],
+    "by": "name"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "X-Request-Id": "req_2f6d09b7a1"
+    },
+    "body": {
+      "results": [
+        {
+          "id": "Strpe",
+          "query": "Strpe",
+          "matched_by": "name",
+          "category": "company",
+          "found": true,
+          "matches": [
+            {
+              "id": "stripe.com",
+              "account_name": "Stripe",
+              "domain": "stripe.com",
+              "industry": "Financial Services",
+              "employee_count": 8500,
+              "country": "United States",
+              "query": "Strpe",
+              "matched_by": "name",
+              "match": "fuzzy"
+            }
+          ],
+          "total": 1,
+          "has_more": false
+        }
+      ],
+      "total": 1,
+      "total_is_estimate": false,
+      "has_more": false,
+      "next_cursor": null,
+      "attribution": [],
+      "degradation": [],
+      "meta": {
+        "request_id": "req_2f6d09b7a1",
+        "as_of": "2026-12-02T09:00:00Z",
+        "credential": "api_key",
+        "credits_charged": 1.0,
+        "credits_balance": 99.0
+      }
+    }
+  },
+  "expected_request": {
+    "method": "POST",
+    "path": "/v1/entities/companies",
+    "body": {
+      "ids": [
+        "Strpe"
+      ],
+      "by": "name"
+    }
+  },
+  "expected_output": {
+    "caveats": [
+      "fuzzy_matches: Strpe — matched only by a close spelling (`match: \"fuzzy\"`): a suggestion, not an answer. Confirm with the user before using these records."
+    ],
+    "has_more": false,
+    "next_cursor": null,
+    "request_id": "req_2f6d09b7a1",
+    "results": [
+      {
+        "found": true,
+        "has_more": false,
+        "matched_by": "name",
+        "matches": [
+          {
+            "account_name": "Stripe",
+            "country": "United States",
+            "domain": "stripe.com",
+            "employee_count": 8500,
+            "id": "stripe.com",
+            "industry": "Financial Services",
+            "match": "fuzzy"
+          }
+        ],
+        "query": "Strpe",
+        "total": 1
+      }
+    ],
+    "total": 1
+  }
+}

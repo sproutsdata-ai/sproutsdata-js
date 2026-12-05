@@ -1,163 +1,282 @@
 {
-  "$comment": "The error taxonomy every SDK maps. Mirrors dsp-backend app/errors/codes.py, which is a closed StrEnum. `concept` is the language-neutral name used by conformance cases; each SDK maps it to an idiomatic class. `retry` is normative: an SDK that retries a code marked false is a bug.",
-  "version": "v1",
+  "$comment": "The error taxonomy every SDK maps: every code the API can send an API-key caller, at the version spec/openapi.json describes. Staff-only and internal codes (privacy.*) are left out. The Tools API's (tools.*, /tools/v1/*, in tools-api.json) are in; the codes a finished Tools run carries in its `error`, which are never an HTTP answer, are under `run_codes`. `concept` is the language-neutral name conformance cases use; each SDK maps it to an idiomatic class. `retry` is normative: an SDK that retries a code marked false is a bug. A code may be sent with a status other than its usual one (request.invalid on a 400): map by code, and by status only when the code is unknown.",
+  "version": 8,
   "problem_media_type": "application/problem+json",
   "docs_base": "https://dashboard.sproutsdata.ai/errors/",
   "type_uri_rule": "docs_base + code with '.' and '_' replaced by '-'",
   "notes": [
-    "Branch on `code`. Never on `title` or `detail` — those are prose and may be reworded.",
-    "Error bodies are rendered with exclude_none, so any field except type/title/status/code may be absent.",
-    "An unrecognised code must fall back to the class for the HTTP status, never raise.",
+    "Branch on `code`. Never on `title` or `detail`: those are prose and may be reworded.",
+    "Problem bodies omit null fields, so any field except type/title/status/code may be absent. `errors` (field-level validation detail) and `extra` are top-level and present only when they have content.",
+    "An unrecognised code falls back to the class for the HTTP status, never raises.",
     "402 and 429 are never conflated. 402 is commercial and carries no Retry-After; waiting does not help.",
-    "Every response, success or error, carries the request_id in the X-Request-Id header."
+    "Every response, success or error, carries the request id in the X-Request-Id header. A caller's own X-Request-Id is kept if it matches [A-Za-z0-9._:-]{1,128}."
   ],
+  "concepts": [
+    "authentication",
+    "permission_denied",
+    "workspace_required",
+    "insufficient_credits",
+    "wallet_frozen",
+    "invalid_request",
+    "org_chart_company_ambiguous",
+    "not_found",
+    "results_expired",
+    "conflict",
+    "list_name_taken",
+    "cursor_invalid",
+    "cursor_expired",
+    "pagination_depth_exceeded",
+    "rate_limit",
+    "concurrency_limit",
+    "feature_not_available",
+    "service_unavailable",
+    "credits_refused",
+    "upstream_timeout",
+    "gateway",
+    "internal"
+  ],
+  "status_fallbacks": {
+    "$comment": "Used when a response carries a code this SDK version does not know, or none. Never raise on an unknown code. 408, 502 and 504 without a code are a gateway's answers, not the API's: `gateway` says the work behind them may or may not have happened.",
+    "400": "invalid_request",
+    "401": "authentication",
+    "402": "insufficient_credits",
+    "403": "permission_denied",
+    "404": "not_found",
+    "405": "invalid_request",
+    "408": "gateway",
+    "409": "conflict",
+    "410": "results_expired",
+    "413": "invalid_request",
+    "415": "invalid_request",
+    "422": "invalid_request",
+    "429": "rate_limit",
+    "500": "internal",
+    "501": "feature_not_available",
+    "502": "gateway",
+    "503": "service_unavailable",
+    "504": "gateway"
+  },
   "codes": [
     {
-      "code": "auth.unauthorized",
-      "status": 401,
-      "concept": "authentication",
+      "code": "agents.results_expired",
+      "status": 410,
+      "concept": "results_expired",
       "retry": false,
-      "meaning": "Every pre-authentication failure, collapsed into one answer: no credential, an unusable session, a cookie that did not travel. Deliberately indistinguishable so an anonymous caller cannot map the auth model. The real reason is logged against request_id."
+      "meaning": "A finished run's rows are kept for a limited time; these are gone. Start the run again for fresh results."
     },
     {
-      "code": "auth.missing_key",
-      "status": 401,
-      "concept": "authentication",
+      "code": "agents.run_not_found",
+      "status": 404,
+      "concept": "not_found",
       "retry": false,
-      "meaning": "No X-API-Key header was sent."
+      "meaning": "No agent run with that id in this workspace."
     },
     {
-      "code": "auth.invalid_key",
-      "status": 401,
-      "concept": "authentication",
+      "code": "auth.browser_key",
+      "status": 403,
+      "concept": "permission_denied",
       "retry": false,
-      "meaning": "The key is malformed, unknown or revoked. Revocation takes effect immediately."
-    },
-    {
-      "code": "auth.expired",
-      "status": 401,
-      "concept": "authentication",
-      "retry": false,
-      "meaning": "The key passed its expiry. Keys last 365 days by default, 730 at most; there is no non-expiring key."
+      "meaning": "An API key sent from a browser (the request has an Origin header). Keys are for servers: a page holding one shows it to everyone who opens it. Call the API from your own server."
     },
     {
       "code": "auth.insufficient_scope",
       "status": 403,
       "concept": "permission_denied",
       "retry": false,
-      "meaning": "The key is valid but lacks the scope this endpoint requires."
+      "meaning": "The key is valid but lacks the scope this route needs. A key created without scopes has dsp.search.read, dsp.entities.read and dsp.usage.read; agent runs need dsp.agents.read / dsp.agents.write granted explicitly."
     },
     {
-      "code": "auth.browser_origin",
+      "code": "auth.invalid_key",
+      "status": 401,
+      "concept": "authentication",
+      "retry": false,
+      "meaning": "An API key was sent but is not one the API accepts: unknown, mistyped, malformed, revoked, rotated or expired, or its workspace suspended. Says nothing about which; check the key on the dashboard's API keys page. A key revoked or rotated stops working within seconds."
+    },
+    {
+      "code": "auth.tenant_not_allowed",
       "status": 403,
       "concept": "permission_denied",
       "retry": false,
-      "meaning": "The request carried both an Origin header and an API key. Keys are server-side only; there is no CORS allowlist. Rejected in middleware before routing."
+      "meaning": "The workspace is not admitted to the Tools API. Contact support to have it enabled."
+    },
+    {
+      "code": "auth.unauthorized",
+      "status": 401,
+      "concept": "authentication",
+      "retry": false,
+      "meaning": "No credential, a bearer token that does not verify, or a key sent together with a bearer token. An API key that was sent but is not valid answers `auth.invalid_key` instead. Deliberately uninformative so a caller cannot probe credentials; the real reason is logged against request_id."
     },
     {
       "code": "auth.unavailable",
       "status": 503,
       "concept": "service_unavailable",
       "retry": true,
-      "meaning": "The identity service could not be reached. Transient."
+      "meaning": "Credentials cannot be checked right now (the auth service or its signing keys are unreachable). Transient; Retry-After: 1."
     },
     {
-      "code": "auth.invalid_credentials",
-      "status": 401,
-      "concept": "authentication",
-      "retry": false,
-      "meaning": "Dashboard sign-in only. One code for both a wrong password and a nonexistent account — separating them is an account-existence oracle."
-    },
-    {
-      "code": "auth.account_exists",
-      "status": 409,
-      "concept": "authentication",
-      "retry": false,
-      "meaning": "Dashboard sign-up only."
-    },
-    {
-      "code": "auth.session_required",
-      "status": 401,
-      "concept": "authentication",
-      "retry": false,
-      "meaning": "A dashboard-session route was called with an API key. Not reachable from an SDK."
-    },
-    {
-      "code": "auth.csrf",
+      "code": "auth.workspace_required",
       "status": 403,
-      "concept": "permission_denied",
+      "concept": "workspace_required",
       "retry": false,
-      "meaning": "Dashboard only. Not reachable from an SDK."
+      "meaning": "A signed-in user (a dashboard token, never an API key) has not chosen a workspace. Choosing one at the auth service fixes it; signing in again does not."
     },
     {
-      "code": "auth.mfa_required",
-      "status": 401,
-      "concept": "authentication",
-      "retry": false,
-      "meaning": "Dashboard only. Not reachable from an SDK."
-    },
-    {
-      "code": "request.invalid",
-      "status": 422,
-      "concept": "invalid_request",
-      "retry": false,
-      "meaning": "Validation failed. Field-level detail is under extra.errors. Note the server forbids unknown body fields and its message does not name them — the SDK should reject unknown parameters locally first."
-    },
-    {
-      "code": "request.too_large",
-      "status": 413,
-      "concept": "request_too_large",
-      "retry": false,
-      "meaning": "The request body exceeded the size cap."
-    },
-    {
-      "code": "request.unsupported",
-      "status": 415,
-      "concept": "invalid_request",
-      "retry": false,
-      "meaning": "Unsupported content type (415). Also the 422 a relationships question gets when the corpus cannot answer it: `extra.kind` says which refusal (`no_anchor`, `wrong_route`, …) and `extra.try_instead`, when present, suggests a rewording."
-    },
-    {
-      "code": "relationship.anchor_ambiguous",
-      "status": 422,
-      "concept": "invalid_request",
-      "retry": false,
-      "meaning": "A relationship anchor resolved to more than one company or institution. Name it more precisely — a domain or LinkedIn URL rather than a name, or `kind` on an institution."
-    },
-    {
-      "code": "history.not_found",
+      "code": "company.not_found",
       "status": 404,
       "concept": "not_found",
       "retry": false,
-      "meaning": "No history entry with that id for this tenant. A 404 rather than a 403 even when the row belongs to someone else: confirming it exists would leak that it does."
+      "meaning": "An org chart call (the chart, its departments, locations or people) named a domain or LinkedIn page that no company record holds. Nothing was charged. Check the domain, or find the company with a search first. A company the index holds but has no org chart data for is a 422 instead."
+    },
+    {
+      "code": "credits.idempotency_key_reused",
+      "status": 409,
+      "concept": "conflict",
+      "retry": false,
+      "meaning": "This Idempotency-Key already started another credit purchase. Purchases are dashboard-only; an API key never gets this far."
+    },
+    {
+      "code": "credits.insufficient",
+      "status": 402,
+      "concept": "insufficient_credits",
+      "retry": false,
+      "meaning": "The workspace cannot pay for this call. Nothing was charged and the answer is withheld. `extra` carries `available_credits` and `required_credits`. No Retry-After: waiting does not help, buying credits does. Never retried, never conflated with a 429.",
+      "extra_fields": [
+        "available_credits",
+        "required_credits"
+      ]
+    },
+    {
+      "code": "credits.no_card_on_file",
+      "status": 409,
+      "concept": "conflict",
+      "retry": false,
+      "meaning": "Auto top-up needs the card a dashboard purchase saves, and there is none. Dashboard-only."
+    },
+    {
+      "code": "credits.purchase_not_allowed",
+      "status": 403,
+      "concept": "permission_denied",
+      "retry": false,
+      "meaning": "Buying credits and saving auto top-up take a signed-in owner or billing member; an API key is always refused."
+    },
+    {
+      "code": "credits.refused",
+      "status": 503,
+      "concept": "credits_refused",
+      "retry": false,
+      "meaning": "The credits ledger refused to hold credits for this work (an agent run or an enrichment start), so it did not run and nothing was charged. A repeat cannot help: contact support with the request_id."
+    },
+    {
+      "code": "credits.unavailable",
+      "status": 503,
+      "concept": "service_unavailable",
+      "retry": true,
+      "meaning": "The credit ledger is unreachable and the backend cannot vouch for this workspace's credits (no recent balance, it does not cover the call, or the workspace already owes the most allowed while the ledger is down). Nothing was charged and the answer is withheld. Retry-After: 30. Also the answer to an agent run start while the ledger is down."
+    },
+    {
+      "code": "credits.wallet_frozen",
+      "status": 402,
+      "concept": "wallet_frozen",
+      "retry": false,
+      "meaning": "Sprouts staff froze this workspace's wallet: nothing can be charged until it is unfrozen. Contact support. Never retried."
+    },
+    {
+      "code": "enrichment.idempotency_key_reused",
+      "status": 409,
+      "concept": "conflict",
+      "retry": false,
+      "meaning": "This Idempotency-Key already started an enrichment job or lookup with another body. Send a new key for a new job; reuse one only to retry the same request."
+    },
+    {
+      "code": "enrichment.job_finished",
+      "status": 409,
+      "concept": "conflict",
+      "retry": false,
+      "meaning": "A cancel of an enrichment job that has already ended. The API answers with the job instead, so a caller rarely sees it."
+    },
+    {
+      "code": "enrichment.job_not_found",
+      "status": 404,
+      "concept": "not_found",
+      "retry": false,
+      "meaning": "No enrichment job with that id in this workspace."
+    },
+    {
+      "code": "enrichment.results_expired",
+      "status": 410,
+      "concept": "results_expired",
+      "retry": false,
+      "meaning": "An enrichment job's rows are kept for 7 days after it ends; these are gone. Start a new job to enrich them again."
+    },
+    {
+      "code": "export.not_found",
+      "status": 404,
+      "concept": "not_found",
+      "retry": false,
+      "meaning": "No such export job for this workspace, or its file has expired (exports are kept 24 hours)."
+    },
+    {
+      "code": "export.too_large",
+      "status": 422,
+      "concept": "invalid_request",
+      "retry": false,
+      "meaning": "More rows than one export may hold. Export a narrower range (`offset`, `limit`)."
+    },
+    {
+      "code": "feedback.not_found",
+      "status": 404,
+      "concept": "not_found",
+      "retry": false,
+      "meaning": "No such feedback report for this caller."
     },
     {
       "code": "feedback.subject_not_found",
       "status": 404,
       "concept": "not_found",
       "retry": false,
-      "meaning": "The search or run a report names does not exist, or is not this caller's. One code for both on purpose: distinguishing them would say whether another tenant's search exists."
+      "meaning": "The search or run a report names does not exist, or is not this caller's. One code for both on purpose: distinguishing them would say whether another workspace's search exists."
     },
     {
-      "code": "feedback.unavailable",
-      "status": 503,
-      "concept": "service_unavailable",
-      "retry": true,
-      "meaning": "The feedback store is unreachable. Bounded retry is reasonable; the report was not saved."
+      "code": "history.not_found",
+      "status": 404,
+      "concept": "not_found",
+      "retry": false,
+      "meaning": "No history entry with that id for this caller. A 404 rather than a 403 even when the row belongs to someone else: confirming it exists would leak that it does."
     },
     {
-      "code": "journey.unavailable",
-      "status": 503,
-      "concept": "service_unavailable",
-      "retry": true,
-      "meaning": "The store that records dashboard journey events is unreachable. Dashboard-only: no API-key route returns it."
+      "code": "idempotency.conflict",
+      "status": 409,
+      "concept": "conflict",
+      "retry": false,
+      "meaning": "The `Idempotency-Key` was already used today, by this credential, for a different request (method, path or body). Refused before any work, so nothing was charged. The same key on the same request is a retry and goes through; a request that failed gives its key back. Send a new request under a new key."
     },
     {
-      "code": "enrichment.unavailable",
-      "status": 503,
-      "concept": "service_unavailable",
+      "code": "internal",
+      "status": 500,
+      "concept": "internal",
       "retry": true,
-      "meaning": "The internal company-enrichment lookup is not configured or unreachable. Internal-only: no API-key route returns it."
+      "meaning": "An unexpected server error after the work began. A keyed call is retried with its key, which the server charges once; a call that charges without reading a key (adding or reading a list's items, an export) may have been charged, so it is not repeated."
+    },
+    {
+      "code": "lists.category_mismatch",
+      "status": 422,
+      "concept": "invalid_request",
+      "retry": false,
+      "meaning": "A list holds one kind of record, set when it is created or by its first add. These items are of another kind."
+    },
+    {
+      "code": "lists.item_cap_reached",
+      "status": 409,
+      "concept": "conflict",
+      "retry": false,
+      "meaning": "Over a size limit: lists per workspace, items per list, or a free workspace's saved-items cap. Nothing was added."
+    },
+    {
+      "code": "lists.name_taken",
+      "status": 409,
+      "concept": "list_name_taken",
+      "retry": false,
+      "meaning": "A list with this name already exists in the workspace. Names are unique per workspace, ignoring case."
     },
     {
       "code": "lists.not_found",
@@ -167,244 +286,293 @@
       "meaning": "No such saved list in this workspace. Missing, deleted and another workspace's list are deliberately the same answer."
     },
     {
-      "code": "lists.item_cap_reached",
-      "status": 409,
-      "concept": "conflict",
-      "retry": false,
-      "meaning": "Adding these items would take a free workspace past its saved-items cap. Nothing was added. `extra` carries `cap`, `saved` and `adding`, so you can tell how many still fit. An entity already saved in another list does not count again."
-    },
-    {
-      "code": "lists.unavailable",
-      "status": 503,
-      "concept": "service_unavailable",
-      "retry": true,
-      "meaning": "The saved-lists store is unreachable. Nothing was changed."
-    },
-    {
-      "code": "export.not_enabled",
-      "status": 404,
-      "concept": "not_found",
-      "retry": false,
-      "meaning": "CSV export is switched off in this deployment. Retrying will not help; the route answers once export is enabled."
-    },
-    {
-      "code": "cohort.not_offered",
-      "status": 409,
-      "concept": "conflict",
-      "retry": false,
-      "meaning": "The sign-up cohort question is not offered right now. Dashboard-only: no API-key route returns it."
-    },
-    {
-      "code": "cohort.impersonation_cannot_answer",
-      "status": 403,
-      "concept": "permission_denied",
-      "retry": false,
-      "meaning": "An admin impersonating a user cannot answer the cohort question for them. Dashboard-only."
-    },
-    {
-      "code": "referral.already_claimed",
-      "status": 409,
-      "concept": "conflict",
-      "retry": false,
-      "meaning": "This account has already used its one referral code. Dashboard-only."
-    },
-    {
-      "code": "referral.impersonation_cannot_claim",
-      "status": 403,
-      "concept": "permission_denied",
-      "retry": false,
-      "meaning": "An admin impersonating a user cannot claim a referral code for them. Dashboard-only."
-    },
-    {
-      "code": "pagination.cursor_invalid",
-      "status": 422,
-      "concept": "cursor_invalid",
-      "retry": false,
-      "meaning": "The cursor is malformed, failed signature verification, or does not match this request. The last case is the common one: a cursor is signed against a fingerprint of the request that produced it, so every field except `limit` must be resent unchanged."
-    },
-    {
-      "code": "pagination.cursor_expired",
-      "status": 422,
-      "concept": "cursor_expired",
-      "retry": false,
-      "meaning": "The cursor is older than 24 hours. Re-run the search; do not retry with the same cursor."
-    },
-    {
-      "code": "pagination.depth_exceeded",
-      "status": 422,
-      "concept": "pagination_depth_exceeded",
-      "retry": false,
-      "meaning": "Paging beyond 10,000 results. Narrow the search instead."
-    },
-    {
-      "code": "idempotency.in_flight",
-      "status": 409,
-      "concept": "idempotency_conflict",
-      "retry": false,
-      "meaning": "A request with this Idempotency-Key is still running."
-    },
-    {
-      "code": "idempotency.fingerprint_mismatch",
-      "status": 422,
+      "code": "method.not_allowed",
+      "status": 405,
       "concept": "invalid_request",
       "retry": false,
-      "meaning": "This Idempotency-Key was already used with a different request body."
-    },
-    {
-      "code": "quota.burst_exceeded",
-      "status": 429,
-      "concept": "rate_limit",
-      "retry": true,
-      "meaning": "Too many calls to one operation from this workspace in the current minute. `extra` carries `limit`, `window` and `operation`. Honour Retry-After, which is never more than a minute."
-    },
-    {
-      "code": "quota.daily_exhausted",
-      "status": 429,
-      "concept": "rate_limit",
-      "retry": true,
-      "meaning": "Daily request quota exhausted. Retry-After may be hours away."
-    },
-    {
-      "code": "quota.monthly_exhausted",
-      "status": 429,
-      "concept": "rate_limit",
-      "retry": true,
-      "meaning": "Monthly request quota exhausted."
-    },
-    {
-      "code": "quota.concurrency_exceeded",
-      "status": 429,
-      "concept": "rate_limit",
-      "retry": true,
-      "meaning": "Too many requests in flight for this key."
-    },
-    {
-      "code": "quota.entity_ceiling",
-      "status": 429,
-      "concept": "rate_limit",
-      "retry": true,
-      "meaning": "Too many distinct entities retrieved in a rolling window. An anti-enumeration limit."
-    },
-    {
-      "code": "rate_limits.unavailable",
-      "status": 503,
-      "concept": "service_unavailable",
-      "retry": true,
-      "meaning": "The admin console's rate-limit settings store is unreachable. Internal-only: the limiter itself falls back to its default policy, so no `/v1` route returns it."
-    },
-    {
-      "code": "credits.insufficient",
-      "status": 402,
-      "concept": "insufficient_credits",
-      "retry": false,
-      "extra_fields": [
-        "available",
-        "required",
-        "action_type",
-        "unrestricted_not_usable"
-      ],
-      "meaning": "Not enough credits for this action. Carries no Retry-After, deliberately: waiting does not help, buying does. Never retried, never slept on, never conflated with a 429."
-    },
-    {
-      "code": "credits.unavailable",
-      "status": 503,
-      "concept": "service_unavailable",
-      "retry": true,
-      "meaning": "The credit service could not be reached. Transient; Retry-After: 5."
-    },
-    {
-      "code": "credits.unknown_action",
-      "status": 500,
-      "concept": "internal",
-      "retry": false,
-      "meaning": "No pricing row for this action. A server misconfiguration, not a client error — and never a free pass. It does not self-heal, so it must not be retried."
-    },
-    {
-      "code": "payment.invalid_amount",
-      "status": 422,
-      "concept": "invalid_request",
-      "retry": false,
-      "meaning": "Not a purchasable amount. Raised only by the dashboard's billing routes, which a key cannot reach; mapped by meaning so `.code` still names the cause."
-    },
-    {
-      "code": "payment.forbidden",
-      "status": 403,
-      "concept": "permission_denied",
-      "retry": false,
-      "meaning": "The caller may not buy credits for this tenant. Dashboard billing routes only."
-    },
-    {
-      "code": "payment.unavailable",
-      "status": 503,
-      "concept": "service_unavailable",
-      "retry": true,
-      "meaning": "The payment provider is unreachable. Dashboard billing routes only; bounded retry is reasonable."
-    },
-    {
-      "code": "payment.declined",
-      "status": 402,
-      "concept": "insufficient_credits",
-      "retry": false,
-      "meaning": "The card was refused. Also a 402, but deliberately not `credits.insufficient`: one means the card said no, the other that the balance is empty. Dashboard billing routes only."
-    },
-    {
-      "code": "payment.no_method",
-      "status": 409,
-      "concept": "invalid_request",
-      "retry": false,
-      "meaning": "No card on file — a missing prerequisite rather than a failed purchase. Dashboard billing routes only."
-    },
-    {
-      "code": "payment.topup_not_found",
-      "status": 404,
-      "concept": "not_found",
-      "retry": false,
-      "meaning": "A top-up handle that is unknown, expired, or another workspace's — one answer for all three, so a handle cannot be used to probe other tenants. Raised by the key-authenticated top-up routes, which the SDKs do not wrap; mapped so `.code` still names the cause."
-    },
-    {
-      "code": "upstream.unavailable",
-      "status": 503,
-      "concept": "service_unavailable",
-      "retry": true,
-      "meaning": "Retrieval was unreachable. Nothing was charged: a billed call is charged only once its answer is ready."
-    },
-    {
-      "code": "upstream.timeout",
-      "status": 504,
-      "concept": "upstream_timeout",
-      "retry": true,
-      "meaning": "Retrieval exceeded its budget. The work is abandoned and not billed."
+      "meaning": "The path exists, but not with this method. The `Allow` header lists the methods it takes."
     },
     {
       "code": "not_implemented",
       "status": 501,
       "concept": "feature_not_available",
       "retry": false,
-      "meaning": "The server is the limitation, not the request. Distinct from request.invalid, which means you asked for something invalid. Retrying will not help."
+      "meaning": "The server cannot do this yet (today: listing agent runs, until the engine serves its run list). The request is not the problem; retrying will not help."
     },
     {
-      "code": "internal",
-      "status": 500,
-      "concept": "internal",
+      "code": "org_chart.company_ambiguous",
+      "status": 422,
+      "concept": "org_chart_company_ambiguous",
+      "retry": false,
+      "meaning": "The domain or LinkedIn page names more than one company with people. Nothing was charged. `extra.identifier`, `extra.candidate_count` and `extra.candidates` (each with `company_ref`, `name`, `domain`, `linkedin_url`) let the caller pick one and ask again with its `company_ref`."
+    },
+    {
+      "code": "pagination.cursor_expired",
+      "status": 422,
+      "concept": "cursor_expired",
+      "retry": false,
+      "meaning": "The cursor is older than 24 hours. Run the request again from the first page."
+    },
+    {
+      "code": "pagination.cursor_invalid",
+      "status": 422,
+      "concept": "cursor_invalid",
+      "retry": false,
+      "meaning": "The cursor is malformed, failed signature verification, or does not match this request. A cursor is signed against the request that produced it: resend every field unchanged (and `limit` too on routes whose cursor binds it)."
+    },
+    {
+      "code": "pagination.depth_exceeded",
+      "status": 422,
+      "concept": "pagination_depth_exceeded",
+      "retry": false,
+      "meaning": "Paging beyond 10,000 results. Narrow the request instead."
+    },
+    {
+      "code": "quota.burst_exceeded",
+      "status": 429,
+      "concept": "rate_limit",
       "retry": true,
-      "meaning": "An unhandled server error. Bounded retry is reasonable."
+      "meaning": "Too many calls to one operation from this workspace or key in the current minute. `extra` carries `limit`, `window`, `operation`, `scope` and `retry_after`; X-RateLimit-* and RateLimit-* headers carry the limit, what remains and the reset in seconds. Honour Retry-After."
+    },
+    {
+      "code": "quota.concurrency_exceeded",
+      "status": 429,
+      "concept": "concurrency_limit",
+      "retry": false,
+      "meaning": "This credential already has as many agent runs going as it may (two), its workspace as many as it may across all its keys (four), or the engine is running as many as it takes. `extra.scope` says which limit (`credential` or `workspace`) and `extra.limit` what it is. Sent with Retry-After, but never retried: a run takes minutes, so follow or cancel one, then start again."
+    },
+    {
+      "code": "relationship.anchor_ambiguous",
+      "status": 422,
+      "concept": "invalid_request",
+      "retry": false,
+      "meaning": "A relationship anchor named more than one company or institution. `extra.anchor` and `extra.candidates` list the choices; name it more precisely (a domain or LinkedIn URL rather than a name)."
+    },
+    {
+      "code": "relationship.anchor_not_found",
+      "status": 422,
+      "concept": "invalid_request",
+      "retry": false,
+      "meaning": "A relationship anchor matched no company or institution."
+    },
+    {
+      "code": "relationship.filter_value_unknown",
+      "status": 422,
+      "concept": "invalid_request",
+      "retry": false,
+      "meaning": "A department or seniority the taxonomy does not hold. `extra.allowed` lists the values it takes.",
+      "extra_fields": [
+        "allowed",
+        "field",
+        "value"
+      ]
+    },
+    {
+      "code": "request.invalid",
+      "status": 422,
+      "concept": "invalid_request",
+      "retry": false,
+      "meaning": "The request is invalid. Validation failures carry the field-level detail in the top-level `errors` array (`loc`, `msg`, `type`); `detail` names the fields. The server forbids unknown body fields. Also the code of a 400 (a missing or unusable Idempotency-Key on an agent run start), with that status."
+    },
+    {
+      "code": "request.too_large",
+      "status": 413,
+      "concept": "invalid_request",
+      "retry": false,
+      "meaning": "The request is larger than the route accepts: a Tools body over its cap, or an enrichment lookup with more rows than the workspace's lookups take (start a job instead). Send a smaller request."
+    },
+    {
+      "code": "request.unsupported",
+      "status": 422,
+      "concept": "invalid_request",
+      "retry": false,
+      "meaning": "A relationships question the network cannot answer as asked. `extra.kind` says which refusal and `extra.try_instead`, when present, suggests a rewording."
+    },
+    {
+      "code": "route.not_found",
+      "status": 404,
+      "concept": "not_found",
+      "retry": false,
+      "meaning": "No route at this path: a typo, or a path the API does not serve. Paths start with `/v1/`."
+    },
+    {
+      "code": "service.overloaded",
+      "status": 503,
+      "concept": "service_unavailable",
+      "retry": true,
+      "meaning": "This server is at its in-flight limit. Transient; Retry-After: 1."
+    },
+    {
+      "code": "service.unavailable",
+      "status": 503,
+      "concept": "service_unavailable",
+      "retry": true,
+      "meaning": "The backend's own stores cannot answer right now. Transient; Retry-After: 1."
+    },
+    {
+      "code": "similar.anchor_not_found",
+      "status": 422,
+      "concept": "invalid_request",
+      "retry": false,
+      "meaning": "None of a look-alike search's anchors is in the index. Anchors are looked up in the index only; the service never fetches a URL an anchor names. Check each anchor's domain or LinkedIn URL, or find the company with search first."
+    },
+    {
+      "code": "tools.busy",
+      "status": 429,
+      "concept": "rate_limit",
+      "retry": true,
+      "meaning": "The Tools service is busy. Sent with Retry-After (5 to 300 seconds); a run start is retried with its key, so it starts once."
+    },
+    {
+      "code": "tools.group_not_found",
+      "status": 404,
+      "concept": "not_found",
+      "retry": false,
+      "meaning": "No tool group with that slug."
+    },
+    {
+      "code": "tools.idempotency_conflict",
+      "status": 409,
+      "concept": "conflict",
+      "retry": false,
+      "meaning": "The `Idempotency-Key` already started a run of this tool today with a different input. Nothing was started; send the new input under a new key."
+    },
+    {
+      "code": "tools.idempotency_key_reused",
+      "status": 409,
+      "concept": "conflict",
+      "retry": false,
+      "meaning": "The `Idempotency-Key` was used today for a run of another tool, by another credential, or by a start that was refused. Send the start under a new key."
+    },
+    {
+      "code": "tools.impersonation_not_allowed",
+      "status": 403,
+      "concept": "permission_denied",
+      "retry": false,
+      "meaning": "Sprouts staff viewing as a customer may read Tools runs but not start or delete them. An API key never receives it."
+    },
+    {
+      "code": "tools.input_invalid",
+      "status": 422,
+      "concept": "invalid_request",
+      "retry": false,
+      "meaning": "The input does not match the tool's input schema (`input_schema` in its detail). `extra.errors` lists each problem as `{arg, message}`. Nothing ran and nothing was charged."
+    },
+    {
+      "code": "tools.not_priced",
+      "status": 503,
+      "concept": "feature_not_available",
+      "retry": false,
+      "meaning": "The tool has no price, so it cannot run (its catalog entry reads `available: false`). Nothing was held. Never retried: a repeat cannot help until the tool is priced."
+    },
+    {
+      "code": "tools.run_finished",
+      "status": 409,
+      "concept": "conflict",
+      "retry": false,
+      "meaning": "A cancel of a run that has already ended; read the run instead."
+    },
+    {
+      "code": "tools.run_in_flight",
+      "status": 409,
+      "concept": "conflict",
+      "retry": false,
+      "meaning": "The run is still queued or running, so its data cannot be deleted yet: cancel it first."
+    },
+    {
+      "code": "tools.run_not_found",
+      "status": 404,
+      "concept": "not_found",
+      "retry": false,
+      "meaning": "No run with that id visible to this credential."
+    },
+    {
+      "code": "tools.run_unresolved",
+      "status": 409,
+      "concept": "conflict",
+      "retry": false,
+      "meaning": "The run's outcome is being reviewed, so its data cannot be deleted. It is never charged."
+    },
+    {
+      "code": "tools.spend_cap_exceeded",
+      "status": 429,
+      "concept": "rate_limit",
+      "retry": false,
+      "meaning": "The workspace reached its daily Tools spend cap. Its Retry-After is the next UTC midnight, so it is raised at once."
+    },
+    {
+      "code": "tools.test_key_not_supported",
+      "status": 403,
+      "concept": "permission_denied",
+      "retry": false,
+      "meaning": "A test key cannot run tools. Every key is live now, so the API does not send it; kept for older keys."
+    },
+    {
+      "code": "tools.too_many_runs",
+      "status": 429,
+      "concept": "concurrency_limit",
+      "retry": false,
+      "meaning": "The workspace already has as many Tools runs going as it may. Never retried: a run takes time, so follow or cancel one, then start again."
+    },
+    {
+      "code": "tools.tool_disabled",
+      "status": 410,
+      "concept": "feature_not_available",
+      "retry": false,
+      "meaning": "The tool cannot run: retired (410; its detail names alternatives), or paused or switched off (503, with a long Retry-After). Never retried."
+    },
+    {
+      "code": "tools.tool_not_found",
+      "status": 404,
+      "concept": "not_found",
+      "retry": false,
+      "meaning": "No tool with that id (`<area>/<name>`) in the catalog."
+    },
+    {
+      "code": "tools.units_mismatch",
+      "status": 503,
+      "concept": "service_unavailable",
+      "retry": false,
+      "meaning": "The run was bound to more records than the API held credits for, so it was cancelled and nothing was charged. Never retried."
+    },
+    {
+      "code": "upstream.timeout",
+      "status": 504,
+      "concept": "upstream_timeout",
+      "retry": true,
+      "meaning": "The work did not finish within the request's time budget. It may have run part of the way: a keyed call is retried with its key, which the server charges once; a call that charges without reading a key may have been charged, so it is not repeated."
+    },
+    {
+      "code": "upstream.unavailable",
+      "status": 503,
+      "concept": "service_unavailable",
+      "retry": true,
+      "meaning": "A service behind the API could not be reached or failed. Nothing was charged: a billed call is charged only once its answer is ready."
     }
   ],
-  "status_fallbacks": {
-    "$comment": "Used when a response carries a code this SDK version does not know. Never raise on an unknown code.",
-    "400": "invalid_request",
-    "401": "authentication",
-    "402": "insufficient_credits",
-    "403": "permission_denied",
-    "409": "idempotency_conflict",
-    "413": "request_too_large",
-    "415": "invalid_request",
-    "422": "invalid_request",
-    "429": "rate_limit",
-    "500": "internal",
-    "501": "feature_not_available",
-    "503": "service_unavailable",
-    "504": "upstream_timeout",
-    "404": "not_found"
+  "run_codes": {
+    "$comment": "Codes that are never an HTTP answer: they are the `code` of a finished Tools run's `error` (GET /tools/v1/runs/{run_id}), saying why it ended as it did. A run that did not succeed is not charged.",
+    "codes": [
+      {
+        "code": "tools.input_rejected",
+        "meaning": "The vendor refused the input (status `rejected`)."
+      },
+      {
+        "code": "tools.result_unknown",
+        "meaning": "The vendor's answer was lost after the run was sent; it may have run. Never start it again blindly: read the run first (status `unresolved`)."
+      },
+      {
+        "code": "tools.run_cancelled",
+        "meaning": "The run was cancelled (status `cancelled`)."
+      },
+      {
+        "code": "tools.run_expired",
+        "meaning": "The run did not finish before its deadline (status `expired`)."
+      },
+      {
+        "code": "tools.run_failed",
+        "meaning": "The run failed (status `failed`)."
+      }
+    ]
   }
 }

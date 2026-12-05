@@ -1,0 +1,37 @@
+{
+  "body": {
+    "available": true,
+    "max_credits": 3.0,
+    "price": {
+      "basis": "per_10_records",
+      "charged": true,
+      "credits": 3.0,
+      "max_credits": 1500.0,
+      "record_block": 10
+    },
+    "tool": "linkedin/job-find-by-keyword"
+  },
+  "headers": {
+    "content-type": "application/json",
+    "ratelimit-limit": "2000",
+    "ratelimit-remaining": "1999",
+    "ratelimit-reset": "43",
+    "x-request-id": "9a0cf48370454517870b363c917b8665"
+  },
+  "operation": "tools_quote",
+  "request": {
+    "body": {
+      "input": {
+        "country": "FR",
+        "keyword": "product manager",
+        "limit": 3,
+        "location": "Paris",
+        "time_range": "month"
+      }
+    },
+    "method": "POST",
+    "path": "/tools/v1/tools/linkedin/job-find-by-keyword/quote",
+    "query": {}
+  },
+  "status": 200
+}

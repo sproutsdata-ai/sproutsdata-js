@@ -1,0 +1,90 @@
+{
+  "body": {
+    "items": [
+      {
+        "billable_units": 0,
+        "completed_at": "2026-12-03T08:10:22.644373Z",
+        "cost": {
+          "credits_charged": 0.0,
+          "price_credits": 0.0
+        },
+        "created_at": "2026-12-03T08:10:20.194566Z",
+        "deadline_at": "2026-12-03T08:12:20.194566Z",
+        "error": null,
+        "estimated_start_seconds": null,
+        "input": {
+          "asin": "B000000000"
+        },
+        "latency_ms": 2449,
+        "meta": {
+          "credits_charged": 0.0
+        },
+        "output": null,
+        "payload_deleted": false,
+        "payload_expires_at": "2027-03-03T08:10:20.194566Z",
+        "queue_position": null,
+        "queue_reason": null,
+        "replayed": false,
+        "run_id": "run_a9dff5a8c37444abaf8f5f61235df3ff",
+        "status": "no_match",
+        "synthetic": true,
+        "tool": "amazon/product",
+        "units": 0,
+        "units_bound": 1
+      },
+      {
+        "billable_units": 3,
+        "completed_at": "2026-12-03T08:10:22.645375Z",
+        "cost": {
+          "credits_charged": 3.0,
+          "price_credits": 3.0
+        },
+        "created_at": "2026-12-03T08:10:20.176905Z",
+        "deadline_at": "2026-12-03T10:10:20.176905Z",
+        "error": null,
+        "estimated_start_seconds": null,
+        "input": {
+          "country": "FR",
+          "keyword": "product manager",
+          "limit": 3,
+          "location": "Paris",
+          "time_range": "month"
+        },
+        "latency_ms": 2468,
+        "meta": {
+          "credits_charged": 3.0
+        },
+        "output": null,
+        "payload_deleted": false,
+        "payload_expires_at": "2027-03-03T08:10:20.176905Z",
+        "queue_position": null,
+        "queue_reason": null,
+        "replayed": false,
+        "run_id": "run_8ad9922962054a6489e4e886cf765655",
+        "status": "succeeded",
+        "synthetic": true,
+        "tool": "linkedin/job-find-by-keyword",
+        "units": 3,
+        "units_bound": 3
+      }
+    ],
+    "next_cursor": "cursor-18deb42d20003069e4f276c2"
+  },
+  "headers": {
+    "content-type": "application/json",
+    "ratelimit-limit": "600",
+    "ratelimit-remaining": "599",
+    "ratelimit-reset": "38",
+    "x-request-id": "3b4e2bc65f10492283cc8b6aa5b8e649"
+  },
+  "operation": "tools_runs",
+  "request": {
+    "body": null,
+    "method": "GET",
+    "path": "/tools/v1/runs",
+    "query": {
+      "limit": 2
+    }
+  },
+  "status": 200
+}

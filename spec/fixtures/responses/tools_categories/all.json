@@ -1,0 +1,66 @@
+{
+  "body": {
+    "items": [
+      {
+        "name": "AI",
+        "slug": "ai",
+        "tool_count": 2
+      },
+      {
+        "name": "Companies & people",
+        "slug": "companies-people",
+        "tool_count": 4
+      },
+      {
+        "name": "E-commerce",
+        "slug": "e-commerce",
+        "tool_count": 1072
+      },
+      {
+        "name": "Jobs & hiring",
+        "slug": "jobs",
+        "tool_count": 7
+      },
+      {
+        "name": "Media & entertainment",
+        "slug": "media",
+        "tool_count": 1
+      },
+      {
+        "name": "Real estate",
+        "slug": "real-estate",
+        "tool_count": 3
+      },
+      {
+        "name": "Research & reference",
+        "slug": "reference",
+        "tool_count": 5
+      },
+      {
+        "name": "Travel & places",
+        "slug": "travel",
+        "tool_count": 7
+      },
+      {
+        "name": "Web",
+        "slug": "web",
+        "tool_count": 1
+      }
+    ]
+  },
+  "headers": {
+    "content-type": "application/json",
+    "ratelimit-limit": "2000",
+    "ratelimit-remaining": "1999",
+    "ratelimit-reset": "43",
+    "x-request-id": "64b48b67d204446ca1e3a4be638f6b84"
+  },
+  "operation": "tools_categories",
+  "request": {
+    "body": null,
+    "method": "GET",
+    "path": "/tools/v1/categories",
+    "query": {}
+  },
+  "status": 200
+}

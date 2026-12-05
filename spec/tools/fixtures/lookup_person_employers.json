@@ -1,0 +1,173 @@
+{
+  "description": "People by name, one with an employer (`employers` beside `ids`, `\"\"` for none): the one with an employer is sent as `{name, company}` and is one person, `exact`; the other matches more people than are shown, and the caveat says to add each person's employer.",
+  "tool": "sprouts_entity_lookup",
+  "options": {},
+  "arguments": {
+    "category": "person",
+    "ids": [
+      "Jane Doe",
+      "Ada Example"
+    ],
+    "by": "name",
+    "employers": [
+      "stripe.com",
+      " "
+    ]
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "X-Request-Id": "req_7c13ab90e2"
+    },
+    "body": {
+      "results": [
+        {
+          "id": "Jane Doe",
+          "query": "Jane Doe",
+          "matched_by": "name",
+          "category": "person",
+          "found": true,
+          "matches": [
+            {
+              "id": "jane-doe-stripe",
+              "contact_name": "Jane Doe",
+              "job_title": "Head of Payments",
+              "account_name": "Stripe",
+              "linkedin_url": "https://www.linkedin.com/in/jane-doe-stripe",
+              "query": "Jane Doe",
+              "matched_by": "name",
+              "match": "exact"
+            }
+          ],
+          "total": 1,
+          "has_more": false
+        },
+        {
+          "id": "Ada Example",
+          "query": "Ada Example",
+          "matched_by": "name",
+          "category": "person",
+          "found": true,
+          "matches": [
+            {
+              "id": "ada-example-0",
+              "contact_name": "Ada Example",
+              "job_title": "VP of Marketing",
+              "account_name": "HubSpot",
+              "linkedin_url": "https://www.linkedin.com/in/ada-example-0",
+              "query": "Ada Example",
+              "matched_by": "name",
+              "match": "contains"
+            },
+            {
+              "id": "ada-example-1",
+              "contact_name": "Ada Example",
+              "job_title": "Data Engineer",
+              "account_name": "Adyen",
+              "linkedin_url": "https://www.linkedin.com/in/ada-example-1",
+              "query": "Ada Example",
+              "matched_by": "name",
+              "match": "contains"
+            },
+            {
+              "id": "ada-example-2",
+              "contact_name": "Ada Example",
+              "job_title": "Product Manager",
+              "account_name": "Mercury",
+              "linkedin_url": "https://www.linkedin.com/in/ada-example-2",
+              "query": "Ada Example",
+              "matched_by": "name",
+              "match": "contains"
+            }
+          ],
+          "total": 27,
+          "has_more": true
+        }
+      ],
+      "total": 2,
+      "total_is_estimate": false,
+      "has_more": false,
+      "next_cursor": null,
+      "attribution": [],
+      "degradation": [],
+      "meta": {
+        "request_id": "req_7c13ab90e2",
+        "as_of": "2026-12-02T09:00:00Z",
+        "credential": "api_key",
+        "credits_charged": 1.0,
+        "credits_balance": 99.0
+      }
+    }
+  },
+  "expected_request": {
+    "method": "POST",
+    "path": "/v1/entities/persons",
+    "body": {
+      "ids": [
+        {
+          "name": "Jane Doe",
+          "company": "stripe.com"
+        },
+        "Ada Example"
+      ],
+      "by": "name"
+    }
+  },
+  "expected_output": {
+    "caveats": [
+      "more_candidates: Ada Example — each matches more people than are shown (`total`). Look them up again with each person's employer (`employers`)."
+    ],
+    "has_more": false,
+    "next_cursor": null,
+    "request_id": "req_7c13ab90e2",
+    "results": [
+      {
+        "found": true,
+        "has_more": false,
+        "matched_by": "name",
+        "matches": [
+          {
+            "account_name": "Stripe",
+            "contact_name": "Jane Doe",
+            "id": "jane-doe-stripe",
+            "linkedin_url": "https://www.linkedin.com/in/jane-doe-stripe",
+            "match": "exact"
+          }
+        ],
+        "query": "Jane Doe",
+        "total": 1
+      },
+      {
+        "found": true,
+        "has_more": true,
+        "matched_by": "name",
+        "matches": [
+          {
+            "account_name": "HubSpot",
+            "contact_name": "Ada Example",
+            "id": "ada-example-0",
+            "linkedin_url": "https://www.linkedin.com/in/ada-example-0",
+            "match": "contains"
+          },
+          {
+            "account_name": "Adyen",
+            "contact_name": "Ada Example",
+            "id": "ada-example-1",
+            "linkedin_url": "https://www.linkedin.com/in/ada-example-1",
+            "match": "contains"
+          },
+          {
+            "account_name": "Mercury",
+            "contact_name": "Ada Example",
+            "id": "ada-example-2",
+            "linkedin_url": "https://www.linkedin.com/in/ada-example-2",
+            "match": "contains"
+          }
+        ],
+        "query": "Ada Example",
+        "total": 27
+      }
+    ],
+    "total": 2
+  }
+}

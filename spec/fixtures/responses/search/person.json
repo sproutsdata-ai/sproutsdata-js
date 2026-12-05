@@ -1,0 +1,183 @@
+{
+  "body": {
+    "attribution": [
+      {
+        "as_of": "2026-12-01T19:19:41.340525Z",
+        "domain": null,
+        "quote": null,
+        "source_corpus": "gtm_index",
+        "url": null
+      }
+    ],
+    "columns": null,
+    "degradation": [],
+    "has_more": true,
+    "meta": {
+      "as_of": "2026-12-01T19:19:41.340525Z",
+      "credential": "api_key",
+      "credits_balance": 998.81,
+      "credits_charged": 0.595,
+      "environment": "live",
+      "request_id": "06093c345d9f412b996b23244af36142"
+    },
+    "next_cursor": "cursor-d23c46c56c58ee0882d98773",
+    "resolved_search": {
+      "anchor_matches": [],
+      "category": "person",
+      "conflicts": [],
+      "filters": {
+        "industry": {
+          "include": [
+            "Industrial Machinery & Equipment"
+          ]
+        }
+      },
+      "filters_source": "parser",
+      "keyword_query": null,
+      "mode": "auto",
+      "overrides": [],
+      "parser_version": "internal-search-v10",
+      "query": "security leaders",
+      "read_as": [],
+      "semantic_query": "industrial automation",
+      "semantic_scope": null,
+      "sort": [],
+      "sparse_filters": []
+    },
+    "results": [
+      {
+        "account_name": "Example Fintech 0",
+        "category": "person",
+        "city": "Berlin",
+        "cmp_id": "es-company-0",
+        "company_id": "es-company-0",
+        "contact_name": "Alex Example 0",
+        "country": "Germany",
+        "department": "Engineering",
+        "division": "Technology",
+        "domain": "fintech-0.de",
+        "employment_history": [
+          {
+            "company": "Previous Bank AG",
+            "title": "Data Engineer",
+            "years": 4
+          },
+          {
+            "company": "Startup GmbH",
+            "title": "Engineer",
+            "years": 2
+          }
+        ],
+        "employment_type": "full_time",
+        "first_name": "Alex",
+        "id": "c456c786c51c8c3f",
+        "job_title": "Head of Data Engineering",
+        "last_name": "Example 0",
+        "linkedin_connections": 500,
+        "linkedin_url": "https://www.linkedin.com/in/alex-example-0",
+        "lookup_ref": {
+          "by": "li_url",
+          "id": "https://www.linkedin.com/in/alex-example-0",
+          "route": "/v1/entities/persons"
+        },
+        "match_score": 1.0,
+        "matched_filters": [
+          "industry"
+        ],
+        "region": "Europe",
+        "score": 0.9,
+        "seniority": "Head",
+        "skills": [
+          "spark",
+          "kafka",
+          "dbt",
+          "python",
+          "airflow",
+          "snowflake"
+        ],
+        "state": "Berlin",
+        "sub_department": "Data",
+        "tenure": 3.4,
+        "unmet": null
+      },
+      {
+        "account_name": "Example Fintech 1",
+        "category": "person",
+        "city": "Berlin",
+        "cmp_id": "es-company-1",
+        "company_id": "es-company-1",
+        "contact_name": "Alex Example 1",
+        "country": "Germany",
+        "department": "Engineering",
+        "division": "Technology",
+        "domain": "fintech-1.de",
+        "employment_history": [
+          {
+            "company": "Previous Bank AG",
+            "title": "Data Engineer",
+            "years": 4
+          },
+          {
+            "company": "Startup GmbH",
+            "title": "Engineer",
+            "years": 2
+          }
+        ],
+        "employment_type": "full_time",
+        "first_name": "Alex",
+        "id": "5a37b7e2ea989ce3",
+        "job_title": "Head of Data Engineering",
+        "last_name": "Example 1",
+        "linkedin_connections": 500,
+        "linkedin_url": "https://www.linkedin.com/in/alex-example-1",
+        "lookup_ref": {
+          "by": "li_url",
+          "id": "https://www.linkedin.com/in/alex-example-1",
+          "route": "/v1/entities/persons"
+        },
+        "match_score": 1.0,
+        "matched_filters": [
+          "industry"
+        ],
+        "region": "Europe",
+        "score": 0.89,
+        "seniority": "Head",
+        "skills": [
+          "spark",
+          "kafka",
+          "dbt",
+          "python",
+          "airflow",
+          "snowflake"
+        ],
+        "state": "Berlin",
+        "sub_department": "Data",
+        "tenure": 3.4,
+        "unmet": null
+      }
+    ],
+    "suggestion": null,
+    "total": 12345,
+    "total_exact": 12345,
+    "total_is_estimate": false
+  },
+  "headers": {
+    "content-type": "application/json",
+    "ratelimit-limit": "2000",
+    "ratelimit-remaining": "1998",
+    "ratelimit-reset": "19",
+    "x-request-id": "06093c345d9f412b996b23244af36142"
+  },
+  "operation": "search",
+  "request": {
+    "body": {
+      "category": "person",
+      "limit": 2,
+      "query": "security leaders"
+    },
+    "method": "POST",
+    "path": "/v1/search",
+    "query": {}
+  },
+  "status": 200
+}

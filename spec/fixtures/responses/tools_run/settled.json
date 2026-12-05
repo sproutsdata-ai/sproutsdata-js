@@ -1,0 +1,121 @@
+{
+  "body": {
+    "billable_units": 3,
+    "completed_at": "2026-12-03T08:10:22.645375Z",
+    "cost": {
+      "credits_charged": 3.0,
+      "price_credits": 3.0
+    },
+    "created_at": "2026-12-03T08:10:20.176905Z",
+    "deadline_at": "2026-12-03T10:10:20.176905Z",
+    "error": null,
+    "estimated_start_seconds": null,
+    "input": {
+      "country": "FR",
+      "keyword": "product manager",
+      "limit": 3,
+      "location": "Paris",
+      "time_range": "month"
+    },
+    "latency_ms": 2468,
+    "meta": {
+      "credits_charged": 3.0
+    },
+    "output": {
+      "jobs": [
+        {
+          "accepting_applications": true,
+          "applicants": 36,
+          "company": {
+            "id": "3829",
+            "logo_url": "https://example.com/redacted",
+            "name": "REDACTED",
+            "url": "https://www.linkedin.com/company/euronext"
+          },
+          "easy_apply": false,
+          "employment_type": "full_time",
+          "industries": "Financial Services",
+          "job_id": "REDACTED",
+          "location": "REDACTED",
+          "posted_ago": "REDACTED",
+          "posted_at": "2026-11-09T10:08:37.894000Z",
+          "read_at": "2026-11-16T10:08:37.918000Z",
+          "seniority": "mid_senior",
+          "summary": "REDACTED",
+          "title": "REDACTED",
+          "url": "https://example.com/redacted"
+        },
+        {
+          "accepting_applications": true,
+          "applicants": 100,
+          "company": {
+            "id": "REDACTED",
+            "logo_url": "https://example.com/redacted",
+            "name": "REDACTED",
+            "url": "https://fr.linkedin.com/company/scaleway"
+          },
+          "easy_apply": false,
+          "employment_type": "full_time",
+          "industries": "Software Development",
+          "job_id": "REDACTED",
+          "location": "REDACTED",
+          "posted_ago": "REDACTED",
+          "posted_at": "2026-11-15T10:08:38.602000Z",
+          "read_at": "2026-11-16T10:08:38.631000Z",
+          "seniority": "mid_senior",
+          "summary": "REDACTED",
+          "title": "REDACTED",
+          "url": "https://example.com/redacted"
+        },
+        {
+          "accepting_applications": true,
+          "applicants": 0,
+          "company": {
+            "id": "REDACTED",
+            "logo_url": "https://example.com/redacted",
+            "name": "REDACTED",
+            "url": "https://fr.linkedin.com/company/stationf"
+          },
+          "easy_apply": false,
+          "employment_type": "full_time",
+          "industries": "Technology, Information and Internet",
+          "job_id": "REDACTED",
+          "location": "REDACTED",
+          "posted_ago": "REDACTED",
+          "posted_at": "2026-11-14T10:08:38.601000Z",
+          "read_at": "2026-11-16T10:08:38.630000Z",
+          "seniority": "entry",
+          "summary": "REDACTED",
+          "title": "REDACTED",
+          "url": "https://example.com/redacted"
+        }
+      ]
+    },
+    "payload_deleted": false,
+    "payload_expires_at": "2027-03-03T08:10:20.176905Z",
+    "queue_position": null,
+    "queue_reason": null,
+    "replayed": false,
+    "run_id": "run_8ad9922962054a6489e4e886cf765655",
+    "status": "succeeded",
+    "synthetic": true,
+    "tool": "linkedin/job-find-by-keyword",
+    "units": 3,
+    "units_bound": 3
+  },
+  "headers": {
+    "content-type": "application/json",
+    "ratelimit-limit": "600",
+    "ratelimit-remaining": "599",
+    "ratelimit-reset": "38",
+    "x-request-id": "14a156c53ae944e587e6d9b144f3e10c"
+  },
+  "operation": "tools_run",
+  "request": {
+    "body": null,
+    "method": "GET",
+    "path": "/tools/v1/runs/run_8ad9922962054a6489e4e886cf765655",
+    "query": {}
+  },
+  "status": 200
+}

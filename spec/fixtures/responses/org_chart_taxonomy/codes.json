@@ -1,0 +1,55 @@
+{
+  "body": {
+    "departments": [
+      {
+        "code": "engineering",
+        "label": "Engineering"
+      },
+      {
+        "code": "sales",
+        "label": "Sales"
+      }
+    ],
+    "employment_types": [
+      "full_time",
+      "contract"
+    ],
+    "governance_levels": [
+      "board",
+      "executive"
+    ],
+    "seniorities": [
+      {
+        "code": "senior",
+        "label": "Senior"
+      },
+      {
+        "code": "manager",
+        "label": "Manager"
+      }
+    ],
+    "subdepartments": [
+      {
+        "code": "backend",
+        "department": "engineering",
+        "label": "Backend"
+      }
+    ],
+    "taxonomy_version": "e2e-1"
+  },
+  "headers": {
+    "content-type": "application/json",
+    "ratelimit-limit": "2000",
+    "ratelimit-remaining": "1999",
+    "ratelimit-reset": "19",
+    "x-request-id": "747dfb21cd214dc28ff7dcb6f2458f98"
+  },
+  "operation": "org_chart_taxonomy",
+  "request": {
+    "body": null,
+    "method": "GET",
+    "path": "/v1/org-chart/taxonomy",
+    "query": {}
+  },
+  "status": 200
+}

@@ -1,0 +1,32 @@
+{
+  "body": {
+    "code": "tools.not_priced",
+    "instance": "/tools/v1/runs",
+    "next_step": "Choose another tool, or contact Sprouts support to enable this one.",
+    "request_id": "8c09e0294a31400dab105e1a8a17895c",
+    "status": 503,
+    "title": "Tool not available",
+    "type": "https://dashboard.sproutsdata.ai/errors/tools-not-priced"
+  },
+  "headers": {
+    "content-type": "application/problem+json",
+    "ratelimit-limit": "2000",
+    "ratelimit-remaining": "1994",
+    "ratelimit-reset": "38",
+    "x-request-id": "8c09e0294a31400dab105e1a8a17895c"
+  },
+  "operation": "tools_start_run",
+  "request": {
+    "body": {
+      "input": {
+        "url": "https://www.linkedin.com/company/sprouts-ai"
+      },
+      "tool": "linkedin/company",
+      "wait_seconds": 0
+    },
+    "method": "POST",
+    "path": "/tools/v1/runs",
+    "query": {}
+  },
+  "status": 503
+}

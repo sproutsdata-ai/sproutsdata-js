@@ -1,10 +1,11 @@
 {
   "name": "sprouts_entity_lookup",
-  "description": "Full records for IDENTIFIERS YOU ALREADY HOLD: domains, LinkedIn URLs, names, or record ids. The enrichment tool; do not search for something you can look up.\n\nSay what the ids are with `by`: a company by `domain` or `li_url`, a person by `li_url` (a person has no domain), `name` for either, or `auto` to classify each value. A row from a search or look-alike result carries a `lookup` value: pass its `by` and value, never the row's `id`, which is not a record id and comes back not found.\n\nEvery id is answered, in order. `found: false` is a miss: we hold no record under that identifier, which is not proof the entity does not exist. `found: true` with empty `matches` means the record exists but none came back. `ambiguous: true` means several records matched (a name is not a unique key): show them rather than picking the first. At most 3 matches are shown per id. Company and person records are trimmed to a compact default set unless you name `fields`.\n\nBatch ceilings: 1,000 ids for company and person, 50 when `by` is set, 100 for document categories (50 by name). Billed 1 credit per record found; a miss is free. `environment: \"test\"` in a result means a test key: real records, zero credits.",
+  "description": "Full records for IDENTIFIERS YOU ALREADY HOLD: domains, LinkedIn URLs, names, or record ids. Do not search for something you can look up.\n\nSay what the ids are with `by`: a company by `domain` or `li_url`, a person by `li_url` (a person has no domain), `name` for either, or `auto` (the default for both) to classify each value. A row from a search or look-alike result carries a `lookup` value: pass its value, with its `by` when it has one. A document row's `id` (`d1_...`) is its lookup value; a company row's `id` (a sealed reference, also `d1_...`) and a person row's `id` (a hash) come back not found. A person looked up by name can carry their employer: `employers` holds one per id, in the same order (a domain, a LinkedIn company page or a name; `\"\"` for none). With an employer, a name is almost always one person.\n\nEvery id is answered, found ones first, as its `query`. `found: false` is a miss: we hold no record under that identifier, which is not proof the entity does not exist. `found: true` with empty `matches` means the record exists but none came back. A domain, LinkedIn URL or id finds one record. A name is not a unique key: it shows every candidate, up to 10, with `total` (how many match in all) and `has_more` (more match than are shown). Each record says how it matched in `match`: `exact`, `contains` (the name holds the words) or `fuzzy` (a typo match, given only when nothing else matched). Prefer an `exact` record and never pick the first of several: show them, or narrow the value (a person's employer, a company's domain). A `fuzzy` record is a suggestion: confirm it with the user before using it. Company and person records are trimmed to a compact default set unless you name `fields`, which picks fields from the records returned.\n\nA call answers 50 records a page and never splits a value's records across pages: `has_more` with a `next_cursor` means values remain, read by resending the same request with `cursor`.\n\nBatch ceilings: 50 ids for company and person, 100 for document categories (50 by name). Billed once per value found, however many records it shows; a miss is free.",
   "description_hints": {},
   "refused_arguments": {
     "kind": "This tool takes `category`, not `kind`.",
-    "identifiers": "This tool takes `ids`, not `identifiers`."
+    "identifiers": "This tool takes `ids`, not `identifiers`.",
+    "companies": "This tool takes `employers` (one per id, in order), not `companies`."
   },
   "input_schema": {
     "type": "object",
@@ -44,12 +45,23 @@
         ],
         "description": "What the ids are. `company`: auto, domain, li_url or name. `person`: auto, li_url or name. `news_article`, `funding_round`, `job_opening`, `market_report`: id (the default) or name (a headline, the funded company, a job title or a report title; one name can match several documents). `patent`, `trend`, `academic_report`: omit it, their ids already are record ids. Omit it for company and person only when you hold record ids."
       },
+      "employers": {
+        "type": "array",
+        "description": "Person lookups by name or `auto` only: each id's employer, in the order of `ids` (its domain, LinkedIn company page or name; `\"\"` where unknown). One per id.",
+        "items": {
+          "type": "string"
+        }
+      },
       "fields": {
         "type": "array",
         "description": "Return only these record fields. Omit for a compact default set; ask for more by name.",
         "items": {
           "type": "string"
         }
+      },
+      "cursor": {
+        "type": "string",
+        "description": "From a previous result's `next_cursor`. Resend the same request unchanged plus the cursor."
       }
     },
     "required": [
@@ -99,6 +111,16 @@
           null
         ]
       },
+      "employers": {
+        "description": "Person lookups by name or `auto` only: each id's employer, in the order of `ids` (its domain, LinkedIn company page or name; `\"\"` where unknown). One per id.",
+        "type": [
+          "array",
+          "null"
+        ],
+        "items": {
+          "type": "string"
+        }
+      },
       "fields": {
         "description": "Return only these record fields. Omit for a compact default set; ask for more by name.",
         "type": [
@@ -108,13 +130,22 @@
         "items": {
           "type": "string"
         }
+      },
+      "cursor": {
+        "description": "From a previous result's `next_cursor`. Resend the same request unchanged plus the cursor.",
+        "type": [
+          "string",
+          "null"
+        ]
       }
     },
     "required": [
       "category",
       "ids",
       "by",
-      "fields"
+      "employers",
+      "fields",
+      "cursor"
     ],
     "additionalProperties": false
   }

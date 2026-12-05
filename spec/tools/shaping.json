@@ -1,15 +1,20 @@
 {
   "$comment": "The numbers and tables every language's tools module shapes results with (contract 02 §12.2). A tool result lands in a model's context window, so rows are projected, long text is cut and long lists are capped — identically in every SDK, which is what lets fixtures/ hold them to byte-identical output. README.md explains each entry.",
-  "version": 1,
+  "version": 7,
   "list_max_entries": 15,
   "text_max_chars": 300,
-  "matches_max": 3,
+  "matches_max": 10,
   "ellipsis": "…",
   "more_marker": "… +{count} more",
   "max_results_ceiling": 25,
   "identity_fields": [
     "id",
     "category"
+  ],
+  "partial_row_fields": [
+    "matched_filters",
+    "match_score",
+    "unmet"
   ],
   "default_projection": {
     "company": [
@@ -64,7 +69,7 @@
         "li_url",
         "name"
       ],
-      "default": null
+      "default": "auto"
     },
     "person": {
       "accepts": [
@@ -72,7 +77,7 @@
         "li_url",
         "name"
       ],
-      "default": null
+      "default": "auto"
     },
     "patent": {
       "accepts": [],
@@ -115,5 +120,30 @@
       "default": "id"
     }
   },
-  "search_id_pattern": "^[0-9a-f]{16}$"
+  "search_id_pattern": "^(?:[0-9a-f]{16}|d1_[A-Za-z0-9_-]+)$",
+  "document_categories": [
+    "patent",
+    "news_article",
+    "trend",
+    "market_report",
+    "funding_round",
+    "academic_report",
+    "job_opening"
+  ],
+  "resolved_filters_skipped": [
+    "anchors",
+    "combine"
+  ],
+  "filters_from_words": [
+    "keywords",
+    "person_keywords"
+  ],
+  "retryable_concepts": [
+    "rate_limit",
+    "service_unavailable"
+  ],
+  "may_have_run_concepts": [
+    "internal",
+    "upstream_timeout"
+  ]
 }

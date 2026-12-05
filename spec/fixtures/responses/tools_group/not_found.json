@@ -1,0 +1,26 @@
+{
+  "body": {
+    "code": "tools.group_not_found",
+    "detail": "No tool group has the slug 'no-such-group'.",
+    "instance": "/tools/v1/groups/no-such-group",
+    "request_id": "b5e051a2f7ef4fc48f73c289af30e785",
+    "status": 404,
+    "title": "Group not found",
+    "type": "https://dashboard.sproutsdata.ai/errors/tools-group-not-found"
+  },
+  "headers": {
+    "content-type": "application/problem+json",
+    "ratelimit-limit": "2000",
+    "ratelimit-remaining": "1998",
+    "ratelimit-reset": "43",
+    "x-request-id": "b5e051a2f7ef4fc48f73c289af30e785"
+  },
+  "operation": "tools_group",
+  "request": {
+    "body": null,
+    "method": "GET",
+    "path": "/tools/v1/groups/no-such-group",
+    "query": {}
+  },
+  "status": 404
+}

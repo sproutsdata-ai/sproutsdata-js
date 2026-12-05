@@ -1,0 +1,27 @@
+{
+  "body": {
+    "available": 948.43,
+    "balance": 949.43,
+    "debt": 0.0,
+    "has_paid": false,
+    "rate_card": "2026-10-model-a",
+    "reserved": 1.0,
+    "stale": false,
+    "status": "active"
+  },
+  "headers": {
+    "content-type": "application/json",
+    "ratelimit-limit": "2000",
+    "ratelimit-remaining": "1998",
+    "ratelimit-reset": "17",
+    "x-request-id": "73c09095c0ff4de9bb15b292880e507d"
+  },
+  "operation": "credits_retrieve",
+  "request": {
+    "body": null,
+    "method": "GET",
+    "path": "/v1/credits",
+    "query": {}
+  },
+  "status": 200
+}

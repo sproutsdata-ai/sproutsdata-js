@@ -18,9 +18,13 @@
       "results": [
         {
           "id": "https://www.linkedin.com/in/ada-example",
+          "query": "https://www.linkedin.com/in/ada-example",
+          "matched_by": "li_url",
           "category": "person",
           "found": true,
-          "matches": []
+          "matches": [],
+          "total": 1,
+          "has_more": false
         }
       ],
       "total": 1,
@@ -32,7 +36,7 @@
       "coverage": null,
       "attribution": [
         {
-          "source_corpus": "companies",
+          "source_corpus": "gtm_index",
           "domain": null,
           "as_of": "2026-09-28T00:00:00Z",
           "url": null,
@@ -42,10 +46,11 @@
       "degradation": [],
       "columns": null,
       "meta": {
-        "request_id": "req_6c2e90b1d4",
-        "environment": "test",
         "as_of": "2026-10-01T09:12:44Z",
-        "credential": "api_key"
+        "credential": "api_key",
+        "credits_charged": null,
+        "environment": "live",
+        "request_id": "req_6c2e90b1d4"
       }
     }
   },
@@ -63,15 +68,19 @@
     "caveats": [
       "record_unavailable: https://www.linkedin.com/in/ada-example — resolved, but no record came back. This is not a miss."
     ],
-    "environment": "test",
+    "has_more": false,
+    "next_cursor": null,
     "request_id": "req_6c2e90b1d4",
     "results": [
       {
-        "ambiguous": false,
         "found": true,
-        "id": "https://www.linkedin.com/in/ada-example",
-        "matches": []
+        "has_more": false,
+        "matched_by": "li_url",
+        "matches": [],
+        "query": "https://www.linkedin.com/in/ada-example",
+        "total": 1
       }
-    ]
+    ],
+    "total": 1
   }
 }

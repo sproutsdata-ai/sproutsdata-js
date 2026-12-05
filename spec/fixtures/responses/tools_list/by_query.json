@@ -1,0 +1,118 @@
+{
+  "body": {
+    "count": 3,
+    "items": [
+      {
+        "available": true,
+        "category": "e-commerce",
+        "group": "amazon",
+        "id": "amazon/product",
+        "latency": {
+          "max_seconds": 120,
+          "typical_seconds": 20
+        },
+        "name": "Amazon product details",
+        "personal_data": false,
+        "price": {
+          "basis": "per_call",
+          "charged": true,
+          "credits": 3.0,
+          "max_credits": 3.0,
+          "record_block": 10
+        },
+        "summary": "Live details of one Amazon product, fetched from its product page.",
+        "tags": [
+          "amazon",
+          "product",
+          "price",
+          "ecommerce",
+          "retail",
+          "asin",
+          "reviews"
+        ],
+        "units": {
+          "arg": null,
+          "default": 1,
+          "max": 1
+        }
+      },
+      {
+        "available": false,
+        "category": "e-commerce",
+        "group": "amazon",
+        "id": "amazon/product-find-by-best-sellers-url",
+        "latency": {
+          "max_seconds": 7200,
+          "typical_seconds": 120
+        },
+        "name": "Amazon product by best sellers url",
+        "personal_data": false,
+        "price": {
+          "basis": "per_10_records",
+          "charged": false,
+          "credits": 0.0,
+          "max_credits": 0.0,
+          "record_block": 10
+        },
+        "summary": "Returns Amazon product found by best sellers url, from the category url you give.",
+        "tags": [
+          "amazon",
+          "products"
+        ],
+        "units": {
+          "arg": "limit",
+          "default": 10,
+          "max": 5000
+        }
+      },
+      {
+        "available": false,
+        "category": "e-commerce",
+        "group": "amazon",
+        "id": "amazon/product-find-by-category-url",
+        "latency": {
+          "max_seconds": 7200,
+          "typical_seconds": 120
+        },
+        "name": "Amazon product by category url",
+        "personal_data": false,
+        "price": {
+          "basis": "per_10_records",
+          "charged": false,
+          "credits": 0.0,
+          "max_credits": 0.0,
+          "record_block": 10
+        },
+        "summary": "Returns Amazon product found by category url, from the url you give.",
+        "tags": [
+          "amazon",
+          "products"
+        ],
+        "units": {
+          "arg": "limit",
+          "default": 10,
+          "max": 5000
+        }
+      }
+    ],
+    "total": 1059
+  },
+  "headers": {
+    "content-type": "application/json",
+    "ratelimit-limit": "2000",
+    "ratelimit-remaining": "1999",
+    "ratelimit-reset": "43",
+    "x-request-id": "6ddfc98580aa4a3f94e2eb4f65aed9d1"
+  },
+  "operation": "tools_list",
+  "request": {
+    "body": null,
+    "method": "GET",
+    "path": "/tools/v1/tools",
+    "query": {
+      "limit": 3,
+      "q": "amazon product"
+    }
+  },
+  "status": 200
+}

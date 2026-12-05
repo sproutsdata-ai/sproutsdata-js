@@ -1,0 +1,98 @@
+{
+  "description": "The next page of a lookup: the same request with the previous answer's `next_cursor` as `cursor`. The page holds the values that did not fit before, and no further page.",
+  "tool": "sprouts_entity_lookup",
+  "options": {},
+  "arguments": {
+    "category": "company",
+    "ids": [
+      "Atlas",
+      "Northwind"
+    ],
+    "by": "name",
+    "cursor": "cur_page2_example"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "X-Request-Id": "req_9a40d2c6f3"
+    },
+    "body": {
+      "results": [
+        {
+          "id": "Northwind",
+          "query": "Northwind",
+          "matched_by": "name",
+          "category": "company",
+          "found": true,
+          "matches": [
+            {
+              "id": "northwind.io",
+              "account_name": "Northwind",
+              "domain": "northwind.io",
+              "industry": "Software & Technology",
+              "employee_count": 410,
+              "country": "United States",
+              "query": "Northwind",
+              "matched_by": "name",
+              "match": "exact"
+            }
+          ],
+          "total": 1,
+          "has_more": false
+        }
+      ],
+      "total": 2,
+      "total_is_estimate": false,
+      "has_more": false,
+      "next_cursor": null,
+      "attribution": [],
+      "degradation": [],
+      "meta": {
+        "request_id": "req_9a40d2c6f3",
+        "as_of": "2026-12-02T09:00:00Z",
+        "credential": "api_key",
+        "credits_charged": 1.0,
+        "credits_balance": 99.0
+      }
+    }
+  },
+  "expected_request": {
+    "method": "POST",
+    "path": "/v1/entities/companies",
+    "body": {
+      "ids": [
+        "Atlas",
+        "Northwind"
+      ],
+      "by": "name",
+      "cursor": "cur_page2_example"
+    }
+  },
+  "expected_output": {
+    "caveats": [],
+    "has_more": false,
+    "next_cursor": null,
+    "request_id": "req_9a40d2c6f3",
+    "results": [
+      {
+        "found": true,
+        "has_more": false,
+        "matched_by": "name",
+        "matches": [
+          {
+            "account_name": "Northwind",
+            "country": "United States",
+            "domain": "northwind.io",
+            "employee_count": 410,
+            "id": "northwind.io",
+            "industry": "Software & Technology",
+            "match": "exact"
+          }
+        ],
+        "query": "Northwind",
+        "total": 1
+      }
+    ],
+    "total": 2
+  }
+}

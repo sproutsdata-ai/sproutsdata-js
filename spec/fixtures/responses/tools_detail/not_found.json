@@ -1,0 +1,26 @@
+{
+  "body": {
+    "code": "tools.tool_not_found",
+    "detail": "No tool has the id 'amazon/no-such-tool'.",
+    "instance": "/tools/v1/tools/amazon/no-such-tool",
+    "request_id": "873e7266714242a7a0f30c9ef985774d",
+    "status": 404,
+    "title": "Tool not found",
+    "type": "https://dashboard.sproutsdata.ai/errors/tools-tool-not-found"
+  },
+  "headers": {
+    "content-type": "application/problem+json",
+    "ratelimit-limit": "2000",
+    "ratelimit-remaining": "1997",
+    "ratelimit-reset": "43",
+    "x-request-id": "873e7266714242a7a0f30c9ef985774d"
+  },
+  "operation": "tools_detail",
+  "request": {
+    "body": null,
+    "method": "GET",
+    "path": "/tools/v1/tools/amazon/no-such-tool",
+    "query": {}
+  },
+  "status": 404
+}

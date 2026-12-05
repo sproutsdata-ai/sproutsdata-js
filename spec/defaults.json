@@ -1,31 +1,59 @@
 {
-  "$comment": "Configuration defaults every SDK applies (contract 02 §3). Durations are in seconds here; the JS SDK takes milliseconds at its API surface and converts. Resolution order for a setting is always: the argument, then the environment variable, then the deprecated environment variable (with a warning naming its replacement), then the default below.",
-  "version": 1,
+  "$comment": "Configuration defaults every SDK applies. Durations are in seconds here; the JS SDK takes milliseconds at its API surface and converts. Resolution order for a setting is always: the argument, then the environment variable, then the deprecated environment variable (with a warning naming its replacement), then the default below. The key rules mirror the API's (keys are issued as sk_dsp_live_<secret>, and the retired sk_dsp_test_ keys are refused at exchange; a key has the sk_dsp_ prefix, at most 200 characters, printable ASCII): a key that breaks them is refused locally, before any request, because the server would only answer a bare 401. A wait's `deadline_seconds` is the longest the work can run at the API, and the time it takes to settle, so a wait never gives up on work that can still finish: an agent run 90 minutes at its longest tier, then up to 20 to settle (6,600 s); an enrichment job up to 6 hours, when the API stops it (23,400 s); a Tools run up to 2 hours (7,800 s); an export job up to 10 minutes (900 s). `timeout_seconds` (120) is how long one attempt waits for its answer: well past the API's own 25-second budget for a request (after which it answers 504 itself) and a Tools run start's 20-second wait, so a slow network or proxy is not mistaken for a lost answer.",
+  "version": 10,
   "base_url": "https://api.sproutsdata.ai",
   "base_url_rule": "https:// is required. Plain http:// is accepted only when the host is one of plain_http_hosts.",
   "plain_http_hosts": [
     "localhost",
     "127.0.0.1"
   ],
-  "api_key_pattern": "^sk_[a-z0-9]+_(live|test)_[A-Za-z0-9_-]+$",
-  "api_key_split": "Split with a bounded split(\"_\", 3): the secret contains '_'.",
+  "api_key_pattern": "^sk_dsp_live_[A-Za-z0-9_-]+$",
+  "api_key_max_length": 200,
+  "api_key_split": "A key's prefix is its first three '_'-separated parts (sk, dsp, live): split with a bounded split(\"_\", 3), since the secret may contain '_'.",
+  "retired_api_key_prefix": "sk_dsp_test_",
+  "retired_api_key": "Test keys were retired on 2026-11-15: every key is a live key, charged from the workspace's credits. A key with the retired prefix is refused at construction with a message saying so, because the server would only answer a bare 401.",
+  "idempotency_key_pattern": "^[A-Za-z0-9._:-]{1,120}$",
+  "idempotency_key_rule": "What the API takes as an Idempotency-Key: 1 to 120 letters, digits or `._:-`. A key that breaks it is refused locally, before any request: the API would refuse it, and a character outside ASCII cannot be sent in a header at all.",
   "missing_api_key": "Refused at construction.",
+  "browsers": "Not supported: the API refuses an API key on any request that carries an Origin header, which every browser sends. The JS SDK refuses to construct in a browser.",
+  "forbidden_headers": [
+    "origin",
+    "referer"
+  ],
+  "forbidden_headers_rule": "Never sent, and refused as a default header: the API refuses an API key on any request that carries an Origin header (keys are for servers; a browser cannot hold one safely).",
+  "owned_headers": [
+    "x-api-key",
+    "idempotency-key",
+    "x-request-id",
+    "user-agent",
+    "accept",
+    "content-type",
+    "last-event-id"
+  ],
+  "owned_headers_rule": "Set by the client on each call. A default header may add others, never these: a caller's Content-Type would misdescribe the body, and a Last-Event-ID would resume an event stream from the wrong place.",
+  "export_headers": {
+    "credits_charged": "x-credits-charged",
+    "field_tier": "x-export-field-tier",
+    "rows": "x-export-row-count",
+    "skipped": "x-export-skipped"
+  },
+  "export_headers_rule": "What a CSV answered at once (`csv` and `csv_or_job` routes, 200) says about itself, read onto the SDK's export file: what making it cost, in credits (whole records the workspace had not unlocked in the last 90 days, at the lookup price), which fields its rows carry (`free`: the search-row fields; `unlocked`: whole records), how many rows it holds and how many were left out (Do-Not-Contact). A job's file carries no charge: the job is charged when its file is ready. A header that is missing or unreadable reads as unknown, never as an error: the CSV is already made and charged.",
   "env": {
-    "api_key": "SPROUTSDATA_API_KEY",
-    "base_url": "SPROUTSDATA_BASE_URL",
+    "api_key": "SPROUTS_API_KEY",
+    "base_url": "SPROUTS_BASE_URL",
     "deprecated": {
       "python": {
-        "api_key": "SPROUTS_API_KEY",
-        "base_url": "SPROUTS_BASE_URL"
+        "api_key": "SPROUTSDATA_API_KEY",
+        "base_url": "SPROUTSDATA_BASE_URL"
       },
       "js": {
-        "api_key": "DSP_API_KEY",
-        "base_url": "DSP_BASE_URL"
+        "api_key": "SPROUTSDATA_API_KEY",
+        "base_url": "SPROUTSDATA_BASE_URL"
       }
     },
     "deprecated_removed_at": "1.0.0"
   },
-  "timeout_seconds": 60,
+  "timeout_seconds": 120,
   "connect_timeout_seconds": {
     "python": 10
   },
@@ -40,12 +68,27 @@
   "follow_redirects": false,
   "stream_idle_timeout_seconds": 60,
   "run_wait": {
-    "deadline_seconds": 900,
+    "deadline_seconds": 6600,
     "poll_initial_seconds": 3,
     "poll_multiplier": 1.5,
     "poll_max_seconds": 15
   },
-  "browser": {
-    "js": "Refused unless dangerouslyAllowBrowser: true."
+  "export_wait": {
+    "deadline_seconds": 900,
+    "poll_initial_seconds": 2,
+    "poll_multiplier": 1.5,
+    "poll_max_seconds": 10
+  },
+  "enrichment_wait": {
+    "deadline_seconds": 23400,
+    "poll_initial_seconds": 2,
+    "poll_multiplier": 1.5,
+    "poll_max_seconds": 30
+  },
+  "tools_run_wait": {
+    "deadline_seconds": 7800,
+    "poll_initial_seconds": 2,
+    "poll_multiplier": 1.5,
+    "poll_max_seconds": 10
   }
 }

@@ -1,0 +1,28 @@
+{
+  "description": "`employers` must hold one employer per id, in order: two ids and one employer are refused before any request.",
+  "tool": "sprouts_entity_lookup",
+  "options": {},
+  "arguments": {
+    "category": "person",
+    "ids": [
+      "Jane Doe",
+      "Ada Example"
+    ],
+    "by": "name",
+    "employers": [
+      "stripe.com"
+    ]
+  },
+  "response": null,
+  "expected_request": null,
+  "expected_output": {
+    "error": {
+      "code": "invalid_arguments",
+      "field_errors": [],
+      "message": "`employers` holds one employer per id, in the order of `ids` (got 1 for 2 ids). Use \"\" for an id without one.",
+      "request_id": null,
+      "retry_after": null,
+      "retryable": false
+    }
+  }
+}

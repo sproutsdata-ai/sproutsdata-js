@@ -1,0 +1,57 @@
+{
+  "name": "run_start_is_not_repeated_after_the_api_timeout",
+  "description": "Every agent run start is a new run that holds its tier: the route reads no Idempotency-Key, so a repeat cannot be recognised. The API's own 504 upstream.timeout can come after the run was created, and a repeat would then start, and charge for, a second run. It is raised with a note that a run may have started and how to find it.",
+  "request": {
+    "method": "POST",
+    "path": "/v1/agents/runs",
+    "body": {
+      "query": "fintech companies hiring engineers",
+      "category": "company"
+    }
+  },
+  "responses": [
+    {
+      "status": 504,
+      "headers": {},
+      "body": {
+        "type": "https://dashboard.sproutsdata.ai/errors/upstream-timeout",
+        "title": "Upstream timed out",
+        "status": 504,
+        "code": "upstream.timeout",
+        "next_step": "Retry, or narrow the request so it finishes sooner."
+      }
+    },
+    {
+      "status": 202,
+      "headers": {
+        "X-Request-Id": "req_run"
+      },
+      "body": {
+        "run_id": "run_7f3c",
+        "status": "pending",
+        "meta": {
+          "request_id": "req_run",
+          "environment": "live",
+          "as_of": "2026-11-30T00:00:00Z",
+          "credential": "api_key"
+        }
+      }
+    }
+  ],
+  "expect": {
+    "attempts": 1,
+    "error": {
+      "concept": "upstream_timeout",
+      "status": 504,
+      "message_contains": "may have started",
+      "idempotency_key": null
+    },
+    "sent": [
+      {
+        "headers_absent": [
+          "Idempotency-Key"
+        ]
+      }
+    ]
+  }
+}

@@ -16,8 +16,8 @@ server's, so one name means one contract on every surface.
 Edit a tool file or a shared file, then regenerate:
 
 ```bash
-python scripts/gen_tool_schemas.py           # strict schemas + src/sproutsdata/tools/_specs.py
-python scripts/gen_tool_schemas.py --check    # CI: fails while either is stale
+python -m scripts.gen_tool_schemas           # strict schemas + src/sproutsdata/tools/specs/
+python -m scripts.gen_tool_schemas --check    # CI: fails while either is stale
 ```
 
 ## Tool files
@@ -74,24 +74,35 @@ python scripts/gen_tool_schemas.py --check    # CI: fails while either is stale
 4. **Rules** (`messages.json` → `rules`), the first that applies refusing the
    call: search needs `query` or `filters` (`needs_query_or_filters`), where a
    `filters` that is `{}` once nulls are removed and a `query` that is empty or
-   only whitespace both count as absent; `category: "auto"` needs a `query`,
-   `mode: "auto"`, and no filters, domains or sort, and cannot run under
-   baseline filters; domain lists need a domain category; a sort field may
-   appear once; a lookup `by` must be one the category accepts
-   (`shaping.json` → `lookup_by`).
+   only whitespace both count as absent; a `query` of only whitespace beside
+   filters is refused (`query_blank`), not dropped: the API refuses it;
+   `category: "auto"` needs a `query`, `mode: "auto"`, and no filters, domains
+   or `sort` (an empty `sort` too), and cannot run under
+   baseline filters; domain lists need a domain category; a document category
+   takes no `filters` (they are company and person filters:
+   `documents_take_no_filters`) and no `partial_matches`
+   (`partial_matches_entities_only`); a sort field may appear once; a lookup `by`
+   must be one the category accepts (`shaping.json` → `lookup_by`); a lookup's
+   `employers` is for `person` only (`employers_person_only`), with `by` `name` or
+   `auto` once defaulted (`employers_need_name`), and holds one entry per id
+   (`employers_misaligned`).
 5. **Baseline filters** merge into the model's per sub-key: a filter the model
    did not set is added whole; one it did set keeps its own keys, and takes the
    application's value for every key the application sets. Each key whose value
    changed adds an `application_filter` caveat. Not applied to `category: "auto"`.
 6. **Row cap** — `limit` above the toolset's `max_results` (1–25, default 25) is
    lowered to it, with a `limit_capped` caveat when the model asked explicitly.
-7. **The request.** Search sends `mode`, `category` (omitted for `auto`, which is
-   how the API is asked to classify), `limit` and whatever else was given;
-   `fields` is never sent, because `/v1/search` and `/v1/similar` refuse it.
-   Look-alike sends each anchor with its `by` and `weight`. Lookup sends `ids`,
-   `fields` when given, and `by` when given or when the category has a default
-   (`id` for the four named document categories, whose server default would read
-   a record id as a name).
+7. **The request.** Search sends `mode`, `category` (`auto` included), `limit`
+   and whatever else was given; `fields` is never sent, because `/v1/search` and
+   `/v1/similar` refuse it. Look-alike sends each anchor with its `by` and
+   `weight`, and no `category` (companies are the only one). Lookup sends `ids`,
+   and `by` when given or when the category has a default (`auto` for company and
+   person, `id` for the four named document categories, whose server default
+   would read a record id as a name). An id with an employer (its `employers`
+   entry, trimmed, not empty) is sent as `{"name": id, "company": employer}`, the
+   others as they are. `fields` is sent for document categories and applied to the
+   records returned for company and person, whose lookups take none. `cursor` is
+   sent as given.
 
 ## Result shape
 
@@ -101,14 +112,14 @@ Search and look-alike:
 {
   "results": [{"id": "…", "category": "company", "account_name": "…", "technology": ["HubSpot", "…", "… +19 more"], "lookup": {"by": "domain", "value": "…"}}],
   "total": 13137,
+  "total_exact": 13020,
   "total_is_estimate": false,
   "has_more": true,
   "next_cursor": "…",
   "interpreted_as": {"filters": {}, "source": "parser", "conflicts": []},
   "caveats": ["vector_coverage_incomplete: … (impact: recall)"],
   "suggestion": null,
-  "request_id": "…",
-  "environment": "test"
+  "request_id": "…"
 }
 ```
 
@@ -121,45 +132,85 @@ Search and look-alike:
   stable partition. "Asked for" is every literal in the effective filters and in
   `resolved_search.filters` under the same field name: a string, a list of
   strings, or an object's `include` list.
-- **`lookup`** is added to a company or person row when the lookup tool is in
-  the toolset: `{"by": "domain", "value": domain}` for a company with a domain,
-  otherwise `{"by": "li_url", "value": linkedin_url}` when there is one. A row
-  without either gets none, and a `rows_without_lookup` caveat counts them.
+- **A partial row** (one with a non-empty `unmet`, or a `match_score` below 1: it
+  meets only part of the search) keeps the fields in `shaping.json` → `partial_row_fields`
+  (`matched_filters`, `match_score`, `unmet`) whatever the projection, compacted
+  like any other, after its projected fields. An exact row keeps none of them: it
+  meets every filter in `interpreted_as`.
+- **`total_exact`**, the rows meeting every filter, follows `total` when the
+  response has it (a company or person search with partial matches on), and is
+  absent otherwise. `total` counts the partial rows too.
+- **`lookup`** is added to a row when the lookup tool is in the toolset:
+  `{"by": "domain", "value": domain}` for a company with a domain, otherwise
+  `{"by": "li_url", "value": linkedin_url}` for a company or person with one, and
+  for a document row with a sealed `d1_...` id, `{"by": "id", "value": id}`
+  (`{"value": id}` for patents, trends and academic reports, whose lookups take
+  no `by`). A company or person row without either gets none, and a
+  `rows_without_lookup` caveat counts them.
 - **`interpreted_as`** is `resolved_search` as `{filters, source, conflicts}`
-  (`source` is `filters_source`), and `{"filters": {}, "source": "none",
-  "conflicts": []}` when the response had none. It is never dropped.
+  (`source` is `filters_source`; a look-alike's `anchors` and `combine`, listed
+  in `shaping.json` → `resolved_filters_skipped`, are left out of `filters`),
+  and `{"filters": {}, "source": "none", "conflicts": []}` when the response had
+  none. It is never dropped. When `resolved_search.sparse_filters` is non-empty,
+  it is added as is under `sparse_filters` (`{filter, record_type, populated,
+  of, share}`, thinnest first); otherwise the key is absent. Likewise, when
+  `resolved_search.anchor_matches` is non-empty (a look-alike's company names, each with
+  the company it became and whether that is `exact`), it is added as is under
+  `anchor_matches`.
 - **`caveats`**, in order: each degradation as `"<reason>: <detail> (impact:
-  <impact>)"`; `coverage_truncated` and `constraint_unmet` from `coverage`;
-  `parser_not_run` when the call sent a `query` and `resolved_search` has
-  `parser_version` `"none"` (or empty) and no filters; then the call's own, in
+  <impact>)"`; `parser_not_run` when the call sent a `query` and `resolved_search` has
+  `parser_version` `"none"` (or empty) and no filters beyond the ones a `fast`
+  search takes from the words themselves (`shaping.json` → `filters_from_words`:
+  its keywords), so a place, size or industry left in the words is reported as not
+  applied; `partial_rows` when any row
+  shown is partial (how many, of how many shown, and `total_exact`; when the response
+  has no `total_exact`, `partial_rows_unknown_exact`, which leaves the exact count out
+  rather than claim none);
+  then the call's own, in
   this order — `application_filter` (one per replaced key), `anchors_unreported`
-  (more than one anchor), `anchors_by_name`, `anchors_zero_weight`,
+  (more than one anchor, and some sent by domain or LinkedIn URL: the API reports
+  only what a company name became), `anchors_by_name`, `anchors_zero_weight`,
   `limit_capped`, `anchors_removed` — and last `rows_without_lookup`. The
   `anchors_*` caveats come before `limit_capped` because they describe the
   arguments, and `anchors_removed` after it because it describes the response
   (`fixtures/similar_caveat_order.json` pins the order).
-- **Look-alike** removes a row whose `domain` (else `id`), normalised —
-  lower-case, scheme, `www.` and path removed — equals a `by: "domain"` anchor's.
+- **Look-alike** removes a row whose own `domain`, normalised — lower-case,
+  scheme, `www.` and path removed — equals a `by: "domain"` anchor's, and names
+  it by that domain in `anchors_removed`. A row's `id` is never matched: a company
+  row's `id` is a sealed reference, not its domain.
 - **`suggestion`** is the response's, with empty members dropped, or `null`.
 
 Lookup:
 
 ```json
 {
-  "results": [{"id": "stripe.com", "found": true, "matches": [{"…": "…"}], "ambiguous": false}],
+  "results": [{"query": "Mercury", "matched_by": "name", "found": true, "total": 4, "has_more": false, "matches": [{"…": "…", "match": "contains"}]}],
+  "total": 1,
+  "has_more": false,
+  "next_cursor": null,
   "caveats": [],
-  "request_id": "…",
-  "environment": "test"
+  "request_id": "…"
 }
 ```
 
-Every id is answered, in order. `matches` holds at most `matches_max` records,
-shaped like rows, plus a `more_marker` when there were more; `ambiguous` is true
-when more than one record matched. `found: true` with an empty `matches` is a
-record that resolved but did not come back (`record_unavailable`), never a miss.
-For a company or person lookup without `by`, misses that match
-`search_id_pattern` add `search_ids_not_found`, and misses containing `.` or `/`
-add `raw_values_without_by`.
+Every value is answered, found ones first, by `query` (the value as sent: a person's
+name without its employer) with `matched_by` (`id`, `domain`, `li_url`, `name`, or
+`null` when the answer does not say), `found`, `total` (records the value matches in
+all) and `has_more` (more match than are shown). `matches` holds at most
+`matches_max` records, shaped like rows without the API's per-record `query` and
+`matched_by` (the result carries them once), each keeping its `match` (`exact`,
+`contains`, `fuzzy`) when the answer gives one, plus a `more_marker` when there were
+more. `total`, `has_more` and `next_cursor` are the answer's: values in the lookup,
+and whether a next page (the same request with `cursor`) holds more. `found: true`
+with an empty `matches` is a record that resolved but did not come back
+(`record_unavailable`), never a miss.
+
+Caveats, in this order after the degradations: for a company or person lookup
+without `by` (so `auto`), misses that match `search_id_pattern` (a company row's
+sealed id or a person row's hash) add `search_ids_not_found`; `record_unavailable`;
+`fuzzy_matches`, naming each value with a `fuzzy` record; and, naming each value with
+`has_more`, `more_candidates_person` for a person lookup, `more_candidates_company` for
+a company lookup, else `more_candidates`.
 
 ## Errors
 
@@ -172,16 +223,27 @@ All six keys, always. Returned, never raised: invalid arguments
 `message`, a rule refusal as the `message`), an unknown tool (`unknown_tool`),
 and every API failure except the three below — `code` is the problem
 document's, or `http.<status>` without one; `message` its `detail`, else its
-`title`, else `HTTP <status>`; `field_errors` its `extra.errors` as `path: msg`
+`title`, else `HTTP <status>`, followed by its `next_step` (one sentence on what
+to do now) after a space when it has one; `field_errors` its `errors` as `path: msg`
 with a leading `body` or `query` segment dropped (`msg` defaults to `invalid`);
-`retry_after` in seconds. `retryable` is true for 429, 500 (except
-`credits.unknown_action`), 503 and 504. A 502 or 408 is `gateway_no_answer`, and
-a timeout (`timeout`) or dropped connection (`connection_error`) after the
-request was sent is not retryable either: all three tools are charged once the
-server has done the work, so a repeat may be a second charge. A request that never left is
+`retry_after` in seconds. `retryable` is true when the answer's concept
+(`error-codes.json`: by its code, else by its status) is in `shaping.json` →
+`retryable_concepts`: a rate limit or an unavailable service, which the API
+answers before any work begins. Every tool here is charged, and calling a tool
+again sends a new request with a new `Idempotency-Key`, so nothing that may have
+run is retryable: an internal error or the API's own `upstream.timeout` (concepts
+in `may_have_run_concepts`, whose message gains `errors.may_have_run`), a gateway's
+answer (concept `gateway`: a 408, a 502, or a 504 without the API's code;
+`gateway_no_answer`), and a timeout (`timeout`) or dropped connection
+(`connection_error`) after the request was sent. The SDK's own retries resend the
+call's key and are charged once; by the time a tool reports one of these, those
+retries are spent. A code that says a repeat cannot help (`quota.concurrency_exceeded`,
+`credits.refused`) has its own concept and is not retryable. A free tool would need
+its own list. A request that never left is
 retryable. An unreadable success is `response_invalid`.
 
-Raised to the application: 401, 403 and 402, and the configuration errors a
+Raised to the application: 401, 403 and 402 (a frozen wallet included), a
+redirect (the client's base URL is not the API's), and the configuration errors a
 client raises before any call. A model can fix none of them.
 
 ## Canonical JSON

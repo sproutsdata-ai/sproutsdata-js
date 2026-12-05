@@ -1,0 +1,259 @@
+{
+  "body": {
+    "alternatives": [
+      "amazon/product-find-by-best-sellers-url",
+      "amazon/product-find-by-category-url",
+      "amazon/product-find-by-keyword",
+      "amazon/product-find-by-upc",
+      "amazon/products-global",
+      "amazon/products-global-find-by-best-sellers-url",
+      "amazon/products-global-find-by-brand",
+      "amazon/products-global-find-by-category-url",
+      "amazon/products-global-find-by-keywords",
+      "amazon/products-global-find-by-seller",
+      "amazon/products-search"
+    ],
+    "available": true,
+    "category": "e-commerce",
+    "description": "Give an Amazon product URL or ASIN and get the product as it is listed right now: title, brand, price and list price, rating and rating count, availability, categories, best-seller rank, seller, features and description. Every call reads the live page, so prices are current. US marketplace (amazon.com).",
+    "example_output": {
+      "product": {
+        "asin": "B0CP9YB3Q4",
+        "availability": "In Stock",
+        "best_seller_rank": {
+          "category": "Insulated Tumblers",
+          "rank": 2
+        },
+        "bought_past_month": 2000,
+        "brand": "STANLEY",
+        "categories": [
+          "Home & Kitchen",
+          "Kitchen & Dining",
+          "Tumblers"
+        ],
+        "in_stock": true,
+        "price": {
+          "amount": 36.27,
+          "currency": "USD",
+          "list_amount": 36.27
+        },
+        "rating": 4.7,
+        "ratings_count": 207515,
+        "scraped_at": "2026-11-11T11:12:37.725Z",
+        "seller_name": "Stelli Products",
+        "title": "STANLEY Quencher H2.0 Tumbler with Handle and Straw 30 oz",
+        "url": "https://www.amazon.com/dp/B0CP9YB3Q4"
+      }
+    },
+    "group": "amazon",
+    "id": "amazon/product",
+    "input_schema": {
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "url"
+          ]
+        },
+        {
+          "required": [
+            "asin"
+          ]
+        }
+      ],
+      "properties": {
+        "asin": {
+          "description": "The product's ASIN, e.g. B0CP9YB3Q4.",
+          "examples": [
+            "B0CP9YB3Q4"
+          ],
+          "pattern": "^[A-Z0-9]{10}$",
+          "title": "ASIN",
+          "type": "string"
+        },
+        "url": {
+          "description": "The product page URL on amazon.com.",
+          "examples": [
+            "https://www.amazon.com/dp/B0CP9YB3Q4"
+          ],
+          "format": "uri",
+          "maxLength": 2000,
+          "pattern": "^https://(www\\.)?amazon\\.com/[^\\s]*$",
+          "title": "Product URL",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "latency": {
+      "max_seconds": 120,
+      "typical_seconds": 20
+    },
+    "mode": "async",
+    "name": "Amazon product details",
+    "output_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "product": {
+          "additionalProperties": false,
+          "properties": {
+            "asin": {
+              "title": "ASIN",
+              "type": "string"
+            },
+            "availability": {
+              "title": "Availability",
+              "type": "string"
+            },
+            "best_seller_rank": {
+              "additionalProperties": false,
+              "properties": {
+                "category": {
+                  "title": "Rank category",
+                  "type": "string"
+                },
+                "rank": {
+                  "title": "Rank",
+                  "type": "integer"
+                }
+              },
+              "title": "Best seller rank",
+              "type": "object"
+            },
+            "bought_past_month": {
+              "title": "Bought in the past month",
+              "type": "integer"
+            },
+            "brand": {
+              "title": "Brand",
+              "type": "string"
+            },
+            "categories": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Categories",
+              "type": "array"
+            },
+            "description": {
+              "title": "Description",
+              "type": "string"
+            },
+            "features": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Features",
+              "type": "array"
+            },
+            "image_url": {
+              "format": "uri",
+              "title": "Image",
+              "type": "string",
+              "x-display": "image"
+            },
+            "in_stock": {
+              "title": "In stock",
+              "type": "boolean"
+            },
+            "price": {
+              "additionalProperties": false,
+              "properties": {
+                "amount": {
+                  "title": "Price",
+                  "type": "number"
+                },
+                "currency": {
+                  "title": "Currency",
+                  "type": "string"
+                },
+                "list_amount": {
+                  "title": "List price",
+                  "type": "number"
+                }
+              },
+              "title": "Price",
+              "type": "object"
+            },
+            "rating": {
+              "title": "Rating",
+              "type": "number"
+            },
+            "ratings_count": {
+              "title": "Ratings",
+              "type": "integer"
+            },
+            "scraped_at": {
+              "format": "date-time",
+              "title": "Read at",
+              "type": "string"
+            },
+            "seller_name": {
+              "title": "Seller",
+              "type": "string"
+            },
+            "title": {
+              "title": "Title",
+              "type": "string"
+            },
+            "url": {
+              "format": "uri",
+              "title": "Product page",
+              "type": "string"
+            }
+          },
+          "required": [
+            "asin",
+            "title",
+            "url"
+          ],
+          "title": "Product",
+          "type": "object"
+        }
+      },
+      "required": [
+        "product"
+      ],
+      "type": "object"
+    },
+    "personal_data": false,
+    "price": {
+      "basis": "per_call",
+      "charged": true,
+      "credits": 3.0,
+      "max_credits": 3.0,
+      "record_block": 10
+    },
+    "status": "enabled",
+    "summary": "Live details of one Amazon product, fetched from its product page.",
+    "tags": [
+      "amazon",
+      "product",
+      "price",
+      "ecommerce",
+      "retail",
+      "asin",
+      "reviews"
+    ],
+    "units": {
+      "arg": null,
+      "default": 1,
+      "max": 1
+    }
+  },
+  "headers": {
+    "content-type": "application/json",
+    "ratelimit-limit": "2000",
+    "ratelimit-remaining": "1999",
+    "ratelimit-reset": "43",
+    "x-request-id": "b59defb89b9646f4966435faa01b3ac2"
+  },
+  "operation": "tools_detail",
+  "request": {
+    "body": null,
+    "method": "GET",
+    "path": "/tools/v1/tools/amazon/product",
+    "query": {}
+  },
+  "status": 200
+}

@@ -1,0 +1,37 @@
+{
+  "body": {
+    "code": "tools.idempotency_key_reused",
+    "detail": "This `Idempotency-Key` started another run in the last 24 h: send a new one.",
+    "instance": "/tools/v1/runs",
+    "next_step": "Send a new `Idempotency-Key` for a new run; reuse a key only to retry the same request.",
+    "request_id": "4fcdfa4520474140b236de6d85ad78eb",
+    "status": 409,
+    "title": "Idempotency-Key already used",
+    "type": "https://dashboard.sproutsdata.ai/errors/tools-idempotency-key-reused"
+  },
+  "headers": {
+    "content-type": "application/problem+json",
+    "ratelimit-limit": "2000",
+    "ratelimit-remaining": "1997",
+    "ratelimit-reset": "40",
+    "x-request-id": "4fcdfa4520474140b236de6d85ad78eb"
+  },
+  "operation": "tools_start_run",
+  "request": {
+    "body": {
+      "input": {
+        "country": "FR",
+        "keyword": "product manager",
+        "limit": 3,
+        "location": "Paris",
+        "time_range": "month"
+      },
+      "tool": "linkedin/job-find-by-keyword",
+      "wait_seconds": 0
+    },
+    "method": "POST",
+    "path": "/tools/v1/runs",
+    "query": {}
+  },
+  "status": 409
+}

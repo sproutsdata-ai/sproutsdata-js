@@ -1,0 +1,94 @@
+{
+  "body": {
+    "billable_units": 1,
+    "completed_at": "2026-12-03T08:10:19.868800Z",
+    "cost": {
+      "credits_charged": 3.0,
+      "price_credits": 3.0
+    },
+    "created_at": "2026-12-03T08:10:17.842063Z",
+    "deadline_at": "2026-12-03T08:12:17.842063Z",
+    "error": null,
+    "estimated_start_seconds": null,
+    "input": {
+      "asin": "B0CP9YB3Q4"
+    },
+    "latency_ms": 2026,
+    "meta": {
+      "credits_charged": 3.0
+    },
+    "output": {
+      "product": {
+        "asin": "B0CP9YB3Q4",
+        "availability": "In Stock",
+        "best_seller_rank": {
+          "category": "Insulated Tumblers",
+          "rank": 2
+        },
+        "bought_past_month": 2000,
+        "brand": "STANLEY",
+        "categories": [
+          "Home & Kitchen",
+          "Kitchen & Dining",
+          "Storage & Organization",
+          "Thermoses",
+          "Insulated Beverage Containers",
+          "Tumblers"
+        ],
+        "description": "This Quencher H2.0 is generously sized (but not oversized) with an easy-carry, comfort-grip handle and a narrow base that will fit most cup holders. Long day of meetings? Rowing class? Trip out of town? Our durable 30 oz tumbler, made with recycled stainless steel, is up to the hydration challenge. The double-wall vacuum insulation will keep your water cold for 9 hours and iced for 40 hours. And to cap things off, there’s an advanced FlowState™ lid that features a rotating cover with three positions: a straw opening designed to resist splashes with a seal that holds the reusable straw in place, a drink opening, and a full-cover top.",
+        "features": [
+          "YOUR DREAM TUMBLER: Whichever way your day flows, the H2.0 FlowState tumbler keeps you refreshed with fewer refills. Double wall vacuum insulation means drinks stay cold, iced or hot for hours. Choose between our 14oz, 20oz, 30oz,40oz and 64oz options depending on your hydration needs. The narrow base on all sizes (except 64oz) fits just about any car cup holder, keeping it right by your side.",
+          "ADVANCED LID CONSTRUCTION: Whether you prefer small sips or maximum thirst quenching, Stanley has developed an advanced FlowState lid, featuring a rotating cover with three positions: a straw opening designed to resist splashes with a seal that holds the reusable straw in place, a drink opening, and a full-cover top for added leak resistance. We’ve also included an ergonomic, comfort-grip handle, so you can easily carry your ice-cold water to work, meetings, the gym or trips out of town.",
+          "EARTH-FRIENDLY DURABILITY: Constructed of 90% recycled BPA free stainless steel for sustainable sipping, the Stanley Quencher H2.0 has the durability to stand up to a lifetime of use. Eliminate the use of single-use plastic bottles and straws with a travel tumbler built with sustainability in mind.",
+          "DISHWASHER SAFE: Spend less time hunched over the sink and more time doing the things you love. Cleaning your tumbler and lid couldn't be easier, just pop them into the dishwasher. Unlike plastic bottles that retain stains & smells, this metallic beauty comes out pristine",
+          "LIFETIME WARRANTY: Since 1913 we’ve promised to provide rugged, capable gear for food and drink - accessories built to last a lifetime. It’s a promise we still keep. Stanley products purchased from Stanley Resellers come with a lifetime warranty. Rest easy knowing we’ve got your back through it all."
+        ],
+        "image_url": "https://m.media-amazon.com/images/I/51-U5dEbEBL._AC_SL1500_.jpg",
+        "in_stock": true,
+        "price": {
+          "amount": 36.27,
+          "currency": "USD",
+          "list_amount": 36.27
+        },
+        "rating": 4.7,
+        "ratings_count": 207515,
+        "scraped_at": "2026-11-11T11:12:37.725Z",
+        "seller_name": "Stelli Products",
+        "title": "STANLEY Quencher H2.0 Tumbler with Handle and Straw 30 oz | Flowstate 3-Position Lid | Cup Holder Compatible for Travel | Insulated Stainless Steel Cup | BPA-Free | Rose Quartz 2.0",
+        "url": "https://www.amazon.com/STANLEY-Flowstate-3-Position-Compatible-Insulated/dp/B0CP9YB3Q4?th=1&psc=1&language=en_US&currency=USD"
+      }
+    },
+    "payload_deleted": false,
+    "payload_expires_at": "2027-03-03T08:10:17.842063Z",
+    "queue_position": null,
+    "queue_reason": null,
+    "replayed": false,
+    "run_id": "run_d36408197f634c1fb4ab06bfde0e16e0",
+    "status": "succeeded",
+    "synthetic": true,
+    "tool": "amazon/product",
+    "units": 1,
+    "units_bound": 1
+  },
+  "headers": {
+    "content-type": "application/json",
+    "ratelimit-limit": "2000",
+    "ratelimit-remaining": "1999",
+    "ratelimit-reset": "43",
+    "x-request-id": "bac0d0aadcc145adb35bd48c2a916c4a"
+  },
+  "operation": "tools_start_run",
+  "request": {
+    "body": {
+      "input": {
+        "asin": "B0CP9YB3Q4"
+      },
+      "tool": "amazon/product",
+      "wait_seconds": 20
+    },
+    "method": "POST",
+    "path": "/tools/v1/runs",
+    "query": {}
+  },
+  "status": 200
+}

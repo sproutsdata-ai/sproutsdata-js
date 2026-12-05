@@ -1,474 +1,329 @@
 # API contract changelog
 
-A human record of what moved in the Sprouts Data Platform API and what each SDK
-had to do about it. Written when `spec-drift.yml` fires, or when the backend team
-announces a change.
+What changed in the Sprouts Data API contract that both SDKs are built against, newest
+first. Each SDK's own changelog says what it did about it.
 
-`openapi.json` is the pinned snapshot the SDKs are built against (it was
-`specs/openapi.v1.json` before 2026-10-01). Refresh it from production with:
-
-```bash
-python scripts/check_spec_drift.py --update
-```
-
-or, for an unreleased backend branch, with that branch's
-`scripts/export_openapi.py`, which renders the same document offline.
+The contract is the files in this directory: `openapi.json` (the published `/v1/*` API),
+`records.schema.json` (the entity record shapes), `routes.json` (what each operation costs
+and how it pages), `error-codes.json`, `retry-policy.json`, `defaults.json`, the tool specs
+in `tools/` and the behavioural cases in `conformance/`.
 
 ---
 
-## 2026-10-14 — saved lists, export, votes, keyword search and rate limits
+## 2026-12-03 — a tool's name may be long, its id at most 80 characters
 
-Snapshot refreshed from the dsp-backend `QA` export (348f53d), rendered offline
-with that branch's `scripts/export_openapi.py`. Production (`main`, 0feed5c)
-serves all of it except `keyword_query` and the rate limiter.
+- **tools-api.json**: a tool's `{name}` path segment takes up to 78 characters (was 39): the
+  API checks the whole id, `<area>/<name>`, against 80, as a run's `tool` is checked.
 
-New routes, needing SDK work (done in both SDKs):
+## 2026-12-03 — one attempt waits 120 seconds for its answer
 
-- Saved lists: `GET`/`POST /v1/lists`, `PATCH`/`DELETE /v1/lists/{list_id}`,
-  `GET`/`POST`/`DELETE /v1/lists/{list_id}/items` (the `DELETE` takes a body)
-  and `POST /v1/lists/{list_id}/export`. Free. `routes.json` classes them
-  `safe` (reads, rename, item add and remove: a repeat changes nothing),
-  except create and delete, which are `once`, and the export, which is
-  `billed`.
-- `POST /v1/search/export`: chosen records as CSV. Both exports return
-  `text/csv`, not JSON, and answer `404 export.not_enabled` while export is
-  switched off — which it is on QA and production. They are free today, but
-  the server already routes them through the meter (`X-Credits-Charged`) for
-  when export pricing ships, so both are `billed`: a lost answer is not
-  repeated, and each call carries an `Idempotency-Key`.
-- `PUT`/`GET /v1/feedback/votes`: likes, dislikes and flags. Free; a repeat is
-  idempotent, so `safe`.
-- `surface-map.json` gains the `lists`, `search_export` and `feedback_votes`
-  groups.
+- **defaults.json** (version 10): `timeout_seconds` 120 (was 60), how long one attempt waits
+  for its answer: well past the API's 25-second budget per request and a Tools run start's
+  20-second wait, so a slow network or proxy is not taken for a lost answer.
 
-Request contract, needing SDK work (done in both SDKs):
+## 2026-12-03 — a wait lasts as long as the work can
 
-- `SearchRequest.keyword_query`: an AND / OR / NOT keyword tree over company
-  text; echoed in `ResolvedSearch.keyword_query`. QA only for now.
-- `SearchRequest.updated_after` left the contract (the server still answers
-  501 if it is sent). Removed from both SDKs.
-- `DiscoverFilters.employment_status` and `FilterName.employment_status` are
-  removed (a 422 now); `years_worked` (a `RangeFilter`, whole years) is added.
-- `FeedbackRequest.subject_ref` is optional when the new `context` is `"help"`.
-- `SimilarRequest.category` is published as `["company"]` only.
-- `RunRequest.category` and `effort` are enums rather than patterns. Same values.
-- `Idempotency-Key` is declared on every billed route and required on run
-  creation, as the SDKs already sent it. Cancelling a run needs
-  `dsp.agents.write`.
+- **defaults.json** (version 9): each wait's `deadline_seconds` is now the longest the work
+  can run at the API and settle, so `wait()` never gives up on work that can still finish:
+  `run_wait` 6,600 (was 900: the longest tier runs 90 minutes), `enrichment_wait` 23,400 (was
+  1,800: the API stops a job at 6 hours), `tools_run_wait` 7,800 (was 900: a Tools run may
+  take 2 hours). `export_wait` stays 900 (an export job is stopped at 10 minutes). Polling is
+  unchanged.
 
-Errors, needing SDK work (done in both SDKs):
+## 2026-12-03 — the Tools API
 
-- Eleven new codes; `error-codes.json` now mirrors all 53. A new concept,
-  `conflict`, covers a 409 that is not about idempotency
-  (`lists.item_cap_reached`, and the dashboard-only `cohort.not_offered` and
-  `referral.already_claimed`). Each SDK's idempotency-conflict class is now a
-  subclass of its conflict class; the `409` status fallback stays
-  `idempotency_conflict`, so a codeless 409 is caught exactly as before.
-- `docs_base` moves to `https://dashboard.sproutsdata.ai/errors/`, as the
-  server's `type` URLs did.
-- `quota.burst_exceeded` is real now: per-workspace, per-operation limits in
-  one-minute windows, with `Retry-After` and `extra.{limit,window,operation}`.
-  Counted responses carry `X-RateLimit-Limit`, `-Remaining` and `-Reset`. The
-  retry decisions are unchanged.
+- **tools-api.json** (new): the Tools API at `/tools/v1/*`, a catalog of data tools run by id
+  (`<area>/<name>`), extending openapi.json (its refusals use the same `Problem`). The routes,
+  their ids and path parameters are the API's; parameters, bodies and answers are typed. Prices
+  are the API's: `price.basis` `per_10_records` or `per_call` (an open string), `record_block`,
+  `max_credits`; a quote's `max_credits` is what a run of that input holds. A run's `cost` is 0
+  until the run is settled.
+- **routes.json** (version 6): ten Tools routes; a run start is `keyed`, its key required
+  (the API answers the same run for 24 hours). Deleting a run, its events and the deprecated
+  usage route are not wrapped.
+- **error-codes.json** (version 8): the `tools.*` codes; the codes a finished run carries in
+  its `error` are under `run_codes`, never an HTTP answer.
+- **retry-policy.json** (version 6): `tools.not_priced`, `tools.units_mismatch`,
+  `tools.too_many_runs`, `tools.spend_cap_exceeded` and `tools.tool_disabled` are never
+  retried.
+- **surface-map.json** (version 3): the `tools` group. **defaults.json**: `tools_run_wait`.
+- **fixtures**: every Tools route, recorded. **conformance**: an unpriced tool is never
+  retried; a run start that timed out is repeated with its key.
 
-Absorbed with no SDK work beyond typing: relationship answers' `breakdown`,
-`share`, `seeds`, `targets`, and `ReachHit.reached_by` / `target_index` (typed in
-both SDKs); every route's new `429` and `x-scopes`; the hidden dashboard routes,
-which neither SDK wrapped.
+## 2026-12-03 — invalid keys, unknown org chart companies and reused keys have their own codes
 
-Conformance: `envelope/sdk-source-header.json` (every request carries
-`X-Dsp-Source`), `errors/list-item-cap-is-a-conflict.json`,
-`errors/export-not-enabled-is-not-retried.json` and
-`retry/once-list-create-internal-error-is-not-retried.json`. The fixtures' error
-`type` URLs use the new base, and `errors/not-implemented.json` no longer cites
-`updated_after`.
+- **openapi.json**: a location filter's place (`GeoPlace`) takes `group`: places sharing
+  a group are one place stated in full, and groups are alternatives. A ledger row
+  (`TransactionOut`) carries `request_id`, `key_id` and `run_id`. The 401 and 404
+  descriptions name the new codes.
+- **error-codes.json** (version 7): `auth.invalid_key` (401, `authentication`): a key that
+  was sent but is not valid; `auth.unauthorized` is now a missing credential.
+  `company.not_found` (404, `not_found`): an org chart for a domain or LinkedIn page no
+  company record holds, nothing charged. `idempotency.conflict` (409, `conflict`, never
+  retried): an `Idempotency-Key` used the same day for a different request.
+  `quota.concurrency_exceeded` also covers four runs at once per workspace.
+- **conformance**: three cases, one for each new code.
 
-## 2026-10-06 — per-result pricing (Model A), and the filter vocabulary
+## 2026-12-02 — a name lookup shows every candidate, in pages
 
-Snapshot refreshed from the dsp-backend `feat/new-credits-system` export.
+- **openapi.json**: a company or person looked up by name answers every candidate, up to
+  10 a value; one record named exactly as asked is the answer on its own. Each result
+  (`EntityHit`) carries `query` (the value as sent), `matched_by` (`id`, `domain`,
+  `li_url` or `name`), `total` (records the value matches in all) and `has_more` (more
+  match than are shown: narrow the value). Each record carries the same `query` and
+  `matched_by`, and `match`: `exact`, `contains` (the name holds the words) or `fuzzy` (a
+  typo match, only when nothing else matched). A person's value may be
+  `{"name", "company"}` (`PersonName`): the employer by domain, LinkedIn company page or
+  name, with `by` `name` or `auto`. Every lookup body takes `cursor`: a lookup answers 50
+  records a page, never splitting a value, with `has_more` and `next_cursor`; the
+  envelope's `total` is the number of values. A value is billed once, however many records
+  it shows. Company and person search take `funding_rounds` (`FundingRoundsFilter`).
+- **schema-names.json** (version 4): `FundingRound` (a round in `funding_rounds`) is
+  generated as `FundingRoundCondition`.
+- **routes.json**: `GET /v1/credits/purchases/{purchase_id}/document` (an invoice or
+  receipt) is not wrapped: purchases are dashboard-only. The nine `/v1/entities/*` routes
+  page by `cursor` in the body (`items`: `results`).
+- **fixtures**: re-recorded; `entities_companies/by_name` and
+  `entities_persons/by_name_with_employer` are new.
+- **tools/sprouts_entity_lookup.json**: a name shows every candidate, each with its
+  `match` (prefer `exact`, confirm `fuzzy`); a person's employer goes in `employers`,
+  one per id; `cursor` reads the next page; billed once per value found. `companies` is
+  a refused argument naming `employers`.
+- **tools/shaping.json** (version 7): `matches_max` is 10. A lookup result is `query`,
+  `matched_by`, `found`, `total`, `has_more` and `matches` (each keeping its `match`);
+  `ambiguous` is gone. The answer carries `total`, `has_more` and `next_cursor`.
+- **tools/messages.json** (version 8): rules `employers_person_only`,
+  `employers_need_name`, `employers_misaligned`; caveats `fuzzy_matches`,
+  `more_candidates_person`, `more_candidates_company`, `more_candidates`.
+- **tools/fixtures**: `lookup_ambiguous_name` is `lookup_name_candidates`; new
+  `lookup_name_more_candidates`, `lookup_person_employers`, `lookup_fuzzy_suggestion`,
+  `lookup_next_page`, `invalid_employers_misaligned`, `invalid_employers_not_person`.
 
-Pricing, absorbed by the SDKs:
+## 2026-12-02 — the search tool defaults to `auto`
 
-- `ResponseMeta.credits_charged` and a top-level `AskEnvelope.credits_charged`:
-  what each billed response cost, in credits to at most three decimals. Both
-  SDKs type the field.
-- Every credit amount is a number to three decimals (`0.595`), not an integer.
-  The SDKs already read decimals.
-- The default `limit` on search, look-alikes and relationships is 10 (was 25).
-- `PurchaseRequest` takes `amountUsd` and `currency`; `PurchaseResponse` gains
-  `bonus_percent`. Dashboard-only routes; no SDK change.
-- `retry-policy.json`, `error-codes.json` and the tool messages no longer say a
-  failure is refunded: a billed call is charged only once its answer is ready,
-  so an error is never charged. The retry decisions themselves are unchanged.
-- Conformance: `errors/insufficient-credits.json` reads "1 credit" in the
-  singular, as the API now writes it, and the new
-  `errors/insufficient-credits-fractional.json` pins a 402 whose `required` and
-  `available` are fractions of a credit. The descriptions of
-  `retry/billed-read-timeout-is-not-retried.json` and
-  `retry/service-unavailable-then-success.json` say why, under the new charge order.
-- Tool specs state each tool's price.
-
-Filters, needing SDK work (done in both SDKs):
-
-- `corporate_parent` is removed from `DiscoverFilters` and `FilterName`.
-- `listing_status` and `stock_exchange` are added.
-
-Absorbed with no SDK work: `GlobalPresenceFilter.countries` and `match_all`,
-`TermsFilter.include_groups`, `ResolvedSearch.semantic_scope`, and
-`RunResult.effort` / `effort_ran`.
-
-## 2026-10-01 — conformance: request ids and billed idempotency keys
-
-No API change. Two new cases and three new runner keys, which both SDKs'
-runners implement (`conformance/README.md`):
-
-- **`request_id`** (case key): the caller's request id, passed on the first call
-  only.
-- **`expect.sent[i].headers_equal`**: `{header: exact value}`, names matched
-  case-insensitively.
-- **`expect.sent[i].same_header_as_index`**: `{"header", "index"}`; request `i`
-  carries the header, non-empty, with request `index`'s value.
-- `pagination/caller-request-id-is-not-carried-to-page-two.json` pins contract
-  §6: page 1 sends the caller's `X-Request-Id`, page 2 sends none.
-- `retry/billed-reuses-one-idempotency-key-across-retries.json` pins §4: a
-  billed call that is retried after a `503` resends the same generated
-  `Idempotency-Key`.
-
-The Python runner now also refuses an `expect.sent` key it does not know, as it
-already did for every other part of a case.
-
-## 2026-10-01 — tool specs: `constraints_unmet` fixture
-
-New: `tools/fixtures/search_constraints_unmet.json`. `coverage.constraints_unmet`
-is a list of strings (`app/schemas/envelope.py`), each the query's own words;
-each entry becomes one `constraint_unmet: <words>` caveat. The Python SDK typed
-the field as a list of objects and refused every page that carried one.
-
-## 2026-10-01 — snapshot refreshed (descriptions only)
-
-`openapi.json` re-exported from the backend branch after a description-only
-correction: the `by` text on the named-document lookups (news, market reports,
-fundings, job openings) no longer says a search hit's `id` is a prism id. No
-schema, field or route changed; `types/records.py` is unaffected.
-
-## 2026-10-01 — tool specs
-
-New: `tools/`, the three model tools both SDKs' `tools` modules are built from
-(contract 02 §12): `sprouts_search.json`, `sprouts_similar.json`,
-`sprouts_entity_lookup.json`, plus `shaping.json`, `messages.json`, parity
-fixtures and a README. No API change.
-
-- **Input schemas** are the Sprouts MCP server's (`dsp-mcp`
-  `packages/core/src/tools/{search,similar,entities}.ts`), aligned to the API
-  branch: the curated filters gain `b2b_b2c`, `technology`, `governance_level`
-  and `employment_type` (all `DiscoverFilters` keys), and every object refuses
-  unknown keys. The MCP server's trap parameters (`page`, `offset`,
-  `updated_after`, and `category` on look-alikes) are refused by name through
-  `refused_arguments` rather than declared as properties.
-- **Descriptions** use the live vocabulary (the seven seniority levels,
-  `Software & Technology`, `Engineering / Software`) and tell the model to look
-  a row up by its domain or LinkedIn URL. The MCP server's lookup description
-  still says search ids can be passed; that is for the MCP owners to align.
-- **`strict_input_schema`** is generated by `scripts/gen_tool_schemas.py` for
-  OpenAI strict mode, with `maxLength`, bounds and defaults moved into the
-  descriptions.
-- **Lookups of the four named document categories** always send `by` (`id` by
-  default): the API's own default for those routes is `name`.
+- **tools/sprouts_search.json**: `mode` defaults to `auto` (was `fast`), as the API does, so
+  a model's sentence keeps the place, size or industry it states; the `mode` text leads with
+  `auto` and says `fast` applies only the filters sent. Both modes are described as answering
+  in a few seconds. A document search's paragraph says the company and person `filters` do
+  not apply to it (the tool still refuses them: `rules.documents_take_no_filters`).
+- **tools/shaping.json** (version 6): `filters_from_words`, the filters a `fast` search takes
+  from the words themselves (`keywords`, `person_keywords`). `parser_not_run` now fires when
+  nothing beyond them was applied (**tools/README.md**): it never fired before, because a
+  `fast` search always resolves its keywords.
+- **tools/messages.json** (version 7): `caveats.anchors_unreported` names the anchors sent by
+  domain or LinkedIn URL (`{names}`, was `{count}`) and fires only when there are some: the
+  API now says what each company name became (`resolved_search.anchor_matches`, with an
+  `anchor_not_exact` degradation when it is not exact), but still not whether a domain or
+  LinkedIn anchor resolved. `interpreted_as` carries `anchor_matches` when there are some
+  (**tools/README.md**, **fixtures/similar_anchor_matches.json**), and
+  **tools/sprouts_similar.json** says so.
 
 ---
 
-## 2026-10-01 — `spec/` directory, members resolve, top-ups, fuller records
+## 2026-12-01 — a search hit says how to look itself up; two new refusals
 
-The contract files moved into one directory, `spec/`: `openapi.json` (was
-`specs/openapi.v1.json`), `error-codes.json`, `conformance/`, and four new data
-files — `routes.json`, `retry-policy.json`, `surface-map.json`,
-`defaults.json` — that the JS SDK vendors alongside them.
+- **openapi.json**: `SearchHit.lookup_ref` (`LookupRef`: `route`, `by`, `id`) is the lookup
+  that opens the row again: a company by its domain (else its LinkedIn page), a person by
+  LinkedIn URL, a document by its `id` on its own route. Null when the row carries none.
+  It is worked out before `fields` are applied, so a narrowed row stays lookable.
+- **error-codes.json** (version 6): `auth.browser_key` (403): an API key sent from a browser,
+  now refused saying so (it was the generic `401 auth.unauthorized`).
+  `similar.anchor_not_found` (422): no anchor of a look-alike search is in the index; anchors
+  are only looked up there, never fetched.
+- **schema-names.json** (version 3): `LookupRef` is generated as `SearchHitLookupRef`.
 
-Snapshot refreshed via `scripts/export_openapi.py` from the API service's
-`SDK-Review-fixes` branch at `36accb9` (the QA tip, including PR #101) plus
-description-only edits. Service version still reads `0.1.0`.
-**55 changes: 1 the SDK has to act on, 54 absorbed by design.**
+## 2026-12-01 — one shape for records, `by` and list answers; routing has its own codes
 
-### New routes
+- **openapi.json**: saved lists name a record `{category, id}` (was `entity_category` /
+  `entity_id`) in `ItemRef`, `ListCreate`, `SavedListView` and `SavedItemView`.
+  `ListsResponse` and `ListItemsResponse` are the standard envelope (`results`, `total`,
+  `has_more`, `next_cursor`, `meta`); a page of items keeps `saved_list` beside its rows and
+  says what it cost in `meta.credits_charged` (was a top-level `credits_charged`). `by`
+  takes one vocabulary on every lookup-style body and defaults to `auto`: `CompanyBy` and
+  `PersonBy` gain `id` (record ids, which an omitted `by` used to mean); `DocumentBy` gains
+  `auto` (ids when every value is a `d1_...` id, names otherwise) and is the named
+  documents' default (was `name`); `DocumentIdBy` (`auto`, `id`) is new on the id-only
+  documents; `AnchorBy` gains `auto`, the anchor's default (was `domain`);
+  `RelationshipInstitution.by` takes `id` in place of `inst_key`. A `404` may be
+  `route.not_found`.
+- **error-codes.json** (version 5): `route.not_found` (404, `not_found`) and
+  `method.not_allowed` (405, `invalid_request`), the routing refusals that were
+  `request.invalid`.
+- **fixtures/**, **conformance/**: the list recordings and cases take the new shapes.
 
-| Method | Path | SDK | Billed |
-|---|---|---|---|
-| POST | `/v1/members/resolve` | `members.resolve` (Python 0.4.0) | free |
-| POST | `/v1/billing/top-up/intents` | not wrapped — a browser purchase flow | free |
-| GET | `/v1/billing/top-up/intents/{topup_id}` | not wrapped | free |
-| GET, PUT | `/v1/billing/auto-topup` | not wrapped — session only | — |
+## 2026-12-01 — the key's environment variable is `SPROUTS_API_KEY`
 
-### Needs SDK work
+- **defaults.json** (version 7): `env.api_key` is `SPROUTS_API_KEY` and `env.base_url`
+  `SPROUTS_BASE_URL`, the names the docs, the dashboard's code samples and the MCP server
+  already use. Both SDKs read `SPROUTSDATA_API_KEY` and `SPROUTSDATA_BASE_URL` as the
+  deprecated names, with a warning, until 1.0; the JS SDK no longer reads `DSP_API_KEY` or
+  `DSP_BASE_URL`.
 
-- `SubjectRef.id` `maxLength` 64 → 128 (and 64 only when `kind=agent_run`).
-  The Python SDK mirrors 64 locally and so refuses valid ids; the fix is to stop
-  mirroring the bound (contract §11), not to copy the new one.
+## 2026-11-30 — agent runs: a start is a new run, progress, rows while a run goes
 
-### Absorbed, worth knowing
+- **openapi.json**: `POST /v1/agents/runs` reads no `Idempotency-Key`: every start is a new
+  run. `RunResult.progress` (`RunProgress`: `stage`, `percent`, `eta_seconds`, `rows`) says
+  how far a run has got; the event stream sends the same object as `progress` events, which
+  replace `rows.preliminary` (a run started before the change still replays it).
+  `RunResultsEnvelope.partial`: `/results` serves the rows checked so far while a run goes,
+  and reading them makes a later cancel charged the run's tier. The `lock_filters`
+  description says how a locked search in `auto` is run and billed.
+- **routes.json** (version 5): `runs_create` is `billed` with idempotency `none` (it was
+  `keyed`, `required`), so a start whose work may have run is raised, never repeated, and
+  the `billed` class covers work charged as it runs. `runs_results` paging is `open_ended`:
+  a walk goes on only while `has_more` is true, since a running run always hands back a
+  cursor to read on from later.
+- **conformance/**: three cases for a run start (a `503` retried without a key; a read
+  timeout and the API's own `504` raised with a note that a run may have started); the
+  concurrency case no longer says the route is keyed.
 
-- New error code `payment.topup_not_found` (404, `not_found`), added to
-  `error-codes.json`.
-- New filter `b2b_b2c` (`FilterName`, `DiscoverFilters`). A raw dict filter
-  reaches it today; the SDK constants and typed builders have to add it
-  (`tests/test_contract.py` fails until they do).
-- `CompanyRecord` gains 30 fields and `PersonRecord` 13 (complete records, PR
-  #101). Response models keep unknown fields, so nothing breaks; the generated
-  `types/records.py` has to be regenerated from this snapshot
-  (`scripts/gen_python_records.py --check` fails until it is).
-- History metrics gain `total_pending` and a per-bucket `pending`.
+## 2026-11-28 — work that may have run is not repeated where a repeat could pay twice
 
----
+- **retry-policy.json** (version 5): every row says whether the work may have run although
+  no success came back (`may_have_run`): a request sent with no answer, a `500`, and the
+  API's own `504` (`upstream.timeout`), which can come after a charge. Where it may have
+  run, a `billed` call is now raised, not repeated: those routes (adding a list's items,
+  reading them, both exports) charge for the records they show before they unlock them and
+  read no key, so a repeat could charge again. A `503` or a `429` is still retried. The
+  comment's billing facts are corrected: a billed call is not always charged as its last
+  step, and the API's timeout does not mean nothing was charged.
+- **retry-policy.json**: once a `keyed` call's retries run out on work that may have run,
+  the error carries the key it sent, so a repeat the caller sends is charged once too.
+  `conformance/` gains `expect.error.idempotency_key` and four cases (a billed `500` and
+  `upstream.timeout` raised, a billed `429` retried, a keyed call's key on its error); the
+  case retrying a billed call after the API's timeout is gone.
+- **routes.json** (version 4) and **error-codes.json** (version 4): the `billed` class and
+  the `internal` and `upstream.timeout` codes say what is now true.
+- **tools/shaping.json** (version 5): `internal` and `upstream_timeout` are no longer
+  `retryable_concepts`: every tool is charged, and calling one again sends a new request with
+  a new key. `may_have_run_concepts` names them, and their message gains
+  `errors.may_have_run` (**tools/messages.json**, version 6), which also rewords
+  `timeout_sent` and `connection_sent`: the client's own retries are spent by then, so "it
+  was not repeated" was not true.
+- **defaults.json** (version 6): `idempotency_key_pattern`, what the API takes as an
+  Idempotency-Key: 1 to 120 letters, digits or `._:-` (the SDKs took 1 to 255 printable
+  characters, so a key the API refuses, or one outside ASCII that cannot be sent in a header,
+  failed only on the wire).
+- **tools/messages.json** and **tools/README.md**: a row is partial when its `unmet` is not
+  empty **or** its `match_score` is below 1. `caveats.partial_rows_unknown_exact` is the
+  caveat when the response has no `total_exact`, which used to read "0 rows meet all of it".
+  `fixtures/search_partial_by_score.json` is new.
+- **public-text.json** (version 2): the hashed words are gone (a short list of hashed words
+  is easy to reverse); each SDK reads the denied words from a secret, and a word matches
+  inside longer words too. `ticket` is any project key, not two named ones (a licence's id,
+  `MPL-2.0`, is not one);
+  `service source path` also takes the form with backquotes.
+- **openapi.json** and **models.json**: re-exported at the same backend commit; the only
+  change is a ticket key dropped from two descriptions (`credits_charged`).
+- **fixtures**: a recorded `next_cursor` (and the `cursor` a request sends back) is an
+  opaque `cursor-<hash>`, the same for the same cursor, and a recorded `parser_version`
+  names no service: the server's cursors carry a readable payload that did. The
+  enrichment test inputs' `external_id` markers are `CACHED_<n>` and `SLOW_<n>`.
 
-## 2026-09-15 — ten new key-authenticated routes, two response shapes changed
+## 2026-11-27 — partial matches; search defaults to `auto`; whole records are paid for once
 
-Refreshed from the QA branch of the API service at commit `aeaf655`
-(2026-09-14) via `scripts/export_openapi.py` — the same document the
-deployment serves at `/openapi.json`. Service version still reads `0.1.0`.
-**160 changes: 45 the SDK had to act on, 115 absorbed by design.**
+- **openapi.json**: a company or person search (and an `auto` search answered with companies
+  or people) returns, after the rows meeting every filter, the rows meeting part of it,
+  ranked by how much they meet. It is on by default; `partial_matches: false` asks for exact
+  matches only. Each row says which filters it meets in full (`matched_filters`), how much it
+  meets (`match_score`, 1 for every filter) and, on a partial row, each filter it misses and
+  how (`unmet`, new schema `UnmetFilter`). A page gains `total_exact`, the rows meeting every
+  filter; `total` counts both. Partial rows are charged like any other row.
+- **openapi.json**: a search sent without `mode` is now read in `auto` mode and billed as
+  an AI search (it was `fast`). `fast` now reads the words only for what they are about
+  (keywords, a description matched by meaning, people's titles or skills; a document's
+  topic) and sets no other filter, so hard constraints go in `filters`.
+- **openapi.json**: `AddItemsResponse` and `ListItemsResponse` gain `credits_charged`. The
+  first time a workspace sees a record whole (through a lookup, a saved list or an export)
+  it pays the lookup price, and the record stays unlocked for 90 days by any of those
+  routes. What is due is checked first: too few credits is a `402` and nothing is added,
+  shown or exported. Card fields stay free.
+- **openapi.json**: `re_enrich` says which repeats are free: a value already found for the
+  same LinkedIn profile or Sprouts record. A row sent with only a name and company is
+  looked up, and charged, each time.
+- Not in the document, but part of the contract: reading saved lists and their exports
+  needs the `dsp.lists.read` scope, and changing them `dsp.lists.write`. Keys made without
+  choosing scopes now get both. Whole records go only to a paid workspace calling with
+  `dsp.entities.read`; anything else gets the search-row fields.
 
-Wrapped in Python SDK `0.3.0`.
+## 2026-11-25 — blank queries, protected headers, sealed company ids
 
-### New routes
+- **defaults.json** (version 4): `owned_headers` and `forbidden_headers`, the headers a
+  client sets itself (now with `content-type` and `last-event-id`) and the ones it never
+  sends, so both SDKs refuse the same default headers.
+- **tools/messages.json** (version 4): `rules.query_blank`. A `query` of only whitespace
+  beside filters is refused, not dropped: the API refuses a blank query whatever comes with
+  it. `caveats.search_ids_not_found` names a company row's sealed id as well as a person
+  row's hash.
+- **tools/shaping.json**: `search_id_pattern` matches a company row's sealed `d1_…` id too.
+- **tools**: the search and lookup descriptions say a company row's `id` is a sealed
+  reference, not a lookup key. A look-alike row is matched to a domain anchor by its own
+  `domain` only, and `anchors_removed` names it by that domain. The search, look-alike and
+  lookup fixtures carry sealed company ids; `invalid_blank_query_with_filters` is new.
+- **tools/README.md**: a redirect is raised to the application (its base URL is wrong), as a
+  401, 403 or 402 is, instead of being returned to the model.
 
-| Method | Path | SDK | Billed |
-|---|---|---|---|
-| POST | `/v1/relationships/reach` | `relationships.reach` | yes (`dsp.relationships`) |
-| POST | `/v1/relationships/institutions` | `relationships.institutions` | yes (`dsp.relationships`) |
-| POST | `/v1/relationships/ask` | `relationships.ask` | yes (`dsp.relationships.ask`) |
-| POST | `/v1/org-chart` | `org_chart` / `org_chart.retrieve` | yes (`dsp.org_chart`) |
-| POST | `/v1/org-chart/departments` | `org_chart.departments` | yes |
-| POST | `/v1/org-chart/locations` | `org_chart.locations` | yes |
-| GET | `/v1/sorts/{category}` | `search.sorts` | free |
-| GET | `/v1/search/filters/{category}/{name}` | `search.document_filter_values` | free |
-| POST | `/v1/feedback` | `feedback.create` | free |
-| GET | `/v1/feedback` | `feedback.list` | free — offset-paginated |
-| GET | `/v1/feedback/tags` | `feedback.tags` | free, unauthenticated |
+## 2026-11-25 — a gateway's answer is not the API's
 
-Also added, and **not** wrapped, all session-authenticated: nine `/v1/auth/*`
-routes (`activate`, `check-domain`, `forgot-password`, `organizations`,
-`request-access`, `reset-password`, `sso/land-tokens`, `teams/join-requests`,
-`teams/joinable`), six `/v1/billing/*` routes, `/v1/oauth/consent`,
-`/v1/slack/install-ticket`, `/v1/transcribe`. Each is listed in
-`tests/test_contract.py::SESSION_ONLY_ROUTES` with its reason.
+- **retry-policy.json** (version 4): the API's own `504` (`upstream.timeout`: the work was
+  abandoned before any charge) is retried for `safe`, `billed` and `keyed` calls and raised
+  for `once` calls, where a write may have landed. A `504` without that code comes from a
+  gateway in front of the API, which stopped waiting while the API may still be working:
+  like a `408` or `502`, it is retried only where a repeat is free (`safe`) or recognised
+  by its Idempotency-Key (`keyed`). `503` alone stays always retried.
+- **error-codes.json** (version 3): new concept `gateway` for a `408`, `502` or `504`
+  without a code. A `502` was `service_unavailable` ("nothing was charged") and a code-less
+  `504` `upstream_timeout` ("abandoned, not charged"): promises only the API can make.
+- **tools/shaping.json** (version 3): `retryable_concepts`. A tool error is `retryable` by
+  concept, so `credits.refused` and `quota.concurrency_exceeded`, whose codes say a repeat
+  cannot help, are no longer offered to a model as retryable.
+- **conformance**: six cases for the above, and `expect.error.message_contains`.
+- **public-text.json** (new): what public text in this directory and in both SDKs may not
+  say. The descriptions in `openapi.json` and `records.schema.json` no longer name the
+  services behind the API, and the documents no longer carry `x-source`.
 
-### Breaking on the wire, absorbed by the SDK
+## 2026-11-24 — enrichment, idempotent billed calls, every error code
 
-These are the changes that broke 0.2.0 at runtime, and how 0.3.0 reads both
-shapes.
+- **Enrichment**: `/v1/enrichment/*`. A job (`POST /v1/enrichment/jobs`, 202, an
+  `Idempotency-Key` required) is followed to its rows; a lookup of a few rows is answered
+  in the call. Each field has its own price (an email 1 credit, a phone number 9), a request
+  holds at most 30,000 credits, only values newly found are charged (`values_found`), and a
+  field with no value says why (`reason`). Scopes `dsp.enrichment.read` and `.write`.
+- **Idempotent billed calls**: search, look-alikes, the entity lookups, relationships and
+  the org chart read an optional `Idempotency-Key`; a call repeated with its key is charged
+  once. In `routes.json` every billed operation is `keyed`, and none is `billed`.
+- **Org chart people**: `POST /v1/org-chart/people`, the people one org chart cell counts.
+- **Search**: deep search is gone (`mode` is `fast` or `auto`; agent runs do that work).
+  `lock_filters` and `fields` on every search body; `resolved_search.read_as` and
+  `anchor_matches`; document filters `topic`, `topic_description`, `languages`,
+  `inventors`, `authors`, `company_city` and the trend fields; a funding search's
+  `investors` takes `match_all`.
+- **Effort** is `quick`, `basic`, `standard`, `detailed`, `maximum` or `auto`; the earlier
+  names are still read. An agent run needs only its question.
+- **error-codes.json**: every code the API sends an API key is mapped (44). New concepts
+  `results_expired` (410), `concurrency_limit` and `credits_refused`.
+- **retry-policy.json** (version 3): a row may match on the problem's `code`;
+  `quota.concurrency_exceeded` and `credits.refused` are never retried, and neither is 410.
+- **Not wrapped** (`routes.json`, each with its reason): the dashboard's institution
+  type-ahead and its credit purchase routes.
 
-| Schema | Change | SDK |
-|---|---|---|
-| `EntityHit[*]` | `fields`, `field_provenance` removed; `matches: list[Record]` added | `matches` read; `fields` filled from `matches[0]`, deprecated |
-| `RelationshipHit` | `connection_score`, `shared_institution_count`, `currently_there` removed; `match_reason_count`, `match_type`, `number_of_contacts_overlapping_tenure_with`, `currently_at_target` added | score optional; old names filled from new; new names typed |
-| `ViaInstitution` | `match_type` required; `started`, `ended`, `role` added | typed, defaulted |
-| `RelationshipRequest` | `viewer` removed; `RelationKind.from_my_company` removed; `connection_basis` added | refused locally with a `DeprecationWarning`; member kept |
-| `DiscoverFilters` / `FilterName` | `prior_company` removed; `employment_history`, `governance_level`, `employment_type`, `has_direct_access_to_c_suite` added | `PRIOR_COMPANY` kept deprecated; builders added |
-| Records | 6 nested models and 12 fields removed (see `scripts/gen_python_records.py::RETIRED_*`) | still emitted, marked retired |
+## 2026-11-17 — every key is live; empty answers explained
 
-### Changes to existing routes
+- Test keys are retired: keys are `sk_dsp_live_…`, and `environment` on responses is a
+  deprecated constant, `"live"`.
+- `POST /v1/credits/quote`: what a call would cost, free.
+- An empty first page says why (`degradation` `no_match`), a `relax` suggestion names the
+  filters whose removal alone finds records, and thin filters are named (`sparse_filter`).
+- `meta.credits_balance`: the credits left after the call. `next_step` on every problem:
+  what to do now.
 
-- **`SearchRequest.sort`** — up to three `SortClause`s; `ResolvedSearch.sort`
-  echoes them. The server also tightened `RelationshipRequest`: `companies`
-  beside `query` is refused, `between_companies` needs exactly two companies,
-  `via_institution` exactly one plus an institution, `institutions_combine="all"`
-  two or more institutions. Mirrored locally.
-- **Envelope** gains `suggestion` (`SearchSuggestion`) and `columns`;
-  `Coverage.similarity`; `RunResult.summary`, `exclusions`, `insight_sources`,
-  `degradation`.
-- **`GET /v1/search/filters/{name}`** gains `parent` and `level`
-  (`parents|children`), mutually exclusive.
-- **`GET /v1/usage/history`** `action_type` is a repeatable enum of thirteen
-  values (adds `dsp.relationships`, `dsp.relationships.ask`, `dsp.org_chart`,
-  `dsp.agent.run.{minimal,low,medium,high,xhigh}`).
-- **Bearer delegation tokens** are accepted on `/v1` alongside keys. No SDK
-  change: this library authenticates a key.
+## 2026-11-11 — the current API
 
-### New enums and members
+The contract was rebuilt for the current API: 50 operations; keys exchanged for short-lived
+tokens; credits charged as the last step of the work; the entity record shapes in the new
+`records.schema.json`; `routes.json` v2 (each operation's cost class, response kind,
+idempotency and paging); `error-codes.json` v2; the conformance cases validated against
+`openapi.json`. The earlier contract is not a base for anything above.
 
-`DegradationReason` +5 (`billing_bypassed`, `axis_not_applicable`,
-`anchor_list_capped`, `planner_step_incomplete`, `upstream_advisory`).
-Inline vocabularies the schema-diff cannot see, each pinned in
-`tests/test_contract.py`: `SortDirection`, `connection_basis`, `AskEnvelope.route`,
-`GovernanceLevel` (7), `EmploymentType` (5), feedback `kind`/`sentiment`,
-history `action_type`. Two live only in the service's source and are pinned by
-size: `DiscoverSortField` (24, `app/schemas/sorts.py`) and the feedback tag
-vocabulary (11, v2, `app/feedback/tags.py`).
-
-### New error codes
-
-| Code | Status | Concept | Retry |
-|---|---|---|---|
-| `relationship.anchor_ambiguous` | 422 | invalid_request | no |
-| `feedback.subject_not_found` | 404 | not_found | no |
-| `feedback.unavailable` | 503 | service_unavailable | yes |
-| `payment.invalid_amount` | 422 | invalid_request | no |
-| `payment.forbidden` | 403 | permission_denied | no |
-| `payment.unavailable` | 503 | service_unavailable | yes |
-| `payment.declined` | 402 | insufficient_credits | no |
-| `payment.no_method` | 409 | invalid_request | no |
-
-The `payment.*` family is raised only by `/v1/billing/*`, which a key cannot
-reach; it is mapped by meaning so `.code` still names the cause.
-
-### Observed, not fixed here
-
-`POST /v1/relationships/ask` issues a `next_cursor` only when the route is
-`relationships`. For a `reach` answer the service computes `has_more` from its
-upstream cursor but builds the sub-envelope with `next_cursor=None`, so
-`has_more: true, next_cursor: null` is possible — the envelope invariant does
-not hold there. The SDK pages on `next_cursor` and is unaffected; reported to
-the service team.
-
----
-
-## 2026-08-20 — eleven new key-authenticated routes
-
-Refreshed from the QA deployment's `/openapi.json`, service
-version `0.1.0`. **29 additive changes, zero breaking** — every route, field and
-enum member from the 2026-08-13 snapshot is unchanged in shape and meaning.
-
-Wrapped in Python SDK `0.2.0`.
-
-### New routes
-
-| Method | Path | SDK | Billed |
-|---|---|---|---|
-| POST | `/v1/relationships` | `client.relationships(...)` | yes |
-| POST | `/v1/agents/runs` | `runs.create` | hold, settled on finish |
-| GET | `/v1/agents/runs` | `runs.list` | free |
-| GET | `/v1/agents/runs/{run_id}` | `runs.retrieve` | free |
-| POST | `/v1/agents/runs/{run_id}/cancel` | `runs.cancel` | free — releases the hold |
-| GET | `/v1/agents/runs/{run_id}/events` | `runs.events` | free (SSE) |
-| GET | `/v1/agents/runs/{run_id}/results` | `runs.results` | free |
-| GET | `/v1/usage/history` | `usage.history` | free |
-| GET | `/v1/usage/history/{run_id}` | `usage.retrieve` | free |
-| GET | `/v1/usage/metrics` | `usage.metrics` | free |
-| GET | `/v1/search/filters/{name}` | `search.filter_values` | free |
-
-Also added, and **not** wrapped: `GET /v1/members`, `GET /v1/members/roles`,
-`PUT /v1/members/{user_id}/role`. Session-authenticated control-plane routes, like
-`/v1/auth/*` and `/v1/keys` — a key cannot reach them, so a wrapper would only
-ever produce `403`.
-
-### Changes to existing routes
-
-- **`SimilarRequest` gained `filters`** (`DiscoverFilters`). Anchors decide who is
-  similar; filters decide which of those come back. Not an intent on their own.
-- **`coverage` appears on the search envelope** and on `RunResult` — `universe`,
-  `enumerated`, `universe_exhausted`, `truncated_by`, `linkage_coverage` and the
-  rest. Absent means the server did not say, which is not the same as complete.
-- **New error code `history.not_found`** (404), plus a `404 → not_found` status
-  fallback in `error-codes.json`.
-
-### New enums
-
-`RelationKind`, `FilterName` (49 members), `GeoLevel`, `GeoScope`, `ResolveBy` are
-named schemas. Two more are inline and so invisible to a schema-comparison test —
-each needs its own check, and `tests/test_contract.py` has one:
-
-- **`effort`** is a *pattern*, not an enum: `^(minimal|low|medium|high|xhigh|auto)$`.
-  Six values. An SDK enum with only `low|medium|high` would refuse work the server
-  accepts.
-- **`institution_type`** is an inline `employment | education`.
-
-### Two pagination shapes now, not one
-
-`/v1/agents/runs/{run_id}/results` and `/v1/usage/history` are **GET**-paginated:
-the cursor is a query parameter, not a body field. The signing rule is unchanged —
-the cursor is still bound to a fingerprint of the request — so the frozen-request
-discipline applies either way, it just has to go to the query string. An SDK that
-assumed a body would silently drop the cursor on page 2.
-
-### Behaviour worth knowing before wrapping runs
-
-Drawn from the route descriptions rather than the schema, so it is recorded here:
-
-- Creation is ordered so nothing irreversible precedes something reversible: the
-  replay lookup, then the credit hold, then the engine call, with the run row
-  written inside the hold. A crash between them leaves a hold that expires rather
-  than a run nobody is charged for.
-- Cancelling **releases** rather than settles. A run that had already finished
-  stays finished and is charged; cancelling late is not a refund.
-- Ownership on `/events` is checked *before* the stream opens, so an authorisation
-  failure is a status code rather than an error frame inside a `200`.
-- SSE frames are proxied unchanged, and their `id` is the engine's durable per-run
-  sequence number — which is the only reason `Last-Event-ID` resumption works.
-- `/results` is named in the server's own free-under-a-metered-prefix list rather
-  than inferred from the path.
-- `relation` cannot express "one person who worked at both A and B". The
-  affiliation corpus denormalises a person's single current employer onto every
-  edge, so such a query matches nobody; the server returns `422` rather than an
-  empty page, because an empty page would read as "no such people".
-
----
-
-## 2026-08-13 — initial snapshot
-
-Captured from the QA deployment's `/openapi.json`, service
-version `0.1.0`.
-
-Public surface the SDKs cover:
-
-| Method | Path | Scope | Billed |
-|---|---|---|---|
-| POST | `/v1/search` | `dsp.search.read` | yes |
-| POST | `/v1/similar` | `dsp.search.read` | yes |
-| POST | `/v1/entities/companies` | `dsp.entities.read` | yes |
-| POST | `/v1/entities/persons` | `dsp.entities.read` | yes |
-| POST | `/v1/entities/patents` | `dsp.entities.read` | yes |
-| POST | `/v1/entities/news` | `dsp.entities.read` | yes |
-| POST | `/v1/entities/trends` | `dsp.entities.read` | yes |
-| POST | `/v1/entities/market-reports` | `dsp.entities.read` | yes |
-| POST | `/v1/entities/fundings` | `dsp.entities.read` | yes |
-| POST | `/v1/entities/academic-reports` | `dsp.entities.read` | yes |
-| POST | `/v1/entities/job-openings` | `dsp.entities.read` | yes |
-| GET | `/v1/coverage` | `dsp.search.read` | free |
-| GET | `/v1/credits` | `dsp.usage.read` | free |
-| GET | `/v1/keys/usage` | `dsp.usage.read` | free |
-
-Deliberately **not** wrapped: `/v1/auth/*` and `POST|GET|DELETE /v1/keys`. Those
-are dashboard-session routes secured by a cookie and CSRF token, not by a key —
-a key cannot mint another key. They carry no compatibility guarantee.
-
-### Differences from the design documents
-
-Noted here because the planning docs and the `feat/v1-wrapper` branch describe an
-earlier shape, and the deployed schema is what the SDKs must match.
-
-- **`POST /v1/entities` no longer exists.** It was replaced by nine
-  per-category routes, each returning a *typed* record rather than an open
-  dictionary. `EntityCategory` is a path segment now, not a body field.
-- **Typed record models exist** for all nine categories — `CompanyRecord` (31
-  fields), `PersonRecord` (50), `PatentRecord` (15), `NewsRecord` (16),
-  `AcademicReportRecord` (16), `JobOpeningRecord` (13), `FundingRecord` (10),
-  `MarketReportRecord` (10), `TrendRecord` (9). `/v1/search` and `/v1/similar`
-  results remain untyped (`Envelope[dict[str, Any]]`).
-- **`EntityCategory` gained `job_opening`** — nine members, not eight.
-- **`include_domains` / `exclude_domains` now accept `job_opening`** as well as
-  `company` and `person`. For a job opening the domain is the company that
-  posted the role.
-- **Company and person entity lookups gained `by`** — `auto | domain | li_url |
-  name` (person: no `domain`). When set, `ids` are raw identifier values rather
-  than internal ids; `auto` classifies each entry independently. Omitting `by`
-  keeps the original behaviour.
-- **Id limits differ by route.** Company and person accept 1,000 ids; the seven
-  document routes accept 100, because a document record is the whole document.
-- **SSO routes were added** under `/v1/auth/sso/*`. Dashboard-only; out of scope.
-
-### Not in the schema, and why it matters
-
-The OpenAPI document declares only `200`/`201`/`202`/`204` and FastAPI's generic
-`422`. The RFC 9457 problem shape, the closed error-code enum, and the
-`402/403/429/501/503/504` cases are absent from it entirely. That is the single
-biggest reason these SDKs are hand-written: a generator reading this schema would
-produce a client with no error handling at all. `error-codes.json` in this
-directory is the missing half of the contract, maintained by hand.
-
-Also absent, and tracked upstream:
-
-- No `RateLimit-*` response headers yet (W-14). Key-scoped rate limiting is not
-  enforced. The SDKs parse the headers defensively so the feature appears
-  without a client change.
-- No `Idempotency-Key` support yet (W-36). Until it lands, a retry of a billed
-  `POST` after a lost response can charge twice — which is why the SDKs do not
-  retry read timeouts on billed routes.
+Before 2026-11-11 the SDKs were built against an earlier version of the API; each SDK's
+changelog keeps that history.

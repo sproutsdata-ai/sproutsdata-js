@@ -1,0 +1,112 @@
+{
+  "body": {
+    "attribution": [
+      {
+        "as_of": "2026-12-01T19:19:41.519210Z",
+        "domain": null,
+        "quote": null,
+        "source_corpus": "gtm_index",
+        "url": null
+      }
+    ],
+    "columns": null,
+    "coverage": null,
+    "degradation": [],
+    "has_more": false,
+    "meta": {
+      "as_of": "2026-12-01T19:19:41.519210Z",
+      "credential": "api_key",
+      "credits_balance": 989.93,
+      "credits_charged": 1.0,
+      "environment": "live",
+      "request_id": "1447c241db34492d866eaaf8bbb9e075"
+    },
+    "next_cursor": null,
+    "resolved_search": null,
+    "results": [
+      {
+        "category": "person",
+        "found": true,
+        "has_more": false,
+        "id": "Alex Example",
+        "matched_by": "name",
+        "matches": [
+          {
+            "account_name": "Example Fintech 100",
+            "city": "Berlin",
+            "cmp_id": "es-company-100",
+            "company_id": "es-company-100",
+            "contact_name": "Alex Example 100",
+            "country": "Germany",
+            "department": "Engineering",
+            "division": "Technology",
+            "domain": "fintech-100.de",
+            "employment_history": [
+              {
+                "company": "Previous Bank AG",
+                "title": "Data Engineer",
+                "years": 4
+              },
+              {
+                "company": "Startup GmbH",
+                "title": "Engineer",
+                "years": 2
+              }
+            ],
+            "employment_type": "full_time",
+            "first_name": "Alex",
+            "id": "8084aa0380c83081",
+            "job_title": "Head of Data Engineering",
+            "last_name": "Example 100",
+            "linkedin_connections": 500,
+            "linkedin_url": "https://www.linkedin.com/in/alex-example-100",
+            "match": "exact",
+            "matched_by": "name",
+            "query": "Alex Example",
+            "region": "Europe",
+            "seniority": "Head",
+            "skills": [
+              "spark",
+              "kafka",
+              "dbt",
+              "python",
+              "airflow",
+              "snowflake"
+            ],
+            "state": "Berlin",
+            "sub_department": "Data",
+            "tenure": 3.4
+          }
+        ],
+        "query": "Alex Example",
+        "total": 1
+      }
+    ],
+    "suggestion": null,
+    "total": 1,
+    "total_is_estimate": false
+  },
+  "headers": {
+    "content-type": "application/json",
+    "ratelimit-limit": "2000",
+    "ratelimit-remaining": "1998",
+    "ratelimit-reset": "19",
+    "x-request-id": "1447c241db34492d866eaaf8bbb9e075"
+  },
+  "operation": "entities_persons",
+  "request": {
+    "body": {
+      "by": "name",
+      "ids": [
+        {
+          "company": "example-1.de",
+          "name": "Alex Example"
+        }
+      ]
+    },
+    "method": "POST",
+    "path": "/v1/entities/persons",
+    "query": {}
+  },
+  "status": 200
+}

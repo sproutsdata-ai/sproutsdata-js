@@ -10,15 +10,16 @@ import type { BaseRetrieverInterface } from '@langchain/core/retrievers';
 import { AuthenticationError } from 'sproutsdata';
 import { afterEach, describe, expect, expectTypeOf, it, vi } from 'vitest';
 
-import { SproutsDataRetriever, VERSION, type SproutsDataRetrieverFields } from '../src/index';
+import { SproutsDataRetriever, type SproutsDataRetrieverFields } from '../src/index';
 import {
   BASE_URL,
-  TEST_KEY,
+  FIXTURE_KEY,
   client,
   envelope,
   fetchQueue,
   jsonResponse,
   problemResponse,
+  recordedBody,
   sentBody,
   sentHeaders,
 } from './helpers';
@@ -38,7 +39,7 @@ afterEach(() => {
 describe('a LangChain retriever', () => {
   it('satisfies BaseRetrieverInterface and resolves to Document instances', async () => {
     const { retriever } = makeRetriever();
-    expectTypeOf(retriever).toMatchTypeOf<BaseRetrieverInterface>();
+    expectTypeOf(retriever).toExtend<BaseRetrieverInterface>();
     const docs = await retriever.invoke('anything');
     expect(docs).toHaveLength(1);
     expect(docs[0]).toBeInstanceOf(Document);
@@ -46,11 +47,11 @@ describe('a LangChain retriever', () => {
 });
 
 describe('request building', () => {
-  it('sends the defaults: category company, mode fast, limit 10', async () => {
+  it('sends the defaults: category company, mode fast, limit 10, exact matches only', async () => {
     const { retriever, fetchMock } = makeRetriever();
     await retriever.invoke('fintech in Berlin');
     expect(String(fetchMock.mock.calls[0]![0])).toBe(`${BASE_URL}/v1/search`);
-    expect(sentBody(fetchMock)).toEqual({ query: 'fintech in Berlin', category: 'company', mode: 'fast', limit: 10 });
+    expect(sentBody(fetchMock)).toEqual({ query: 'fintech in Berlin', category: 'company', mode: 'fast', limit: 10, partial_matches: false });
   });
 
   it('passes k, category, filters and domain lists through as given', async () => {
@@ -67,10 +68,20 @@ describe('request building', () => {
       category: 'person',
       mode: 'fast',
       limit: 3,
+      partial_matches: false,
       filters: { seniority: { include: ['VP'] } },
       include_domains: ['acme.com'],
       exclude_domains: ['spam.example'],
     });
+  });
+
+  it('asks for close matches only when told to, and never for a document category', async () => {
+    const on = makeRetriever({ partialMatches: true, category: 'person' });
+    await on.retriever.invoke('vp marketing');
+    expect(sentBody(on.fetchMock)).toMatchObject({ partial_matches: true });
+    const news = makeRetriever({ category: 'news_article' });
+    await news.retriever.invoke('acquisitions');
+    expect(sentBody(news.fetchMock)).not.toHaveProperty('partial_matches');
   });
 
   it('sends no empty domain list', async () => {
@@ -80,12 +91,20 @@ describe('request building', () => {
     expect(sentBody(fetchMock)).not.toHaveProperty('exclude_domains');
   });
 
-  it('names this package in X-SproutsData-Client, without changing the caller’s client', async () => {
+  it('sends no mode with an auto category, where auto is the only one', async () => {
+    const { retriever, fetchMock } = makeRetriever({ category: 'auto' });
+    await retriever.invoke('who raised a Series B');
+    expect(sentBody(fetchMock)).toEqual({ query: 'who raised a Series B', limit: 10, category: 'auto', partial_matches: false });
+  });
+
+  it('uses the caller’s client as it is, naming no integration', async () => {
     const fetchMock = fetchQueue(jsonResponse(envelope()));
-    const mine = client(fetchMock);
-    await new SproutsDataRetriever({ client: mine }).invoke('x');
-    expect(sentHeaders(fetchMock)['X-SproutsData-Client']).toBe(`langchain/${VERSION}`);
-    expect(mine.integration).toBeUndefined();
+    await new SproutsDataRetriever({ client: client(fetchMock) }).invoke('x');
+    expect(sentHeaders(fetchMock)).not.toHaveProperty('X-SproutsData-Client');
+  });
+
+  it('refuses connection settings beside a client', () => {
+    expect(() => new SproutsDataRetriever({ client: client(fetchQueue()), apiKey: FIXTURE_KEY })).toThrow(/apiKey configure a client/);
   });
 
   it('throws the SDK’s errors unchanged', async () => {
@@ -96,22 +115,22 @@ describe('request building', () => {
 
 describe('the key', () => {
   it('is never a field: JSON, toJSON() and inspect do not show it', () => {
-    const retriever = new SproutsDataRetriever({ apiKey: TEST_KEY, baseUrl: BASE_URL, k: 5 });
-    expect(JSON.stringify(retriever)).not.toContain(TEST_KEY);
-    expect(JSON.stringify(retriever.toJSON())).not.toContain(TEST_KEY);
-    expect(inspect(retriever, { depth: 10, showHidden: true })).not.toContain(TEST_KEY);
+    const retriever = new SproutsDataRetriever({ apiKey: FIXTURE_KEY, baseUrl: BASE_URL, k: 5 });
+    expect(JSON.stringify(retriever)).not.toContain(FIXTURE_KEY);
+    expect(JSON.stringify(retriever.toJSON())).not.toContain(FIXTURE_KEY);
+    expect(inspect(retriever, { depth: 10, showHidden: true })).not.toContain(FIXTURE_KEY);
     expect(retriever.k).toBe(5);
   });
 
   it('missing, throws where the retriever is built', () => {
+    vi.stubEnv('SPROUTS_API_KEY', '');
     vi.stubEnv('SPROUTSDATA_API_KEY', '');
-    vi.stubEnv('DSP_API_KEY', '');
-    expect(() => new SproutsDataRetriever()).toThrow(/Missing API key/);
+    expect(() => new SproutsDataRetriever()).toThrow(/No API key/);
   });
 
   it('is refused in a browser-like environment', () => {
     vi.stubGlobal('window', { document: {} });
-    expect(() => new SproutsDataRetriever({ apiKey: TEST_KEY })).toThrow(/auth\.browser_origin/);
+    expect(() => new SproutsDataRetriever({ apiKey: FIXTURE_KEY })).toThrow(/refuses an API key/);
   });
 });
 
@@ -128,7 +147,8 @@ describe('page content', () => {
               account_name: 'Acme',
               industry: 'Software & Technology',
               employee_count: 120,
-              location: 'Austin, TX, United States',
+              city: 'Austin',
+              country: 'United States',
               domain: 'acme.com',
             },
           ],
@@ -137,7 +157,7 @@ describe('page content', () => {
     ]);
     const [doc] = await retriever.invoke('dev tools');
     expect(doc?.pageContent).toBe(
-      'Acme — Software & Technology, 120 employees, Austin, TX, United States. acme.com',
+      'Acme — Software & Technology, 120 employees, Austin, United States. acme.com',
     );
   });
 
@@ -151,7 +171,7 @@ describe('page content', () => {
               category: 'person',
               score: 0.8,
               contact_name: 'Jane Doe',
-              title: 'VP of Marketing',
+              job_title: 'VP of Marketing',
               account_name: 'Acme',
               linkedin_url: 'https://linkedin.com/in/janedoe',
             },
@@ -207,15 +227,35 @@ describe('metadata', () => {
     some_future_field: { nested: true },
   };
 
+  it('a close match says so on its document', async () => {
+    const { retriever } = makeRetriever({ partialMatches: true }, [jsonResponse(recordedBody('search', 'partial_matches'))]);
+    const docs = await retriever.invoke('payments');
+    const [exact, partial] = [docs[0]!, docs.at(-1)!];
+    expect([exact.metadata['match_score'], exact.metadata['unmet']]).toEqual([1, null]);
+    expect(exact.pageContent.startsWith('Close match')).toBe(false);
+    expect(partial.metadata['unmet']).toEqual([{ filter: 'geo', state: 'near', matched: ['Belgium'] }]);
+    expect(partial.metadata['match_score']).toBeLessThan(1);
+    expect(partial.pageContent.startsWith('Close match, not an exact one: misses geo.\n')).toBe(true);
+    expect([partial.metadata['total'], partial.metadata['total_exact']]).toEqual([40, 2]);
+  });
+
+  it('a close match without unmet is told by its score', async () => {
+    const body = recordedBody('search', 'partial_matches') as { results: Record<string, unknown>[] };
+    body.results.at(-1)!['unmet'] = [];
+    const { retriever } = makeRetriever({ partialMatches: true }, [jsonResponse(body)]);
+    const docs = await retriever.invoke('payments');
+    expect(docs.at(-1)!.pageContent.startsWith('Close match, not an exact one: match score 0.')).toBe(true);
+  });
+
   it('metadata.record is the complete raw hit, unknown fields included', async () => {
     const { retriever } = makeRetriever({}, [jsonResponse(envelope({ results: [RICH_HIT] }))]);
     const [doc] = await retriever.invoke('x');
-    expect(doc?.metadata.record).toEqual(RICH_HIT);
+    expect(doc?.metadata['record']).toEqual(RICH_HIT);
   });
 
   it('copies every request-level field onto each document', async () => {
     const resolved = {
-      parser_version: 'prism-search-v2',
+      parser_version: 'internal-search-v2',
       mode: 'fast' as const,
       category: 'company' as const,
       query: 'x',
@@ -242,6 +282,7 @@ describe('metadata', () => {
           total_is_estimate: true,
           resolved_search: resolved,
           degradation,
+          attribution: [],
         }),
       ),
     ]);
@@ -253,8 +294,6 @@ describe('metadata', () => {
         score: 0.9,
         source: 'acme.com',
         request_id: 'req_test',
-        environment: 'test',
-        as_of: '2026-08-13T00:00:00Z',
         credential: 'api_key',
         total: 1200,
         total_is_estimate: true,
@@ -262,21 +301,15 @@ describe('metadata', () => {
         degradation,
         attribution: [],
       });
+      expect(doc.metadata).not.toHaveProperty('environment');
     }
-  });
-
-  it('takes the request id from X-Request-Id when the body has no meta', async () => {
-    const { meta: _meta, ...withoutMeta } = envelope();
-    const { retriever } = makeRetriever({}, [jsonResponse(withoutMeta, 200, { 'x-request-id': 'req_header' })]);
-    const [doc] = await retriever.invoke('x');
-    expect(doc?.metadata).toMatchObject({ request_id: 'req_header', environment: '', as_of: '', credential: '' });
   });
 
   it('includeResolvedSearch: false drops only resolved_search', async () => {
     const { retriever } = makeRetriever({ includeResolvedSearch: false });
     const [doc] = await retriever.invoke('x');
     expect(doc && 'resolved_search' in doc.metadata).toBe(false);
-    expect(doc?.metadata.request_id).toBe('req_test');
+    expect(doc?.metadata['request_id']).toBe('req_test');
   });
 
   it('non-empty degradation never raises — documents still come back', async () => {
@@ -296,7 +329,7 @@ describe('metadata', () => {
     ]);
     const docs = await retriever.invoke('x');
     expect(docs).toHaveLength(1);
-    expect(docs[0]?.metadata.degradation).toHaveLength(1);
+    expect(docs[0]?.metadata['degradation']).toHaveLength(1);
   });
 });
 
@@ -316,7 +349,7 @@ describe('zero results', () => {
           results: [],
           total: 0,
           resolved_search: {
-            parser_version: 'prism-search-v2',
+            parser_version: 'internal-search-v2',
             mode: 'auto',
             category: 'company',
             query: 'x',
@@ -339,8 +372,10 @@ describe('zero results', () => {
 
   it('does not warn on empty results the caller filtered themselves', async () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    // What the retriever's own `fast` search resolves to: the caller's filters, none taken from the words.
+    const resolved = { ...(recordedBody('search', 'company')['resolved_search'] as object), filters_source: 'caller', parser_version: 'none', mode: 'fast' };
     const { retriever } = makeRetriever({}, [
-      jsonResponse(envelope({ results: [], total: 0 })),
+      jsonResponse(envelope({ results: [], total: 0, resolved_search: resolved })),
     ]);
     await retriever.invoke('x');
     expect(warn).not.toHaveBeenCalled();

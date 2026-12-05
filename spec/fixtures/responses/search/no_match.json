@@ -1,0 +1,103 @@
+{
+  "body": {
+    "attribution": [
+      {
+        "as_of": "2026-12-01T19:19:41.386672Z",
+        "domain": null,
+        "quote": null,
+        "source_corpus": "gtm_index",
+        "url": null
+      }
+    ],
+    "columns": null,
+    "degradation": [
+      {
+        "detail": "No company in the index is headquartered in Iceland.",
+        "impact": "recall",
+        "reason": "no_match",
+        "source_corpus": "gtm_index"
+      }
+    ],
+    "has_more": false,
+    "meta": {
+      "as_of": "2026-12-01T19:19:41.386672Z",
+      "credential": "api_key",
+      "credits_balance": 997.12,
+      "credits_charged": 0.0,
+      "environment": "live",
+      "request_id": "cbbfaae7a68a44238c198b16c38765d4"
+    },
+    "next_cursor": null,
+    "resolved_search": {
+      "anchor_matches": [],
+      "category": "company",
+      "conflicts": [],
+      "filters": {
+        "industry": {
+          "include": [
+            "Industrial Machinery & Equipment"
+          ]
+        }
+      },
+      "filters_source": "caller+parser",
+      "keyword_query": null,
+      "mode": "auto",
+      "overrides": [],
+      "parser_version": "internal-search-v10",
+      "query": "enterprise software",
+      "read_as": [],
+      "semantic_query": "industrial automation",
+      "semantic_scope": null,
+      "sort": [],
+      "sparse_filters": []
+    },
+    "results": [],
+    "suggestion": {
+      "category": null,
+      "kind": "relax",
+      "message": "0 with every filter; 12,345 without HQ in Iceland.",
+      "without": [
+        {
+          "filter": "geo",
+          "label": "HQ in Iceland",
+          "total": 12345
+        }
+      ]
+    },
+    "total": 0,
+    "total_exact": 0,
+    "total_is_estimate": false
+  },
+  "headers": {
+    "content-type": "application/json",
+    "ratelimit-limit": "2000",
+    "ratelimit-remaining": "1994",
+    "ratelimit-reset": "19",
+    "x-request-id": "cbbfaae7a68a44238c198b16c38765d4"
+  },
+  "operation": "search",
+  "request": {
+    "body": {
+      "category": "company",
+      "filters": {
+        "employee_count": {
+          "gte": 5000
+        },
+        "geo": {
+          "places": [
+            {
+              "level": "country",
+              "value": "Iceland"
+            }
+          ]
+        }
+      },
+      "limit": 2,
+      "query": "enterprise software"
+    },
+    "method": "POST",
+    "path": "/v1/search",
+    "query": {}
+  },
+  "status": 200
+}

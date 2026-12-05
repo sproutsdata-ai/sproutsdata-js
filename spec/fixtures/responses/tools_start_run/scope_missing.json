@@ -1,0 +1,30 @@
+{
+  "body": {
+    "code": "auth.insufficient_scope",
+    "detail": "This credential lacks the 'dsp.tools.write' scope.",
+    "instance": "/tools/v1/runs",
+    "next_step": "Use a key that has this route's scope, or ask a workspace admin to create one.",
+    "request_id": "979e8b62931a497393bed57bcc1b29e1",
+    "status": 403,
+    "title": "Insufficient scope",
+    "type": "https://dashboard.sproutsdata.ai/errors/auth-insufficient-scope"
+  },
+  "headers": {
+    "content-type": "application/problem+json",
+    "x-request-id": "979e8b62931a497393bed57bcc1b29e1"
+  },
+  "operation": "tools_start_run",
+  "request": {
+    "body": {
+      "input": {
+        "asin": "B0CP9YB3Q4"
+      },
+      "tool": "amazon/product",
+      "wait_seconds": 0
+    },
+    "method": "POST",
+    "path": "/tools/v1/runs",
+    "query": {}
+  },
+  "status": 403
+}

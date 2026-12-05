@@ -1,0 +1,35 @@
+{
+  "name": "an_org_chart_for_an_unknown_company_is_not_found",
+  "description": "A domain or LinkedIn page that no company record holds answers 404 company.not_found before any work, so nothing was charged. It is a not-found error, never retried.",
+  "request": {
+    "method": "POST",
+    "path": "/v1/org-chart",
+    "body": {
+      "domain": "no-such-company.example"
+    }
+  },
+  "responses": [
+    {
+      "status": 404,
+      "headers": {
+        "X-Request-Id": "req_nf"
+      },
+      "body": {
+        "type": "https://dashboard.sproutsdata.ai/errors/company-not-found",
+        "title": "Company not found",
+        "status": 404,
+        "code": "company.not_found",
+        "detail": "No company has the domain no-such-company.example."
+      }
+    }
+  ],
+  "expect": {
+    "attempts": 1,
+    "error": {
+      "concept": "not_found",
+      "status": 404,
+      "code": "company.not_found",
+      "request_id": "req_nf"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "description": "`employers` is for people: a company lookup with it is refused before any request.",
+  "tool": "sprouts_entity_lookup",
+  "options": {},
+  "arguments": {
+    "category": "company",
+    "ids": [
+      "Atlas"
+    ],
+    "by": "name",
+    "employers": [
+      "atlas.com"
+    ]
+  },
+  "response": null,
+  "expected_request": null,
+  "expected_output": {
+    "error": {
+      "code": "invalid_arguments",
+      "field_errors": [],
+      "message": "`employers` is for person lookups: a `company` has no employer. Leave it out.",
+      "request_id": null,
+      "retry_after": null,
+      "retryable": false
+    }
+  }
+}

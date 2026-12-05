@@ -1,0 +1,33 @@
+{
+  "body": {
+    "count": 1,
+    "items": [
+      {
+        "category": "e-commerce",
+        "logo": "data:image/webp;base64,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",
+        "min_credits": 3.0,
+        "name": "Amazon",
+        "slug": "amazon",
+        "summary": "Live product details from Amazon product pages.",
+        "tool_count": 12
+      }
+    ]
+  },
+  "headers": {
+    "content-type": "application/json",
+    "ratelimit-limit": "2000",
+    "ratelimit-remaining": "1999",
+    "ratelimit-reset": "43",
+    "x-request-id": "0c143118899e424d99106c85812952a1"
+  },
+  "operation": "tools_groups",
+  "request": {
+    "body": null,
+    "method": "GET",
+    "path": "/tools/v1/groups",
+    "query": {
+      "q": "amazon"
+    }
+  },
+  "status": 200
+}

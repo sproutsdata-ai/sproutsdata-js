@@ -1,0 +1,155 @@
+{
+  "body": {
+    "attribution": [
+      {
+        "as_of": "2026-12-01T19:19:41.352024Z",
+        "domain": null,
+        "quote": null,
+        "source_corpus": "patents",
+        "url": null
+      }
+    ],
+    "columns": null,
+    "degradation": [],
+    "has_more": true,
+    "meta": {
+      "as_of": "2026-12-01T19:19:41.352024Z",
+      "credential": "api_key",
+      "credits_balance": 998.215,
+      "credits_charged": 0.595,
+      "environment": "live",
+      "request_id": "e54a2bde14b04dd9974536538cdf6f4c"
+    },
+    "next_cursor": "cursor-86fd4dbf7ae55173efdb09d9",
+    "resolved_search": {
+      "anchor_matches": [],
+      "category": "patent",
+      "conflicts": [],
+      "filters": {
+        "industry": {
+          "include": [
+            "Industrial Machinery & Equipment"
+          ]
+        }
+      },
+      "filters_source": "none",
+      "keyword_query": null,
+      "mode": "auto",
+      "overrides": [],
+      "parser_version": "none",
+      "query": "solid state battery",
+      "read_as": [],
+      "semantic_query": "industrial automation",
+      "semantic_scope": null,
+      "sort": [],
+      "sparse_filters": []
+    },
+    "results": [
+      {
+        "authors": [
+          "A. Example",
+          "B. Sample",
+          "C. Placeholder"
+        ],
+        "category": "patent",
+        "companies": [
+          {
+            "domain": "example-0.de",
+            "name": "Example Industrial GmbH"
+          }
+        ],
+        "countries": [
+          "germany",
+          "japan",
+          "united states"
+        ],
+        "id": "d1_KB__hepWUqbGXIC9ilsg6uUr1gaS8efqMUwrjB7fnxZ1oQiXYLuS0Py1KXkWwQT6Z9S3Cg",
+        "keywords": [
+          "battery",
+          "electrolyte",
+          "anode",
+          "fast charging",
+          "solid state"
+        ],
+        "lookup_ref": {
+          "by": "id",
+          "id": "d1_KB__hepWUqbGXIC9ilsg6uUr1gaS8efqMUwrjB7fnxZ1oQiXYLuS0Py1KXkWwQT6Z9S3Cg",
+          "route": "/v1/entities/patents"
+        },
+        "match_score": null,
+        "matched_filters": null,
+        "published_date": "2025-06-14",
+        "publisher": "Example Publishing Group",
+        "score": 0.9,
+        "summary": "Describes a sulfide electrolyte with a protective interlayer that keeps the lithium anode stable over a thousand cycles at high current density. Describes a sulfide electrolyte with a protective interlayer that keeps the lithium anode stable over a thousand cycles at high current density. Describes a sulfide electrolyte with a protective interlayer that keeps the lithium anode stable over a thousand cycles at high current density. Describes a sulfide electrolyte with a protective interlayer that keeps the lithium anode stable over a thousand cycles at high current density. ",
+        "title": "Solid-state electrolyte interfaces for fast-charging cells, part 0",
+        "unmet": null,
+        "url": "https://example.org/patent/0"
+      },
+      {
+        "authors": [
+          "A. Example",
+          "B. Sample",
+          "C. Placeholder"
+        ],
+        "category": "patent",
+        "companies": [
+          {
+            "domain": "example-1.de",
+            "name": "Example Industrial GmbH"
+          }
+        ],
+        "countries": [
+          "germany",
+          "japan",
+          "united states"
+        ],
+        "id": "d1_ffI-iUzOTjuOLpnRt-wRFHQEgCwO835nfEUlkDPRxbQxeDZFSfYGsMHn9qCDo1Xfx7OZgw",
+        "keywords": [
+          "battery",
+          "electrolyte",
+          "anode",
+          "fast charging",
+          "solid state"
+        ],
+        "lookup_ref": {
+          "by": "id",
+          "id": "d1_ffI-iUzOTjuOLpnRt-wRFHQEgCwO835nfEUlkDPRxbQxeDZFSfYGsMHn9qCDo1Xfx7OZgw",
+          "route": "/v1/entities/patents"
+        },
+        "match_score": null,
+        "matched_filters": null,
+        "published_date": "2025-06-14",
+        "publisher": "Example Publishing Group",
+        "score": 0.89,
+        "summary": "Describes a sulfide electrolyte with a protective interlayer that keeps the lithium anode stable over a thousand cycles at high current density. Describes a sulfide electrolyte with a protective interlayer that keeps the lithium anode stable over a thousand cycles at high current density. Describes a sulfide electrolyte with a protective interlayer that keeps the lithium anode stable over a thousand cycles at high current density. Describes a sulfide electrolyte with a protective interlayer that keeps the lithium anode stable over a thousand cycles at high current density. ",
+        "title": "Solid-state electrolyte interfaces for fast-charging cells, part 1",
+        "unmet": null,
+        "url": "https://example.org/patent/1"
+      }
+    ],
+    "suggestion": null,
+    "total": 12345,
+    "total_exact": null,
+    "total_is_estimate": false
+  },
+  "headers": {
+    "content-type": "application/json",
+    "ratelimit-limit": "2000",
+    "ratelimit-remaining": "1997",
+    "ratelimit-reset": "19",
+    "x-request-id": "e54a2bde14b04dd9974536538cdf6f4c"
+  },
+  "operation": "search",
+  "request": {
+    "body": {
+      "category": "patent",
+      "limit": 2,
+      "query": "solid state battery"
+    },
+    "method": "POST",
+    "path": "/v1/search",
+    "query": {}
+  },
+  "status": 200
+}

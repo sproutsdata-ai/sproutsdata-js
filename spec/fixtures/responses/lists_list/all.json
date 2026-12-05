@@ -1,0 +1,44 @@
+{
+  "body": {
+    "field_tier": "unlocked",
+    "has_more": false,
+    "meta": {
+      "as_of": "2026-12-01T19:19:42.543270Z",
+      "credential": "api_key",
+      "credits_balance": null,
+      "credits_charged": null,
+      "environment": "live",
+      "request_id": "4c8f13f3c1914db6a8350f85849deeba"
+    },
+    "next_cursor": null,
+    "results": [
+      {
+        "category": "company",
+        "created_at": "2026-12-01T19:19:42.528172Z",
+        "created_by": "user:2",
+        "id": "a0fd954f-5e24-401b-a62f-5bfd1ecbe361",
+        "item_count": 0,
+        "name": "E2E prospects f43fb62a",
+        "updated_at": "2026-12-01T19:19:42.528172Z"
+      }
+    ],
+    "saved_items": 0,
+    "saved_items_cap": null,
+    "total": 1
+  },
+  "headers": {
+    "content-type": "application/json",
+    "ratelimit-limit": "2000",
+    "ratelimit-remaining": "1999",
+    "ratelimit-reset": "18",
+    "x-request-id": "4c8f13f3c1914db6a8350f85849deeba"
+  },
+  "operation": "lists_list",
+  "request": {
+    "body": null,
+    "method": "GET",
+    "path": "/v1/lists",
+    "query": {}
+  },
+  "status": 200
+}

@@ -1,0 +1,236 @@
+{
+  "body": {
+    "added": 50,
+    "already_present": 0,
+    "credits_charged": 50.0,
+    "not_found": 0,
+    "saved_list": {
+      "category": "company",
+      "created_at": "2026-12-01T19:19:42.528172Z",
+      "created_by": "user:2",
+      "id": "a0fd954f-5e24-401b-a62f-5bfd1ecbe361",
+      "item_count": 50,
+      "name": "E2E prospects f43fb62a (renamed)",
+      "updated_at": "2026-12-01T19:19:42.575160Z"
+    },
+    "suppressed": 0
+  },
+  "headers": {
+    "content-type": "application/json",
+    "ratelimit-limit": "2000",
+    "ratelimit-remaining": "1999",
+    "ratelimit-reset": "18",
+    "x-request-id": "e52c6ab99acc460799fa281476db1955"
+  },
+  "operation": "lists_add_items",
+  "request": {
+    "body": {
+      "items": [
+        {
+          "category": "company",
+          "id": "example-0.de"
+        },
+        {
+          "category": "company",
+          "id": "example-1.de"
+        },
+        {
+          "category": "company",
+          "id": "example-2.de"
+        },
+        {
+          "category": "company",
+          "id": "example-3.de"
+        },
+        {
+          "category": "company",
+          "id": "example-4.de"
+        },
+        {
+          "category": "company",
+          "id": "example-5.de"
+        },
+        {
+          "category": "company",
+          "id": "example-6.de"
+        },
+        {
+          "category": "company",
+          "id": "example-7.de"
+        },
+        {
+          "category": "company",
+          "id": "example-8.de"
+        },
+        {
+          "category": "company",
+          "id": "example-9.de"
+        },
+        {
+          "category": "company",
+          "id": "example-10.de"
+        },
+        {
+          "category": "company",
+          "id": "example-11.de"
+        },
+        {
+          "category": "company",
+          "id": "example-12.de"
+        },
+        {
+          "category": "company",
+          "id": "example-13.de"
+        },
+        {
+          "category": "company",
+          "id": "example-14.de"
+        },
+        {
+          "category": "company",
+          "id": "example-15.de"
+        },
+        {
+          "category": "company",
+          "id": "example-16.de"
+        },
+        {
+          "category": "company",
+          "id": "example-17.de"
+        },
+        {
+          "category": "company",
+          "id": "example-18.de"
+        },
+        {
+          "category": "company",
+          "id": "example-19.de"
+        },
+        {
+          "category": "company",
+          "id": "example-20.de"
+        },
+        {
+          "category": "company",
+          "id": "example-21.de"
+        },
+        {
+          "category": "company",
+          "id": "example-22.de"
+        },
+        {
+          "category": "company",
+          "id": "example-23.de"
+        },
+        {
+          "category": "company",
+          "id": "example-24.de"
+        },
+        {
+          "category": "company",
+          "id": "example-25.de"
+        },
+        {
+          "category": "company",
+          "id": "example-26.de"
+        },
+        {
+          "category": "company",
+          "id": "example-27.de"
+        },
+        {
+          "category": "company",
+          "id": "example-28.de"
+        },
+        {
+          "category": "company",
+          "id": "example-29.de"
+        },
+        {
+          "category": "company",
+          "id": "example-30.de"
+        },
+        {
+          "category": "company",
+          "id": "example-31.de"
+        },
+        {
+          "category": "company",
+          "id": "example-32.de"
+        },
+        {
+          "category": "company",
+          "id": "example-33.de"
+        },
+        {
+          "category": "company",
+          "id": "example-34.de"
+        },
+        {
+          "category": "company",
+          "id": "example-35.de"
+        },
+        {
+          "category": "company",
+          "id": "example-36.de"
+        },
+        {
+          "category": "company",
+          "id": "example-37.de"
+        },
+        {
+          "category": "company",
+          "id": "example-38.de"
+        },
+        {
+          "category": "company",
+          "id": "example-39.de"
+        },
+        {
+          "category": "company",
+          "id": "example-40.de"
+        },
+        {
+          "category": "company",
+          "id": "example-41.de"
+        },
+        {
+          "category": "company",
+          "id": "example-42.de"
+        },
+        {
+          "category": "company",
+          "id": "example-43.de"
+        },
+        {
+          "category": "company",
+          "id": "example-44.de"
+        },
+        {
+          "category": "company",
+          "id": "example-45.de"
+        },
+        {
+          "category": "company",
+          "id": "example-46.de"
+        },
+        {
+          "category": "company",
+          "id": "example-47.de"
+        },
+        {
+          "category": "company",
+          "id": "example-48.de"
+        },
+        {
+          "category": "company",
+          "id": "example-49.de"
+        }
+      ]
+    },
+    "method": "POST",
+    "path": "/v1/lists/a0fd954f-5e24-401b-a62f-5bfd1ecbe361/items",
+    "query": {}
+  },
+  "status": 200
+}

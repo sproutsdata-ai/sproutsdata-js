@@ -1,0 +1,60 @@
+{
+  "body": {
+    "billable_units": null,
+    "completed_at": null,
+    "cost": {
+      "credits_charged": 0.0,
+      "price_credits": null
+    },
+    "created_at": "2026-12-03T08:10:20.176905Z",
+    "deadline_at": "2026-12-03T10:10:20.176905Z",
+    "error": null,
+    "estimated_start_seconds": null,
+    "input": {
+      "country": "FR",
+      "keyword": "product manager",
+      "limit": 3,
+      "location": "Paris",
+      "time_range": "month"
+    },
+    "latency_ms": null,
+    "output": null,
+    "payload_deleted": false,
+    "payload_expires_at": "2027-03-03T08:10:20.176905Z",
+    "queue_position": null,
+    "queue_reason": null,
+    "replayed": false,
+    "run_id": "run_8ad9922962054a6489e4e886cf765655",
+    "status": "queued",
+    "synthetic": false,
+    "tool": "linkedin/job-find-by-keyword",
+    "units": 0,
+    "units_bound": 3
+  },
+  "headers": {
+    "content-type": "application/json",
+    "ratelimit-limit": "2000",
+    "ratelimit-remaining": "1996",
+    "ratelimit-reset": "40",
+    "retry-after": "2",
+    "x-request-id": "d2bf098431ec420d987889a7da38f598"
+  },
+  "operation": "tools_start_run",
+  "request": {
+    "body": {
+      "input": {
+        "country": "FR",
+        "keyword": "product manager",
+        "limit": 3,
+        "location": "Paris",
+        "time_range": "month"
+      },
+      "tool": "linkedin/job-find-by-keyword",
+      "wait_seconds": 0
+    },
+    "method": "POST",
+    "path": "/tools/v1/runs",
+    "query": {}
+  },
+  "status": 202
+}

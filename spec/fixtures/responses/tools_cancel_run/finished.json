@@ -1,0 +1,26 @@
+{
+  "body": {
+    "code": "tools.run_finished",
+    "detail": "The run ended as succeeded and cannot be cancelled.",
+    "instance": "/tools/v1/runs/run_d36408197f634c1fb4ab06bfde0e16e0/cancel",
+    "request_id": "22de446cf968477289c4519da7df159a",
+    "status": 409,
+    "title": "Run already finished",
+    "type": "https://dashboard.sproutsdata.ai/errors/tools-run-finished"
+  },
+  "headers": {
+    "content-type": "application/problem+json",
+    "ratelimit-limit": "2000",
+    "ratelimit-remaining": "1998",
+    "ratelimit-reset": "38",
+    "x-request-id": "22de446cf968477289c4519da7df159a"
+  },
+  "operation": "tools_cancel_run",
+  "request": {
+    "body": null,
+    "method": "POST",
+    "path": "/tools/v1/runs/run_d36408197f634c1fb4ab06bfde0e16e0/cancel",
+    "query": {}
+  },
+  "status": 409
+}

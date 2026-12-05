@@ -1,0 +1,241 @@
+{
+  "body": {
+    "alternatives": [
+      "linkedin/job",
+      "linkedin/job-find-by-keyword",
+      "linkedin/job-find-by-search-url"
+    ],
+    "available": false,
+    "category": "companies-people",
+    "description": "Give a LinkedIn company page URL and get the company as its page shows it now: name, slogan, about, website, industry, company size and type, headquarters, founding year, followers, employees on LinkedIn, specialties and logo.",
+    "example_output": null,
+    "group": "linkedin",
+    "id": "linkedin/company",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "url": {
+          "description": "A LinkedIn company page URL.",
+          "examples": [
+            "https://www.linkedin.com/company/ibm"
+          ],
+          "format": "uri",
+          "maxLength": 2000,
+          "pattern": "^https://([a-z]{2,3}\\.)?(www\\.)?linkedin\\.com/company/\\S+$",
+          "title": "Company page",
+          "type": "string",
+          "x-id-pattern": "^[A-Za-z0-9_%-]+$",
+          "x-url-template": "https://www.linkedin.com/company/{id}"
+        }
+      },
+      "required": [
+        "url"
+      ],
+      "type": "object"
+    },
+    "latency": {
+      "max_seconds": 300,
+      "typical_seconds": 10
+    },
+    "mode": "async",
+    "name": "LinkedIn company",
+    "output_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "company": {
+          "additionalProperties": false,
+          "properties": {
+            "about": {
+              "title": "About",
+              "type": "string"
+            },
+            "affiliated": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "category": {
+                    "title": "Category",
+                    "type": "string"
+                  },
+                  "name": {
+                    "title": "Name",
+                    "type": "string"
+                  },
+                  "url": {
+                    "format": "uri",
+                    "title": "Page",
+                    "type": "string"
+                  }
+                },
+                "title": "Affiliated page",
+                "type": "object"
+              },
+              "title": "Affiliated pages",
+              "type": "array"
+            },
+            "company_id": {
+              "title": "Company ID",
+              "type": "string"
+            },
+            "countries": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Countries",
+              "type": "array"
+            },
+            "country_code": {
+              "title": "Country",
+              "type": "string"
+            },
+            "description": {
+              "title": "Description",
+              "type": "string"
+            },
+            "employees_on_linkedin": {
+              "title": "Employees on LinkedIn",
+              "type": "integer"
+            },
+            "followers": {
+              "title": "Followers",
+              "type": "integer"
+            },
+            "founded": {
+              "title": "Founded",
+              "type": "integer"
+            },
+            "headquarters": {
+              "title": "Headquarters",
+              "type": "string"
+            },
+            "industry": {
+              "title": "Industry",
+              "type": "string"
+            },
+            "locations": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Office locations",
+              "type": "array"
+            },
+            "logo_url": {
+              "format": "uri",
+              "title": "Logo",
+              "type": "string",
+              "x-display": "image"
+            },
+            "name": {
+              "title": "Name",
+              "type": "string"
+            },
+            "read_at": {
+              "format": "date-time",
+              "title": "Read at",
+              "type": "string"
+            },
+            "similar": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "industry": {
+                    "title": "Industry",
+                    "type": "string"
+                  },
+                  "location": {
+                    "title": "Location",
+                    "type": "string"
+                  },
+                  "name": {
+                    "title": "Name",
+                    "type": "string"
+                  },
+                  "url": {
+                    "format": "uri",
+                    "title": "Page",
+                    "type": "string"
+                  }
+                },
+                "title": "Similar company",
+                "type": "object"
+              },
+              "title": "Similar companies",
+              "type": "array"
+            },
+            "size": {
+              "title": "Company size",
+              "type": "string"
+            },
+            "slogan": {
+              "title": "Slogan",
+              "type": "string"
+            },
+            "specialties": {
+              "title": "Specialties",
+              "type": "string"
+            },
+            "type": {
+              "title": "Company type",
+              "type": "string"
+            },
+            "url": {
+              "format": "uri",
+              "title": "Company page",
+              "type": "string"
+            },
+            "website": {
+              "format": "uri",
+              "title": "Website",
+              "type": "string"
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "title": "Company",
+          "type": "object"
+        }
+      },
+      "required": [
+        "company"
+      ],
+      "type": "object"
+    },
+    "personal_data": false,
+    "price": {
+      "basis": "per_call",
+      "charged": false,
+      "credits": 0.0,
+      "max_credits": 0.0,
+      "record_block": 10
+    },
+    "status": "enabled",
+    "summary": "A company's LinkedIn page: size, industry, headquarters and followers.",
+    "tags": [
+      "linkedin",
+      "company",
+      "firmographics",
+      "b2b"
+    ],
+    "units": {
+      "arg": null,
+      "default": 1,
+      "max": 1
+    }
+  },
+  "headers": {
+    "content-type": "application/json",
+    "ratelimit-limit": "2000",
+    "ratelimit-remaining": "1998",
+    "ratelimit-reset": "43",
+    "x-request-id": "51e1b7a36aec4e29bb25f99c6fa24691"
+  },
+  "operation": "tools_detail",
+  "request": {
+    "body": null,
+    "method": "GET",
+    "path": "/tools/v1/tools/linkedin/company",
+    "query": {}
+  },
+  "status": 200
+}

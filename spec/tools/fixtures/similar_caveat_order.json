@@ -39,14 +39,14 @@
     "body": {
       "results": [
         {
-          "id": "stripe.com",
+          "id": "d1_8DCBNquClQgKBYcJXLUFngybKsuBobzCiyY0fBY7",
           "category": "company",
           "score": 0.99,
           "account_name": "Stripe",
           "domain": "stripe.com"
         },
         {
-          "id": "mollie.com",
+          "id": "d1_xGMgcFFK7UsoMiE3-ueilTh2Qix3DQlD5_Usq50i",
           "category": "company",
           "score": 0.88,
           "account_name": "Mollie",
@@ -54,7 +54,7 @@
           "employee_count": 870
         },
         {
-          "id": "4be1f07c92d3a685",
+          "id": "d1_9lDUqZ3ylVqJ4vn4tRSIzPs3q5_tYXZpxPaJHWU3",
           "category": "company",
           "score": 0.81,
           "account_name": "Paylane",
@@ -64,25 +64,25 @@
       "total": 57,
       "total_is_estimate": true,
       "has_more": true,
-      "next_cursor": "eyJvIjoyfQ.k9q1",
+      "next_cursor": "cursor-c5f3346521948789cdc9e81b",
       "resolved_search": null,
       "suggestion": null,
-      "coverage": null,
       "attribution": [],
       "degradation": [
         {
           "reason": "vector_coverage_incomplete",
           "detail": "9% of company records have no embedding and were matched lexically only.",
           "impact": "recall",
-          "source_corpus": "companies"
+          "source_corpus": "gtm_index"
         }
       ],
       "columns": null,
       "meta": {
-        "request_id": "req_5c0e19ab47",
-        "environment": "test",
         "as_of": "2026-10-01T09:30:00Z",
-        "credential": "api_key"
+        "credential": "api_key",
+        "credits_charged": null,
+        "environment": "live",
+        "request_id": "req_5c0e19ab47"
       }
     }
   },
@@ -107,7 +107,6 @@
           "weight": 0
         }
       ],
-      "category": "company",
       "filters": {
         "employee_count": {
           "gte": 500,
@@ -122,21 +121,20 @@
     "caveats": [
       "vector_coverage_incomplete: 9% of company records have no embedding and were matched lexically only. (impact: recall)",
       "application_filter: `filters.employee_count.gte` is fixed by this application to 500; your 100 was not applied.",
-      "anchors_unreported: the API does not report which of the 3 anchors resolved. Say the results are based on the anchors provided, not that they match every one.",
+      "anchors_unreported: the API does not say whether the anchors sent by domain or LinkedIn URL (https://www.Stripe.com/, checkout.com) resolved; what each company name became is in `interpreted_as.anchor_matches`. Say the results are based on the anchors provided, not that they match every one.",
       "anchors_by_name: Adyen — resolved by name with no disambiguation, so a same-named company may have been used. Prefer a domain.",
       "anchors_zero_weight: checkout.com — weight 0, so no influence on the result.",
       "limit_capped: you asked for 5 rows; this application returns at most 2 per call.",
       "anchors_removed: stripe.com — returned as a look-alike of itself and removed.",
       "rows_without_lookup: 1 of 2 rows carry no domain or LinkedIn URL, so they have no `lookup` value and cannot be looked up."
     ],
-    "environment": "test",
     "has_more": true,
     "interpreted_as": {
       "conflicts": [],
       "filters": {},
       "source": "none"
     },
-    "next_cursor": "eyJvIjoyfQ.k9q1",
+    "next_cursor": "cursor-c5f3346521948789cdc9e81b",
     "request_id": "req_5c0e19ab47",
     "results": [
       {
@@ -144,7 +142,7 @@
         "category": "company",
         "domain": "mollie.com",
         "employee_count": 870,
-        "id": "mollie.com",
+        "id": "d1_xGMgcFFK7UsoMiE3-ueilTh2Qix3DQlD5_Usq50i",
         "lookup": {
           "by": "domain",
           "value": "mollie.com"
@@ -155,7 +153,7 @@
         "account_name": "Paylane",
         "category": "company",
         "employee_count": 640,
-        "id": "4be1f07c92d3a685",
+        "id": "d1_9lDUqZ3ylVqJ4vn4tRSIzPs3q5_tYXZpxPaJHWU3",
         "score": 0.81
       }
     ],

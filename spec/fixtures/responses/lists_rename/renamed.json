@@ -1,0 +1,28 @@
+{
+  "body": {
+    "category": "company",
+    "created_at": "2026-12-01T19:19:42.528172Z",
+    "created_by": "user:2",
+    "id": "a0fd954f-5e24-401b-a62f-5bfd1ecbe361",
+    "item_count": 0,
+    "name": "E2E prospects f43fb62a (renamed)",
+    "updated_at": "2026-12-01T19:19:42.547039Z"
+  },
+  "headers": {
+    "content-type": "application/json",
+    "ratelimit-limit": "2000",
+    "ratelimit-remaining": "1999",
+    "ratelimit-reset": "18",
+    "x-request-id": "b06826b7196848ba8e16f8e0eb3d7803"
+  },
+  "operation": "lists_rename",
+  "request": {
+    "body": {
+      "name": "E2E prospects f43fb62a (renamed)"
+    },
+    "method": "PATCH",
+    "path": "/v1/lists/a0fd954f-5e24-401b-a62f-5bfd1ecbe361",
+    "query": {}
+  },
+  "status": 200
+}

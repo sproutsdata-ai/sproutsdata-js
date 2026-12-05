@@ -1,0 +1,64 @@
+{
+  "body": {
+    "counts": {
+      "done_rows": 3,
+      "field_counts": {
+        "EMAIL": {
+          "found": 2,
+          "not_found": 1
+        }
+      },
+      "rows": {
+        "cancelled": 0,
+        "error": 0,
+        "found": 2,
+        "not_found": 1,
+        "partial": 0,
+        "pending": 0,
+        "skipped": 0
+      },
+      "total_rows": 3
+    },
+    "created_at": "2026-12-01T19:19:41.849535Z",
+    "credits_charged": 1.0,
+    "credits_used": 1.0,
+    "entity": "contacts",
+    "error": null,
+    "eta_seconds": null,
+    "fields": [
+      "EMAIL"
+    ],
+    "finished_at": "2026-12-01T19:19:42.391603Z",
+    "job_id": "85b7ab43-7047-43ee-89af-e89dc8709196",
+    "meta": {
+      "as_of": "2026-12-01T19:19:42.430046Z",
+      "credential": "api_key",
+      "credits_balance": 961.43,
+      "credits_charged": 1.0,
+      "environment": "live",
+      "request_id": "cad99e49716641eaaf73d0faa3f47ed3"
+    },
+    "name": "E2E f43fb62a",
+    "rows_per_second": 3.0,
+    "status": "completed",
+    "stop_reason": null,
+    "suppressed_rows": [],
+    "total_rows": 3,
+    "values_found": 1
+  },
+  "headers": {
+    "content-type": "application/json",
+    "ratelimit-limit": "600",
+    "ratelimit-remaining": "598",
+    "ratelimit-reset": "18",
+    "x-request-id": "cad99e49716641eaaf73d0faa3f47ed3"
+  },
+  "operation": "enrichment_retrieve",
+  "request": {
+    "body": null,
+    "method": "GET",
+    "path": "/v1/enrichment/jobs/85b7ab43-7047-43ee-89af-e89dc8709196",
+    "query": {}
+  },
+  "status": 200
+}

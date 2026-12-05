@@ -1,5 +1,5 @@
 {
-  "description": "A look-alike search from a domain anchor and a name anchor, narrowed to Germany. The domain anchor came back as its own look-alike and is removed; the caveats say the API does not report which anchors resolved and that a name anchor has no disambiguation. No `resolved_search` came back, and `interpreted_as` is still present.",
+  "description": "A look-alike search from a domain anchor and a name anchor, narrowed to Germany. The domain anchor came back as its own look-alike and is removed; the caveats say the API does not say whether the domain anchor resolved and that a name anchor has no disambiguation. No `resolved_search` came back, and `interpreted_as` is still present.",
   "tool": "sprouts_similar",
   "options": {},
   "arguments": {
@@ -32,14 +32,14 @@
     "body": {
       "results": [
         {
-          "id": "stripe.com",
+          "id": "d1_8DCBNquClQgKBYcJXLUFngybKsuBobzCiyY0fBY7",
           "category": "company",
           "score": 0.97,
           "account_name": "Stripe",
           "domain": "stripe.com"
         },
         {
-          "id": "mollie.com",
+          "id": "d1_xGMgcFFK7UsoMiE3-ueilTh2Qix3DQlD5_Usq50i",
           "category": "company",
           "score": 0.874,
           "account_name": "Mollie",
@@ -50,7 +50,7 @@
           "linkedin_url": "https://www.linkedin.com/company/mollie"
         },
         {
-          "id": "unzer.com",
+          "id": "d1_2BLXp-1KxDYBMvL4w_qDj58A3yoMJEBhENzjPtgT",
           "category": "company",
           "score": 0.861,
           "account_name": "Unzer",
@@ -63,13 +63,12 @@
       "total": 214,
       "total_is_estimate": true,
       "has_more": true,
-      "next_cursor": "eyJvIjozfQ.s2b7",
+      "next_cursor": "cursor-f52e91895b2dc8502335e160",
       "resolved_search": null,
       "suggestion": null,
-      "coverage": null,
       "attribution": [
         {
-          "source_corpus": "companies",
+          "source_corpus": "gtm_index",
           "domain": null,
           "as_of": "2026-09-28T00:00:00Z",
           "url": null,
@@ -79,10 +78,11 @@
       "degradation": [],
       "columns": null,
       "meta": {
-        "request_id": "req_77d2b9e104",
-        "environment": "test",
         "as_of": "2026-10-01T09:12:44Z",
-        "credential": "api_key"
+        "credential": "api_key",
+        "credits_charged": null,
+        "environment": "live",
+        "request_id": "req_77d2b9e104"
       }
     }
   },
@@ -102,7 +102,6 @@
           "weight": 1
         }
       ],
-      "category": "company",
       "filters": {
         "geo": {
           "places": [
@@ -119,18 +118,17 @@
   },
   "expected_output": {
     "caveats": [
-      "anchors_unreported: the API does not report which of the 2 anchors resolved. Say the results are based on the anchors provided, not that they match every one.",
+      "anchors_unreported: the API does not say whether the anchors sent by domain or LinkedIn URL (stripe.com) resolved; what each company name became is in `interpreted_as.anchor_matches`. Say the results are based on the anchors provided, not that they match every one.",
       "anchors_by_name: Adyen — resolved by name with no disambiguation, so a same-named company may have been used. Prefer a domain.",
       "anchors_removed: stripe.com — returned as a look-alike of itself and removed."
     ],
-    "environment": "test",
     "has_more": true,
     "interpreted_as": {
       "conflicts": [],
       "filters": {},
       "source": "none"
     },
-    "next_cursor": "eyJvIjozfQ.s2b7",
+    "next_cursor": "cursor-f52e91895b2dc8502335e160",
     "request_id": "req_77d2b9e104",
     "results": [
       {
@@ -139,7 +137,7 @@
         "country": "Netherlands",
         "domain": "mollie.com",
         "employee_count": 870,
-        "id": "mollie.com",
+        "id": "d1_xGMgcFFK7UsoMiE3-ueilTh2Qix3DQlD5_Usq50i",
         "industry": "Financial Services",
         "linkedin_url": "https://www.linkedin.com/company/mollie",
         "lookup": {
@@ -154,7 +152,7 @@
         "country": "Germany",
         "domain": "unzer.com",
         "employee_count": 1100,
-        "id": "unzer.com",
+        "id": "d1_2BLXp-1KxDYBMvL4w_qDj58A3yoMJEBhENzjPtgT",
         "industry": "Financial Services",
         "lookup": {
           "by": "domain",

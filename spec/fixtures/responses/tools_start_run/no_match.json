@@ -1,0 +1,54 @@
+{
+  "body": {
+    "billable_units": 0,
+    "completed_at": "2026-12-03T08:10:22.644373Z",
+    "cost": {
+      "credits_charged": 0.0,
+      "price_credits": 0.0
+    },
+    "created_at": "2026-12-03T08:10:20.194566Z",
+    "deadline_at": "2026-12-03T08:12:20.194566Z",
+    "error": null,
+    "estimated_start_seconds": null,
+    "input": {
+      "asin": "B000000000"
+    },
+    "latency_ms": 2449,
+    "meta": {
+      "credits_charged": 0.0
+    },
+    "output": null,
+    "payload_deleted": false,
+    "payload_expires_at": "2027-03-03T08:10:20.194566Z",
+    "queue_position": null,
+    "queue_reason": null,
+    "replayed": false,
+    "run_id": "run_a9dff5a8c37444abaf8f5f61235df3ff",
+    "status": "no_match",
+    "synthetic": true,
+    "tool": "amazon/product",
+    "units": 0,
+    "units_bound": 1
+  },
+  "headers": {
+    "content-type": "application/json",
+    "ratelimit-limit": "2000",
+    "ratelimit-remaining": "1995",
+    "ratelimit-reset": "40",
+    "x-request-id": "f8735ffd937743eca5ad463d483409d6"
+  },
+  "operation": "tools_start_run",
+  "request": {
+    "body": {
+      "input": {
+        "asin": "B000000000"
+      },
+      "tool": "amazon/product",
+      "wait_seconds": 20
+    },
+    "method": "POST",
+    "path": "/tools/v1/runs",
+    "query": {}
+  },
+  "status": 200
+}

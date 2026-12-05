@@ -1,0 +1,39 @@
+{
+  "name": "tools_not_priced_is_never_retried",
+  "description": "A tool with no price cannot run (503 tools.not_priced). A 503 is otherwise retried, but waiting cannot price the tool, so it is raised at once.",
+  "request": {
+    "method": "POST",
+    "path": "/tools/v1/runs",
+    "body": {
+      "tool": "amazon/product",
+      "input": {
+        "asin": "B0CP9YB3Q4"
+      },
+      "wait_seconds": 20
+    }
+  },
+  "responses": [
+    {
+      "status": 503,
+      "headers": {
+        "X-Request-Id": "req_np"
+      },
+      "body": {
+        "type": "https://dashboard.sproutsdata.ai/errors/tools-not-priced",
+        "title": "Tool not priced",
+        "status": 503,
+        "code": "tools.not_priced",
+        "detail": "amazon/product has no price, so it cannot run."
+      }
+    }
+  ],
+  "expect": {
+    "attempts": 1,
+    "error": {
+      "concept": "feature_not_available",
+      "status": 503,
+      "code": "tools.not_priced",
+      "request_id": "req_np"
+    }
+  }
+}

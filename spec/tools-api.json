@@ -1,0 +1,2648 @@
+{
+  "components": {
+    "schemas": {
+      "ToolCategory": {
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          },
+          "tool_count": {
+            "title": "Tool Count",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "slug",
+          "name",
+          "tool_count"
+        ],
+        "title": "ToolCategory",
+        "type": "object"
+      },
+      "ToolCategoryList": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ToolCategory"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "ToolCategoryList",
+        "type": "object"
+      },
+      "ToolDetail": {
+        "properties": {
+          "alternatives": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Alternatives",
+            "type": "array"
+          },
+          "available": {
+            "title": "Available",
+            "type": "boolean"
+          },
+          "category": {
+            "title": "Category",
+            "type": "string"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "example_output": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Example Output"
+          },
+          "group": {
+            "title": "Group",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "input_schema": {
+            "additionalProperties": true,
+            "title": "Input Schema",
+            "type": "object"
+          },
+          "latency": {
+            "$ref": "#/components/schemas/ToolLatency"
+          },
+          "mode": {
+            "enum": [
+              "sync",
+              "async"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "output_schema": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Output Schema"
+          },
+          "personal_data": {
+            "title": "Personal Data",
+            "type": "boolean"
+          },
+          "price": {
+            "$ref": "#/components/schemas/ToolPrice"
+          },
+          "status": {
+            "enum": [
+              "enabled",
+              "hidden",
+              "retired",
+              "paused"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          },
+          "tags": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Tags",
+            "type": "array"
+          },
+          "units": {
+            "$ref": "#/components/schemas/ToolUnits"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "summary",
+          "category",
+          "group",
+          "tags",
+          "personal_data",
+          "available",
+          "price",
+          "latency",
+          "units",
+          "description",
+          "mode",
+          "status",
+          "input_schema",
+          "output_schema",
+          "example_output",
+          "alternatives"
+        ],
+        "title": "ToolDetail",
+        "type": "object"
+      },
+      "ToolGroupDetail": {
+        "properties": {
+          "category": {
+            "title": "Category",
+            "type": "string"
+          },
+          "logo": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Logo"
+          },
+          "min_credits": {
+            "title": "Min Credits",
+            "type": "number"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          },
+          "tool_count": {
+            "title": "Tool Count",
+            "type": "integer"
+          },
+          "tools": {
+            "items": {
+              "$ref": "#/components/schemas/ToolSummary"
+            },
+            "title": "Tools",
+            "type": "array"
+          }
+        },
+        "required": [
+          "slug",
+          "name",
+          "summary",
+          "category",
+          "tool_count",
+          "min_credits",
+          "tools"
+        ],
+        "title": "ToolGroupDetail",
+        "type": "object"
+      },
+      "ToolGroupList": {
+        "properties": {
+          "count": {
+            "title": "Count",
+            "type": "integer"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ToolGroupSummary"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "count",
+          "items"
+        ],
+        "title": "ToolGroupList",
+        "type": "object"
+      },
+      "ToolGroupSummary": {
+        "properties": {
+          "category": {
+            "title": "Category",
+            "type": "string"
+          },
+          "logo": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Logo"
+          },
+          "min_credits": {
+            "title": "Min Credits",
+            "type": "number"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          },
+          "tool_count": {
+            "title": "Tool Count",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "slug",
+          "name",
+          "summary",
+          "category",
+          "tool_count",
+          "min_credits"
+        ],
+        "title": "ToolGroupSummary",
+        "type": "object"
+      },
+      "ToolLatency": {
+        "properties": {
+          "max_seconds": {
+            "title": "Max Seconds",
+            "type": "integer"
+          },
+          "typical_seconds": {
+            "title": "Typical Seconds",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "typical_seconds",
+          "max_seconds"
+        ],
+        "title": "ToolLatency",
+        "type": "object"
+      },
+      "ToolList": {
+        "properties": {
+          "count": {
+            "title": "Count",
+            "type": "integer"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ToolSummary"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "count",
+          "total",
+          "items"
+        ],
+        "title": "ToolList",
+        "type": "object"
+      },
+      "ToolPrice": {
+        "description": "What a run of the tool costs, as the API charges it. `per_10_records`: `credits` for each 10 records a run returns (10 records are one block, 11 are two). `per_call`: a tool that answers with one record costs `credits` a call. `max_credits` is a run of the most records the tool can return. A tool with no price (`charged: false`, `credits: 0`) cannot run. New bases may be added.",
+        "properties": {
+          "basis": {
+            "title": "Basis",
+            "type": "string"
+          },
+          "charged": {
+            "title": "Charged",
+            "type": "boolean"
+          },
+          "credits": {
+            "title": "Credits",
+            "type": "number"
+          },
+          "max_credits": {
+            "title": "Max Credits",
+            "type": "number"
+          },
+          "record_block": {
+            "title": "Record Block",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "basis",
+          "credits",
+          "max_credits",
+          "record_block",
+          "charged"
+        ],
+        "title": "ToolPrice",
+        "type": "object"
+      },
+      "ToolQuote": {
+        "description": "What one input would cost, before it runs; free. `max_credits` is what a run of it holds (the records it can return, priced per 10) and the most it can be charged. `available: false`: the tool cannot run.",
+        "properties": {
+          "available": {
+            "title": "Available",
+            "type": "boolean"
+          },
+          "max_credits": {
+            "title": "Max Credits",
+            "type": "number"
+          },
+          "price": {
+            "$ref": "#/components/schemas/ToolPrice"
+          },
+          "tool": {
+            "title": "Tool",
+            "type": "string"
+          }
+        },
+        "required": [
+          "tool",
+          "price",
+          "max_credits",
+          "available"
+        ],
+        "title": "ToolQuote",
+        "type": "object"
+      },
+      "ToolQuoteRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "input": {
+            "additionalProperties": true,
+            "title": "Input",
+            "type": "object"
+          }
+        },
+        "title": "ToolQuoteRequest",
+        "type": "object"
+      },
+      "ToolRunCost": {
+        "description": "What the run cost. Until the run is settled (read once it has ended) `credits_charged` is 0 and `price_credits` null; then both are the charge. Only a `succeeded` run is charged.",
+        "properties": {
+          "credits_charged": {
+            "title": "Credits Charged",
+            "type": "number"
+          },
+          "price_credits": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Price Credits"
+          }
+        },
+        "required": [
+          "price_credits",
+          "credits_charged"
+        ],
+        "title": "ToolRunCost",
+        "type": "object"
+      },
+      "ToolRunError": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "ToolRunError",
+        "type": "object"
+      },
+      "ToolRunEvent": {
+        "properties": {
+          "at": {
+            "format": "date-time",
+            "title": "At",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "queued",
+              "running",
+              "succeeded",
+              "no_match",
+              "rejected",
+              "failed",
+              "unresolved",
+              "cancelled",
+              "expired"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "queued",
+              "starting",
+              "running",
+              "retry_scheduled",
+              "waiting",
+              "cancel_requested",
+              "finished"
+            ],
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "at",
+          "type",
+          "status"
+        ],
+        "title": "ToolRunEvent",
+        "type": "object"
+      },
+      "ToolRunEventList": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ToolRunEvent"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "run_id": {
+            "title": "Run Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "run_id",
+          "items"
+        ],
+        "title": "ToolRunEventList",
+        "type": "object"
+      },
+      "ToolRunList": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ToolRunResult"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Cursor"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "ToolRunList",
+        "type": "object"
+      },
+      "ToolRunRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "input": {
+            "additionalProperties": true,
+            "title": "Input",
+            "type": "object"
+          },
+          "tool": {
+            "maxLength": 80,
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*/[a-z0-9]+(?:-[a-z0-9]+)*$",
+            "title": "Tool",
+            "type": "string"
+          },
+          "wait_seconds": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Wait Seconds"
+          }
+        },
+        "required": [
+          "tool"
+        ],
+        "title": "ToolRunRequest",
+        "type": "object"
+      },
+      "ToolRunResult": {
+        "properties": {
+          "billable_units": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Billable Units"
+          },
+          "completed_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Completed At"
+          },
+          "cost": {
+            "$ref": "#/components/schemas/ToolRunCost"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "deadline_at": {
+            "format": "date-time",
+            "title": "Deadline At",
+            "type": "string"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ToolRunError"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "estimated_start_seconds": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Estimated Start Seconds"
+          },
+          "input": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Input"
+          },
+          "latency_ms": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latency Ms"
+          },
+          "output": {
+            "title": "Output"
+          },
+          "payload_deleted": {
+            "default": false,
+            "title": "Payload Deleted",
+            "type": "boolean"
+          },
+          "payload_expires_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Payload Expires At"
+          },
+          "queue_position": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Queue Position"
+          },
+          "queue_reason": {
+            "anyOf": [
+              {
+                "enum": [
+                  "capacity",
+                  "paused"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Queue Reason"
+          },
+          "replayed": {
+            "default": false,
+            "title": "Replayed",
+            "type": "boolean"
+          },
+          "run_id": {
+            "title": "Run Id",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "queued",
+              "running",
+              "succeeded",
+              "no_match",
+              "rejected",
+              "failed",
+              "unresolved",
+              "cancelled",
+              "expired"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "synthetic": {
+            "default": false,
+            "title": "Synthetic",
+            "type": "boolean"
+          },
+          "tool": {
+            "title": "Tool",
+            "type": "string"
+          },
+          "units": {
+            "title": "Units",
+            "type": "integer"
+          },
+          "units_bound": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Units Bound"
+          }
+        },
+        "required": [
+          "run_id",
+          "tool",
+          "status",
+          "units",
+          "cost",
+          "created_at",
+          "deadline_at"
+        ],
+        "title": "ToolRunResult",
+        "type": "object"
+      },
+      "ToolSummary": {
+        "properties": {
+          "available": {
+            "title": "Available",
+            "type": "boolean"
+          },
+          "category": {
+            "title": "Category",
+            "type": "string"
+          },
+          "group": {
+            "title": "Group",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "latency": {
+            "$ref": "#/components/schemas/ToolLatency"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "personal_data": {
+            "title": "Personal Data",
+            "type": "boolean"
+          },
+          "price": {
+            "$ref": "#/components/schemas/ToolPrice"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          },
+          "tags": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Tags",
+            "type": "array"
+          },
+          "units": {
+            "$ref": "#/components/schemas/ToolUnits"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "summary",
+          "category",
+          "group",
+          "tags",
+          "personal_data",
+          "available",
+          "price",
+          "latency",
+          "units"
+        ],
+        "title": "ToolSummary",
+        "type": "object"
+      },
+      "ToolUnits": {
+        "description": "How many billable units one run of this tool can return.",
+        "properties": {
+          "arg": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Arg"
+          },
+          "default": {
+            "title": "Default",
+            "type": "integer"
+          },
+          "max": {
+            "title": "Max",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "max",
+          "default"
+        ],
+        "title": "ToolUnits",
+        "type": "object"
+      },
+      "ToolUsage": {
+        "description": "Deprecated: runs and credit figures per tool and UTC day from the Tools service's own records, not what was charged. Tools usage is read at `/v1/usage/*` (`action` `dsp.tools.run`).",
+        "properties": {
+          "credits_charged": {
+            "title": "Credits Charged",
+            "type": "number"
+          },
+          "days": {
+            "items": {
+              "$ref": "#/components/schemas/ToolUsageDay"
+            },
+            "title": "Days",
+            "type": "array"
+          },
+          "price_credits": {
+            "title": "Price Credits",
+            "type": "number"
+          },
+          "runs": {
+            "title": "Runs",
+            "type": "integer"
+          },
+          "since": {
+            "format": "date-time",
+            "title": "Since",
+            "type": "string"
+          },
+          "succeeded": {
+            "title": "Succeeded",
+            "type": "integer"
+          },
+          "until": {
+            "format": "date-time",
+            "title": "Until",
+            "type": "string"
+          }
+        },
+        "required": [
+          "since",
+          "until",
+          "runs",
+          "succeeded",
+          "price_credits",
+          "credits_charged",
+          "days"
+        ],
+        "title": "ToolUsage",
+        "type": "object"
+      },
+      "ToolUsageDay": {
+        "properties": {
+          "credits_charged": {
+            "title": "Credits Charged",
+            "type": "number"
+          },
+          "day": {
+            "format": "date",
+            "title": "Day",
+            "type": "string"
+          },
+          "price_credits": {
+            "title": "Price Credits",
+            "type": "number"
+          },
+          "runs": {
+            "title": "Runs",
+            "type": "integer"
+          },
+          "succeeded": {
+            "title": "Succeeded",
+            "type": "integer"
+          },
+          "tool": {
+            "title": "Tool",
+            "type": "string"
+          }
+        },
+        "required": [
+          "day",
+          "tool",
+          "runs",
+          "succeeded",
+          "price_credits",
+          "credits_charged"
+        ],
+        "title": "ToolUsageDay",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "title": "Sprouts Data Tools API"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/tools/v1/categories": {
+      "get": {
+        "description": "Categories with at least one listed tool, for the sidebar.",
+        "operationId": "tools_categories_tools_v1_categories_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolCategoryList"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "No credential (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "The credential lacks the scope (`auth.insufficient_scope`): `dsp.tools.read` to read, `dsp.tools.write` to start, cancel or delete runs."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "The request is invalid (`request.invalid`), or the input does not match the tool's input schema (`tools.input_invalid`, each problem in `extra.errors`)."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Too many requests (`quota.burst_exceeded`), too many runs going for the workspace (`tools.too_many_runs`), the Tools service is busy (`tools.busy`), or the workspace's daily spend cap is reached (`tools.spend_cap_exceeded`). See `Retry-After`."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "A service the request needs is unavailable (`upstream.unavailable`, `credits.unavailable`), the tool has no price (`tools.not_priced`) or is switched off (`tools.tool_disabled`), or the run could not be held as bound (`tools.units_mismatch`). See `Retry-After`."
+          },
+          "504": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "The Tools service did not answer within the request's budget (`upstream.timeout`). A run start may still have started: sent again with the same `Idempotency-Key`, it answers that run."
+          }
+        },
+        "summary": "List Categories",
+        "tags": [
+          "Tools"
+        ]
+      }
+    },
+    "/tools/v1/groups": {
+      "get": {
+        "description": "The cards on the Tools page. `q` keeps groups whose name or tools match.",
+        "operationId": "tools_groups_tools_v1_groups_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "category",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 40,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Category"
+            }
+          },
+          {
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 200,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Q"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolGroupList"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "No credential (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "The credential lacks the scope (`auth.insufficient_scope`): `dsp.tools.read` to read, `dsp.tools.write` to start, cancel or delete runs."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "The request is invalid (`request.invalid`), or the input does not match the tool's input schema (`tools.input_invalid`, each problem in `extra.errors`)."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Too many requests (`quota.burst_exceeded`), too many runs going for the workspace (`tools.too_many_runs`), the Tools service is busy (`tools.busy`), or the workspace's daily spend cap is reached (`tools.spend_cap_exceeded`). See `Retry-After`."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "A service the request needs is unavailable (`upstream.unavailable`, `credits.unavailable`), the tool has no price (`tools.not_priced`) or is switched off (`tools.tool_disabled`), or the run could not be held as bound (`tools.units_mismatch`). See `Retry-After`."
+          },
+          "504": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "The Tools service did not answer within the request's budget (`upstream.timeout`). A run start may still have started: sent again with the same `Idempotency-Key`, it answers that run."
+          }
+        },
+        "summary": "List Groups",
+        "tags": [
+          "Tools"
+        ]
+      }
+    },
+    "/tools/v1/groups/{slug}": {
+      "get": {
+        "operationId": "tools_group_tools_v1_groups__slug__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "schema": {
+              "maxLength": 40,
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+              "title": "Slug",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolGroupDetail"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "No credential (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "The credential lacks the scope (`auth.insufficient_scope`): `dsp.tools.read` to read, `dsp.tools.write` to start, cancel or delete runs."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "No such tool, group or run for this workspace (`tools.tool_not_found`, `tools.group_not_found`, `tools.run_not_found`), or no such route (`route.not_found`)."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "The request is invalid (`request.invalid`), or the input does not match the tool's input schema (`tools.input_invalid`, each problem in `extra.errors`)."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Too many requests (`quota.burst_exceeded`), too many runs going for the workspace (`tools.too_many_runs`), the Tools service is busy (`tools.busy`), or the workspace's daily spend cap is reached (`tools.spend_cap_exceeded`). See `Retry-After`."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "A service the request needs is unavailable (`upstream.unavailable`, `credits.unavailable`), the tool has no price (`tools.not_priced`) or is switched off (`tools.tool_disabled`), or the run could not be held as bound (`tools.units_mismatch`). See `Retry-After`."
+          },
+          "504": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "The Tools service did not answer within the request's budget (`upstream.timeout`). A run start may still have started: sent again with the same `Idempotency-Key`, it answers that run."
+          }
+        },
+        "summary": "Get Group",
+        "tags": [
+          "Tools"
+        ]
+      }
+    },
+    "/tools/v1/runs": {
+      "get": {
+        "description": "The runs the caller may read, newest first, without output: an\nadmin every run of the workspace, a person theirs and their keys', a key\nits own.",
+        "operationId": "tools_runs_tools_v1_runs_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "tool",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 80,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Tool"
+            }
+          },
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 16,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 40,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cursor"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolRunList"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "No credential (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "The credential lacks the scope (`auth.insufficient_scope`): `dsp.tools.read` to read, `dsp.tools.write` to start, cancel or delete runs."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "The request is invalid (`request.invalid`), or the input does not match the tool's input schema (`tools.input_invalid`, each problem in `extra.errors`)."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Too many requests (`quota.burst_exceeded`), too many runs going for the workspace (`tools.too_many_runs`), the Tools service is busy (`tools.busy`), or the workspace's daily spend cap is reached (`tools.spend_cap_exceeded`). See `Retry-After`."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "A service the request needs is unavailable (`upstream.unavailable`, `credits.unavailable`), the tool has no price (`tools.not_priced`) or is switched off (`tools.tool_disabled`), or the run could not be held as bound (`tools.units_mismatch`). See `Retry-After`."
+          },
+          "504": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "The Tools service did not answer within the request's budget (`upstream.timeout`). A run start may still have started: sent again with the same `Idempotency-Key`, it answers that run."
+          }
+        },
+        "summary": "List Runs",
+        "tags": [
+          "Tools"
+        ]
+      },
+      "post": {
+        "description": "Run one tool once.\n\nAnswers 200 when the run finished within `wait_seconds` (any final status:\n`succeeded`, `no_match`, `failed` and so on), else 202 with the run so far\nand a `Location` to poll. Refusals before the run is queued (bad input, a\nswitched-off tool, the spend cap, too many runs in flight) are RFC 9457\nerrors.\n\nSend `Idempotency-Key` to make a retry safe: a repeated key returns the\nfirst run and never runs the tool again. A key lives 24 hours; after that\nthe same key starts a new run.\n\nEvery refusal before the run is queued carries `X-Sprouts-Run-Created:\nfalse`, so the API can release its hold. An error without it (a 5xx, a\ntimeout) may have queued a run: look it up by its key.",
+        "operationId": "tools_start_run_tools_v1_runs_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ToolRunRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolRunResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolRunResult"
+                }
+              }
+            },
+            "description": "Still running. Poll the Location."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "No credential (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
+          },
+          "402": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Not enough credits to hold the run (`credits.insufficient`, with `available_credits` and `required_credits`), or the wallet is frozen (`credits.wallet_frozen`). Nothing was held."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "The credential lacks the scope (`auth.insufficient_scope`): `dsp.tools.read` to read, `dsp.tools.write` to start, cancel or delete runs."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "No such tool, group or run for this workspace (`tools.tool_not_found`, `tools.group_not_found`, `tools.run_not_found`), or no such route (`route.not_found`)."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "The `Idempotency-Key` was used today with another tool or credential (`tools.idempotency_key_reused`) or another input (`tools.idempotency_conflict`); or the run has ended (`tools.run_finished`), is still going (`tools.run_in_flight`) or never resolved (`tools.run_unresolved`)."
+          },
+          "410": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "The tool is retired (`tools.tool_disabled`): its catalog entry names alternatives."
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "The request body is larger than the Tools API takes (`request.too_large`)."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "The request is invalid (`request.invalid`), or the input does not match the tool's input schema (`tools.input_invalid`, each problem in `extra.errors`)."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Too many requests (`quota.burst_exceeded`), too many runs going for the workspace (`tools.too_many_runs`), the Tools service is busy (`tools.busy`), or the workspace's daily spend cap is reached (`tools.spend_cap_exceeded`). See `Retry-After`."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "A service the request needs is unavailable (`upstream.unavailable`, `credits.unavailable`), the tool has no price (`tools.not_priced`) or is switched off (`tools.tool_disabled`), or the run could not be held as bound (`tools.units_mismatch`). See `Retry-After`."
+          },
+          "504": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "The Tools service did not answer within the request's budget (`upstream.timeout`). A run start may still have started: sent again with the same `Idempotency-Key`, it answers that run."
+          }
+        },
+        "summary": "Start Run",
+        "tags": [
+          "Tools"
+        ]
+      }
+    },
+    "/tools/v1/runs/{run_id}": {
+      "delete": {
+        "description": "Delete a run's input and output now. The run stays in the list,\nwith its status, cost and timeline, and reads as `payload_deleted`.\nAnyone who may read the run may delete it: its owner, the person whose key\nran it, or a workspace admin. A run still queued or running answers 409:\ncancel it first. So does an unresolved run, which an operator reviews by\nhand and needs the input for. Deleting again is a no-op.",
+        "operationId": "tools_delete_run_tools_v1_runs__run_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "pattern": "^run_[0-9a-f]{32}$",
+              "title": "Run Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "No credential (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "The credential lacks the scope (`auth.insufficient_scope`): `dsp.tools.read` to read, `dsp.tools.write` to start, cancel or delete runs."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "No such tool, group or run for this workspace (`tools.tool_not_found`, `tools.group_not_found`, `tools.run_not_found`), or no such route (`route.not_found`)."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "The `Idempotency-Key` was used today with another tool or credential (`tools.idempotency_key_reused`) or another input (`tools.idempotency_conflict`); or the run has ended (`tools.run_finished`), is still going (`tools.run_in_flight`) or never resolved (`tools.run_unresolved`)."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "The request is invalid (`request.invalid`), or the input does not match the tool's input schema (`tools.input_invalid`, each problem in `extra.errors`)."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Too many requests (`quota.burst_exceeded`), too many runs going for the workspace (`tools.too_many_runs`), the Tools service is busy (`tools.busy`), or the workspace's daily spend cap is reached (`tools.spend_cap_exceeded`). See `Retry-After`."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "A service the request needs is unavailable (`upstream.unavailable`, `credits.unavailable`), the tool has no price (`tools.not_priced`) or is switched off (`tools.tool_disabled`), or the run could not be held as bound (`tools.units_mismatch`). See `Retry-After`."
+          },
+          "504": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "The Tools service did not answer within the request's budget (`upstream.timeout`). A run start may still have started: sent again with the same `Idempotency-Key`, it answers that run."
+          }
+        },
+        "summary": "Delete Run",
+        "tags": [
+          "Tools"
+        ]
+      },
+      "get": {
+        "description": "One run: its status, and its output once it has succeeded.",
+        "operationId": "tools_run_tools_v1_runs__run_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "pattern": "^run_[0-9a-f]{32}$",
+              "title": "Run Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolRunResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "No credential (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "The credential lacks the scope (`auth.insufficient_scope`): `dsp.tools.read` to read, `dsp.tools.write` to start, cancel or delete runs."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "No such tool, group or run for this workspace (`tools.tool_not_found`, `tools.group_not_found`, `tools.run_not_found`), or no such route (`route.not_found`)."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "The request is invalid (`request.invalid`), or the input does not match the tool's input schema (`tools.input_invalid`, each problem in `extra.errors`)."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Too many requests (`quota.burst_exceeded`), too many runs going for the workspace (`tools.too_many_runs`), the Tools service is busy (`tools.busy`), or the workspace's daily spend cap is reached (`tools.spend_cap_exceeded`). See `Retry-After`."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "A service the request needs is unavailable (`upstream.unavailable`, `credits.unavailable`), the tool has no price (`tools.not_priced`) or is switched off (`tools.tool_disabled`), or the run could not be held as bound (`tools.units_mismatch`). See `Retry-After`."
+          },
+          "504": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "The Tools service did not answer within the request's budget (`upstream.timeout`). A run start may still have started: sent again with the same `Idempotency-Key`, it answers that run."
+          }
+        },
+        "summary": "Get Run",
+        "tags": [
+          "Tools"
+        ]
+      }
+    },
+    "/tools/v1/runs/{run_id}/cancel": {
+      "post": {
+        "description": "Stop a run. It ends as `cancelled` and costs nothing. A run that already\nfinished answers 409.",
+        "operationId": "tools_cancel_run_tools_v1_runs__run_id__cancel_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "pattern": "^run_[0-9a-f]{32}$",
+              "title": "Run Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolRunResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "No credential (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "The credential lacks the scope (`auth.insufficient_scope`): `dsp.tools.read` to read, `dsp.tools.write` to start, cancel or delete runs."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "No such tool, group or run for this workspace (`tools.tool_not_found`, `tools.group_not_found`, `tools.run_not_found`), or no such route (`route.not_found`)."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "The `Idempotency-Key` was used today with another tool or credential (`tools.idempotency_key_reused`) or another input (`tools.idempotency_conflict`); or the run has ended (`tools.run_finished`), is still going (`tools.run_in_flight`) or never resolved (`tools.run_unresolved`)."
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "The request body is larger than the Tools API takes (`request.too_large`)."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "The request is invalid (`request.invalid`), or the input does not match the tool's input schema (`tools.input_invalid`, each problem in `extra.errors`)."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Too many requests (`quota.burst_exceeded`), too many runs going for the workspace (`tools.too_many_runs`), the Tools service is busy (`tools.busy`), or the workspace's daily spend cap is reached (`tools.spend_cap_exceeded`). See `Retry-After`."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "A service the request needs is unavailable (`upstream.unavailable`, `credits.unavailable`), the tool has no price (`tools.not_priced`) or is switched off (`tools.tool_disabled`), or the run could not be held as bound (`tools.units_mismatch`). See `Retry-After`."
+          },
+          "504": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "The Tools service did not answer within the request's budget (`upstream.timeout`). A run start may still have started: sent again with the same `Idempotency-Key`, it answers that run."
+          }
+        },
+        "summary": "Cancel Run",
+        "tags": [
+          "Tools"
+        ]
+      }
+    },
+    "/tools/v1/runs/{run_id}/events": {
+      "get": {
+        "description": "What happened to one run, in order: queued, started, running, any\nretry or cancel, finished. Kept with the run, so a run can be traced long\nafter it ended. Never names who served it.",
+        "operationId": "tools_run_events_tools_v1_runs__run_id__events_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "pattern": "^run_[0-9a-f]{32}$",
+              "title": "Run Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolRunEventList"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "No credential (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "The credential lacks the scope (`auth.insufficient_scope`): `dsp.tools.read` to read, `dsp.tools.write` to start, cancel or delete runs."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "No such tool, group or run for this workspace (`tools.tool_not_found`, `tools.group_not_found`, `tools.run_not_found`), or no such route (`route.not_found`)."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "The request is invalid (`request.invalid`), or the input does not match the tool's input schema (`tools.input_invalid`, each problem in `extra.errors`)."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Too many requests (`quota.burst_exceeded`), too many runs going for the workspace (`tools.too_many_runs`), the Tools service is busy (`tools.busy`), or the workspace's daily spend cap is reached (`tools.spend_cap_exceeded`). See `Retry-After`."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "A service the request needs is unavailable (`upstream.unavailable`, `credits.unavailable`), the tool has no price (`tools.not_priced`) or is switched off (`tools.tool_disabled`), or the run could not be held as bound (`tools.units_mismatch`). See `Retry-After`."
+          },
+          "504": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "The Tools service did not answer within the request's budget (`upstream.timeout`). A run start may still have started: sent again with the same `Idempotency-Key`, it answers that run."
+          }
+        },
+        "summary": "Get Run Events",
+        "tags": [
+          "Tools"
+        ]
+      }
+    },
+    "/tools/v1/tools": {
+      "get": {
+        "description": "Listed tools. With `q`, ranked by relevance to a plain-language need\n(the best 50 unless `limit` says otherwise); without it, every listed tool,\nordered by category, group and name. This is what an agent uses to find a\ntool. `total` says how many matched, so a cut answer is never mistaken for\nthe whole list.",
+        "operationId": "tools_list_tools_v1_tools_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "category",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 40,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Category"
+            }
+          },
+          {
+            "in": "query",
+            "name": "group",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 40,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Group"
+            }
+          },
+          {
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Q"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolList"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "No credential (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "The credential lacks the scope (`auth.insufficient_scope`): `dsp.tools.read` to read, `dsp.tools.write` to start, cancel or delete runs."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "The request is invalid (`request.invalid`), or the input does not match the tool's input schema (`tools.input_invalid`, each problem in `extra.errors`)."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Too many requests (`quota.burst_exceeded`), too many runs going for the workspace (`tools.too_many_runs`), the Tools service is busy (`tools.busy`), or the workspace's daily spend cap is reached (`tools.spend_cap_exceeded`). See `Retry-After`."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "A service the request needs is unavailable (`upstream.unavailable`, `credits.unavailable`), the tool has no price (`tools.not_priced`) or is switched off (`tools.tool_disabled`), or the run could not be held as bound (`tools.units_mismatch`). See `Retry-After`."
+          },
+          "504": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "The Tools service did not answer within the request's budget (`upstream.timeout`). A run start may still have started: sent again with the same `Idempotency-Key`, it answers that run."
+          }
+        },
+        "summary": "List Tools",
+        "tags": [
+          "Tools"
+        ]
+      }
+    },
+    "/tools/v1/tools/{area}/{name}": {
+      "get": {
+        "description": "One tool in full: input and output schemas, an example, price, latency.\nRetired, paused and hidden tools still answer by id, so a stored id always\nresolves to an explanation.",
+        "operationId": "tools_detail_tools_v1_tools__area___name__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "area",
+            "required": true,
+            "schema": {
+              "maxLength": 40,
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+              "title": "Area",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "maxLength": 78,
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolDetail"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "No credential (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "The credential lacks the scope (`auth.insufficient_scope`): `dsp.tools.read` to read, `dsp.tools.write` to start, cancel or delete runs."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "No such tool, group or run for this workspace (`tools.tool_not_found`, `tools.group_not_found`, `tools.run_not_found`), or no such route (`route.not_found`)."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "The request is invalid (`request.invalid`), or the input does not match the tool's input schema (`tools.input_invalid`, each problem in `extra.errors`)."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Too many requests (`quota.burst_exceeded`), too many runs going for the workspace (`tools.too_many_runs`), the Tools service is busy (`tools.busy`), or the workspace's daily spend cap is reached (`tools.spend_cap_exceeded`). See `Retry-After`."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "A service the request needs is unavailable (`upstream.unavailable`, `credits.unavailable`), the tool has no price (`tools.not_priced`) or is switched off (`tools.tool_disabled`), or the run could not be held as bound (`tools.units_mismatch`). See `Retry-After`."
+          },
+          "504": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "The Tools service did not answer within the request's budget (`upstream.timeout`). A run start may still have started: sent again with the same `Idempotency-Key`, it answers that run."
+          }
+        },
+        "summary": "Get Tool",
+        "tags": [
+          "Tools"
+        ]
+      }
+    },
+    "/tools/v1/tools/{area}/{name}/quote": {
+      "post": {
+        "description": "The price of running this tool with this input, before running it. Free,\nand calls no vendor.",
+        "operationId": "tools_quote_tools_v1_tools__area___name__quote_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "area",
+            "required": true,
+            "schema": {
+              "maxLength": 40,
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+              "title": "Area",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "maxLength": 78,
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ToolQuoteRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolQuote"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "No credential (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "The credential lacks the scope (`auth.insufficient_scope`): `dsp.tools.read` to read, `dsp.tools.write` to start, cancel or delete runs."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "No such tool, group or run for this workspace (`tools.tool_not_found`, `tools.group_not_found`, `tools.run_not_found`), or no such route (`route.not_found`)."
+          },
+          "410": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "The tool is retired (`tools.tool_disabled`): its catalog entry names alternatives."
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "The request body is larger than the Tools API takes (`request.too_large`)."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "The request is invalid (`request.invalid`), or the input does not match the tool's input schema (`tools.input_invalid`, each problem in `extra.errors`)."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Too many requests (`quota.burst_exceeded`), too many runs going for the workspace (`tools.too_many_runs`), the Tools service is busy (`tools.busy`), or the workspace's daily spend cap is reached (`tools.spend_cap_exceeded`). See `Retry-After`."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "A service the request needs is unavailable (`upstream.unavailable`, `credits.unavailable`), the tool has no price (`tools.not_priced`) or is switched off (`tools.tool_disabled`), or the run could not be held as bound (`tools.units_mismatch`). See `Retry-After`."
+          },
+          "504": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "The Tools service did not answer within the request's budget (`upstream.timeout`). A run start may still have started: sent again with the same `Idempotency-Key`, it answers that run."
+          }
+        },
+        "summary": "Quote",
+        "tags": [
+          "Tools"
+        ]
+      }
+    },
+    "/tools/v1/usage": {
+      "get": {
+        "description": "Deprecated: runs and credit figures per tool and UTC day from the Tools service's own records, not what was charged. Tools usage is read at `/v1/usage/*` (`action` `dsp.tools.run`).",
+        "operationId": "tools_usage_tools_v1_usage_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "since",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Since"
+            }
+          },
+          {
+            "in": "query",
+            "name": "until",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Until"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolUsage"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "No credential (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "The credential lacks the scope (`auth.insufficient_scope`): `dsp.tools.read` to read, `dsp.tools.write` to start, cancel or delete runs."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "The request is invalid (`request.invalid`), or the input does not match the tool's input schema (`tools.input_invalid`, each problem in `extra.errors`)."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Too many requests (`quota.burst_exceeded`), too many runs going for the workspace (`tools.too_many_runs`), the Tools service is busy (`tools.busy`), or the workspace's daily spend cap is reached (`tools.spend_cap_exceeded`). See `Retry-After`."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "A service the request needs is unavailable (`upstream.unavailable`, `credits.unavailable`), the tool has no price (`tools.not_priced`) or is switched off (`tools.tool_disabled`), or the run could not be held as bound (`tools.units_mismatch`). See `Retry-After`."
+          },
+          "504": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "The Tools service did not answer within the request's budget (`upstream.timeout`). A run start may still have started: sent again with the same `Idempotency-Key`, it answers that run."
+          }
+        },
+        "summary": "Usage",
+        "tags": [
+          "Tools"
+        ]
+      }
+    }
+  }
+}

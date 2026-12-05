@@ -1,0 +1,32 @@
+{
+  "body": {
+    "meta": {
+      "as_of": "2026-12-01T19:19:41.656936Z",
+      "credential": "api_key",
+      "credits_balance": null,
+      "credits_charged": null,
+      "environment": "live",
+      "request_id": "073f32262a074c148cc20b47f8bc39bf"
+    },
+    "run_id": "run-perf",
+    "status": "running"
+  },
+  "headers": {
+    "content-type": "application/json",
+    "ratelimit-limit": "2000",
+    "ratelimit-remaining": "1999",
+    "ratelimit-reset": "19",
+    "x-request-id": "073f32262a074c148cc20b47f8bc39bf"
+  },
+  "operation": "runs_create",
+  "request": {
+    "body": {
+      "category": "company",
+      "query": "fintech companies hiring engineers"
+    },
+    "method": "POST",
+    "path": "/v1/agents/runs",
+    "query": {}
+  },
+  "status": 202
+}

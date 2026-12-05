@@ -19,13 +19,13 @@
         "total": 2,
         "total_is_estimate": false,
         "has_more": true,
-        "next_cursor": "cur_2",
+        "next_cursor": "cursor-64e42c175eceda7ac485e27b",
         "resolved_search": null,
         "attribution": [],
         "degradation": [],
         "meta": {
           "request_id": "req_caller_1",
-          "environment": "test",
+          "environment": "live",
           "as_of": "2026-08-13T00:00:00Z",
           "credential": "api_key"
         }
@@ -53,7 +53,7 @@
         "degradation": [],
         "meta": {
           "request_id": "req_p2",
-          "environment": "test",
+          "environment": "live",
           "as_of": "2026-08-13T00:00:00Z",
           "credential": "api_key"
         }
@@ -75,7 +75,7 @@
         "except_keys": [
           "cursor"
         ],
-        "cursor": "cur_2",
+        "cursor": "cursor-64e42c175eceda7ac485e27b",
         "headers_absent": [
           "X-Request-Id"
         ]

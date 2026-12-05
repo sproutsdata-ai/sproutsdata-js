@@ -1,0 +1,2017 @@
+{
+  "body": {
+    "field_tier": "unlocked",
+    "has_more": true,
+    "meta": {
+      "as_of": "2026-12-01T19:19:42.619261Z",
+      "credential": "api_key",
+      "credits_balance": null,
+      "credits_charged": 0.0,
+      "environment": "live",
+      "request_id": "fd592bebd4c44f1b8e3e1495879660bc"
+    },
+    "next_cursor": "cursor-96b00410609162c46f5fa282",
+    "results": [
+      {
+        "added_at": "2026-12-01T19:19:42.565215Z",
+        "added_by": "user:2",
+        "available": true,
+        "category": "company",
+        "id": "example-49.de",
+        "record": {
+          "account_name": "Example Industrial Automation GmbH 49",
+          "city": "Stuttgart",
+          "country": "Germany",
+          "description": "Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. ",
+          "domain": "example-49.de",
+          "employee_by_department": {
+            "Engineering": 410,
+            "Operations": 300,
+            "Sales": 120
+          },
+          "employee_count": 1249,
+          "employee_range": "1001-5000",
+          "founded_year": 1987,
+          "funding_stage": "Private Equity",
+          "global_presence": [
+            "DEU",
+            "AUT",
+            "CHE",
+            "CHN",
+            "USA"
+          ],
+          "hiring_count": 37,
+          "id": "d1_Q1CTtSkUKHGvF7UND6hMJsYgHLI7mb5ke_jXfLk",
+          "industry": "Industrial Machinery & Equipment",
+          "investors": [
+            "Example Capital",
+            "Industrie Fonds"
+          ],
+          "is_subsidiary": false,
+          "keywords": [
+            "automation",
+            "plc",
+            "robotics",
+            "motion control",
+            "mes",
+            "scada"
+          ],
+          "last_funding_amount": 40000000,
+          "last_funding_date": "2024-05-14",
+          "linkedin_followers": 48210,
+          "linkedin_url": "https://www.linkedin.com/company/example-49",
+          "listing_status": "private",
+          "naics": [
+            "333249"
+          ],
+          "other_industries": [
+            "Robotics",
+            "Electrical Equipment",
+            "Software"
+          ],
+          "phone": "+49 711 000000",
+          "primary_industry": "Manufacturing",
+          "region": "Europe",
+          "revenue": 250000049,
+          "revenue_range": "$100M-$500M",
+          "sic": [
+            "3569"
+          ],
+          "state": "Baden-Wurttemberg",
+          "sub_industry": "Automation Machinery Manufacturing",
+          "technologies": [
+            "SAP",
+            "Siemens TIA Portal",
+            "Azure",
+            "Salesforce",
+            "HubSpot"
+          ],
+          "total_funding": 85000000,
+          "website": "https://example-49.de"
+        },
+        "unavailable_reason": null
+      },
+      {
+        "added_at": "2026-12-01T19:19:42.565215Z",
+        "added_by": "user:2",
+        "available": true,
+        "category": "company",
+        "id": "example-48.de",
+        "record": {
+          "account_name": "Example Industrial Automation GmbH 48",
+          "city": "Stuttgart",
+          "country": "Germany",
+          "description": "Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. ",
+          "domain": "example-48.de",
+          "employee_by_department": {
+            "Engineering": 410,
+            "Operations": 300,
+            "Sales": 120
+          },
+          "employee_count": 1248,
+          "employee_range": "1001-5000",
+          "founded_year": 1987,
+          "funding_stage": "Private Equity",
+          "global_presence": [
+            "DEU",
+            "AUT",
+            "CHE",
+            "CHN",
+            "USA"
+          ],
+          "hiring_count": 37,
+          "id": "d1_V2jg5BkuLkYcwlY0xwHUREcmlkrcvQkXDTtp8PM",
+          "industry": "Industrial Machinery & Equipment",
+          "investors": [
+            "Example Capital",
+            "Industrie Fonds"
+          ],
+          "is_subsidiary": false,
+          "keywords": [
+            "automation",
+            "plc",
+            "robotics",
+            "motion control",
+            "mes",
+            "scada"
+          ],
+          "last_funding_amount": 40000000,
+          "last_funding_date": "2024-05-14",
+          "linkedin_followers": 48210,
+          "linkedin_url": "https://www.linkedin.com/company/example-48",
+          "listing_status": "private",
+          "naics": [
+            "333249"
+          ],
+          "other_industries": [
+            "Robotics",
+            "Electrical Equipment",
+            "Software"
+          ],
+          "phone": "+49 711 000000",
+          "primary_industry": "Manufacturing",
+          "region": "Europe",
+          "revenue": 250000048,
+          "revenue_range": "$100M-$500M",
+          "sic": [
+            "3569"
+          ],
+          "state": "Baden-Wurttemberg",
+          "sub_industry": "Automation Machinery Manufacturing",
+          "technologies": [
+            "SAP",
+            "Siemens TIA Portal",
+            "Azure",
+            "Salesforce",
+            "HubSpot"
+          ],
+          "total_funding": 85000000,
+          "website": "https://example-48.de"
+        },
+        "unavailable_reason": null
+      },
+      {
+        "added_at": "2026-12-01T19:19:42.565215Z",
+        "added_by": "user:2",
+        "available": true,
+        "category": "company",
+        "id": "example-47.de",
+        "record": {
+          "account_name": "Example Industrial Automation GmbH 47",
+          "city": "Stuttgart",
+          "country": "Germany",
+          "description": "Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. ",
+          "domain": "example-47.de",
+          "employee_by_department": {
+            "Engineering": 410,
+            "Operations": 300,
+            "Sales": 120
+          },
+          "employee_count": 1247,
+          "employee_range": "1001-5000",
+          "founded_year": 1987,
+          "funding_stage": "Private Equity",
+          "global_presence": [
+            "DEU",
+            "AUT",
+            "CHE",
+            "CHN",
+            "USA"
+          ],
+          "hiring_count": 37,
+          "id": "d1_bv1V-o-on-WncUMYSV24FaQiQhl3c7l0Z4a_4uc",
+          "industry": "Industrial Machinery & Equipment",
+          "investors": [
+            "Example Capital",
+            "Industrie Fonds"
+          ],
+          "is_subsidiary": false,
+          "keywords": [
+            "automation",
+            "plc",
+            "robotics",
+            "motion control",
+            "mes",
+            "scada"
+          ],
+          "last_funding_amount": 40000000,
+          "last_funding_date": "2024-05-14",
+          "linkedin_followers": 48210,
+          "linkedin_url": "https://www.linkedin.com/company/example-47",
+          "listing_status": "private",
+          "naics": [
+            "333249"
+          ],
+          "other_industries": [
+            "Robotics",
+            "Electrical Equipment",
+            "Software"
+          ],
+          "phone": "+49 711 000000",
+          "primary_industry": "Manufacturing",
+          "region": "Europe",
+          "revenue": 250000047,
+          "revenue_range": "$100M-$500M",
+          "sic": [
+            "3569"
+          ],
+          "state": "Baden-Wurttemberg",
+          "sub_industry": "Automation Machinery Manufacturing",
+          "technologies": [
+            "SAP",
+            "Siemens TIA Portal",
+            "Azure",
+            "Salesforce",
+            "HubSpot"
+          ],
+          "total_funding": 85000000,
+          "website": "https://example-47.de"
+        },
+        "unavailable_reason": null
+      },
+      {
+        "added_at": "2026-12-01T19:19:42.565215Z",
+        "added_by": "user:2",
+        "available": true,
+        "category": "company",
+        "id": "example-46.de",
+        "record": {
+          "account_name": "Example Industrial Automation GmbH 46",
+          "city": "Stuttgart",
+          "country": "Germany",
+          "description": "Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. ",
+          "domain": "example-46.de",
+          "employee_by_department": {
+            "Engineering": 410,
+            "Operations": 300,
+            "Sales": 120
+          },
+          "employee_count": 1246,
+          "employee_range": "1001-5000",
+          "founded_year": 1987,
+          "funding_stage": "Private Equity",
+          "global_presence": [
+            "DEU",
+            "AUT",
+            "CHE",
+            "CHN",
+            "USA"
+          ],
+          "hiring_count": 37,
+          "id": "d1_u8XH6NdzvnPIiMTj2lZaiPYV4U2MyHOlzdsdeOY",
+          "industry": "Industrial Machinery & Equipment",
+          "investors": [
+            "Example Capital",
+            "Industrie Fonds"
+          ],
+          "is_subsidiary": false,
+          "keywords": [
+            "automation",
+            "plc",
+            "robotics",
+            "motion control",
+            "mes",
+            "scada"
+          ],
+          "last_funding_amount": 40000000,
+          "last_funding_date": "2024-05-14",
+          "linkedin_followers": 48210,
+          "linkedin_url": "https://www.linkedin.com/company/example-46",
+          "listing_status": "private",
+          "naics": [
+            "333249"
+          ],
+          "other_industries": [
+            "Robotics",
+            "Electrical Equipment",
+            "Software"
+          ],
+          "phone": "+49 711 000000",
+          "primary_industry": "Manufacturing",
+          "region": "Europe",
+          "revenue": 250000046,
+          "revenue_range": "$100M-$500M",
+          "sic": [
+            "3569"
+          ],
+          "state": "Baden-Wurttemberg",
+          "sub_industry": "Automation Machinery Manufacturing",
+          "technologies": [
+            "SAP",
+            "Siemens TIA Portal",
+            "Azure",
+            "Salesforce",
+            "HubSpot"
+          ],
+          "total_funding": 85000000,
+          "website": "https://example-46.de"
+        },
+        "unavailable_reason": null
+      },
+      {
+        "added_at": "2026-12-01T19:19:42.565215Z",
+        "added_by": "user:2",
+        "available": true,
+        "category": "company",
+        "id": "example-45.de",
+        "record": {
+          "account_name": "Example Industrial Automation GmbH 45",
+          "city": "Stuttgart",
+          "country": "Germany",
+          "description": "Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. ",
+          "domain": "example-45.de",
+          "employee_by_department": {
+            "Engineering": 410,
+            "Operations": 300,
+            "Sales": 120
+          },
+          "employee_count": 1245,
+          "employee_range": "1001-5000",
+          "founded_year": 1987,
+          "funding_stage": "Private Equity",
+          "global_presence": [
+            "DEU",
+            "AUT",
+            "CHE",
+            "CHN",
+            "USA"
+          ],
+          "hiring_count": 37,
+          "id": "d1_eqmzETj3tsF9IJmGqOP-4ztgseWnQTRSrQayE0w",
+          "industry": "Industrial Machinery & Equipment",
+          "investors": [
+            "Example Capital",
+            "Industrie Fonds"
+          ],
+          "is_subsidiary": false,
+          "keywords": [
+            "automation",
+            "plc",
+            "robotics",
+            "motion control",
+            "mes",
+            "scada"
+          ],
+          "last_funding_amount": 40000000,
+          "last_funding_date": "2024-05-14",
+          "linkedin_followers": 48210,
+          "linkedin_url": "https://www.linkedin.com/company/example-45",
+          "listing_status": "private",
+          "naics": [
+            "333249"
+          ],
+          "other_industries": [
+            "Robotics",
+            "Electrical Equipment",
+            "Software"
+          ],
+          "phone": "+49 711 000000",
+          "primary_industry": "Manufacturing",
+          "region": "Europe",
+          "revenue": 250000045,
+          "revenue_range": "$100M-$500M",
+          "sic": [
+            "3569"
+          ],
+          "state": "Baden-Wurttemberg",
+          "sub_industry": "Automation Machinery Manufacturing",
+          "technologies": [
+            "SAP",
+            "Siemens TIA Portal",
+            "Azure",
+            "Salesforce",
+            "HubSpot"
+          ],
+          "total_funding": 85000000,
+          "website": "https://example-45.de"
+        },
+        "unavailable_reason": null
+      },
+      {
+        "added_at": "2026-12-01T19:19:42.565215Z",
+        "added_by": "user:2",
+        "available": true,
+        "category": "company",
+        "id": "example-44.de",
+        "record": {
+          "account_name": "Example Industrial Automation GmbH 44",
+          "city": "Stuttgart",
+          "country": "Germany",
+          "description": "Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. ",
+          "domain": "example-44.de",
+          "employee_by_department": {
+            "Engineering": 410,
+            "Operations": 300,
+            "Sales": 120
+          },
+          "employee_count": 1244,
+          "employee_range": "1001-5000",
+          "founded_year": 1987,
+          "funding_stage": "Private Equity",
+          "global_presence": [
+            "DEU",
+            "AUT",
+            "CHE",
+            "CHN",
+            "USA"
+          ],
+          "hiring_count": 37,
+          "id": "d1_ffq2AeWG1MMMlV-S-uiAll858uYGPadsZu8CKgE",
+          "industry": "Industrial Machinery & Equipment",
+          "investors": [
+            "Example Capital",
+            "Industrie Fonds"
+          ],
+          "is_subsidiary": false,
+          "keywords": [
+            "automation",
+            "plc",
+            "robotics",
+            "motion control",
+            "mes",
+            "scada"
+          ],
+          "last_funding_amount": 40000000,
+          "last_funding_date": "2024-05-14",
+          "linkedin_followers": 48210,
+          "linkedin_url": "https://www.linkedin.com/company/example-44",
+          "listing_status": "private",
+          "naics": [
+            "333249"
+          ],
+          "other_industries": [
+            "Robotics",
+            "Electrical Equipment",
+            "Software"
+          ],
+          "phone": "+49 711 000000",
+          "primary_industry": "Manufacturing",
+          "region": "Europe",
+          "revenue": 250000044,
+          "revenue_range": "$100M-$500M",
+          "sic": [
+            "3569"
+          ],
+          "state": "Baden-Wurttemberg",
+          "sub_industry": "Automation Machinery Manufacturing",
+          "technologies": [
+            "SAP",
+            "Siemens TIA Portal",
+            "Azure",
+            "Salesforce",
+            "HubSpot"
+          ],
+          "total_funding": 85000000,
+          "website": "https://example-44.de"
+        },
+        "unavailable_reason": null
+      },
+      {
+        "added_at": "2026-12-01T19:19:42.565215Z",
+        "added_by": "user:2",
+        "available": true,
+        "category": "company",
+        "id": "example-43.de",
+        "record": {
+          "account_name": "Example Industrial Automation GmbH 43",
+          "city": "Stuttgart",
+          "country": "Germany",
+          "description": "Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. ",
+          "domain": "example-43.de",
+          "employee_by_department": {
+            "Engineering": 410,
+            "Operations": 300,
+            "Sales": 120
+          },
+          "employee_count": 1243,
+          "employee_range": "1001-5000",
+          "founded_year": 1987,
+          "funding_stage": "Private Equity",
+          "global_presence": [
+            "DEU",
+            "AUT",
+            "CHE",
+            "CHN",
+            "USA"
+          ],
+          "hiring_count": 37,
+          "id": "d1_fBxtL_u-jmXYE8nzWPHQlBUwX70RxFBab2EIdg0",
+          "industry": "Industrial Machinery & Equipment",
+          "investors": [
+            "Example Capital",
+            "Industrie Fonds"
+          ],
+          "is_subsidiary": false,
+          "keywords": [
+            "automation",
+            "plc",
+            "robotics",
+            "motion control",
+            "mes",
+            "scada"
+          ],
+          "last_funding_amount": 40000000,
+          "last_funding_date": "2024-05-14",
+          "linkedin_followers": 48210,
+          "linkedin_url": "https://www.linkedin.com/company/example-43",
+          "listing_status": "private",
+          "naics": [
+            "333249"
+          ],
+          "other_industries": [
+            "Robotics",
+            "Electrical Equipment",
+            "Software"
+          ],
+          "phone": "+49 711 000000",
+          "primary_industry": "Manufacturing",
+          "region": "Europe",
+          "revenue": 250000043,
+          "revenue_range": "$100M-$500M",
+          "sic": [
+            "3569"
+          ],
+          "state": "Baden-Wurttemberg",
+          "sub_industry": "Automation Machinery Manufacturing",
+          "technologies": [
+            "SAP",
+            "Siemens TIA Portal",
+            "Azure",
+            "Salesforce",
+            "HubSpot"
+          ],
+          "total_funding": 85000000,
+          "website": "https://example-43.de"
+        },
+        "unavailable_reason": null
+      },
+      {
+        "added_at": "2026-12-01T19:19:42.565215Z",
+        "added_by": "user:2",
+        "available": true,
+        "category": "company",
+        "id": "example-42.de",
+        "record": {
+          "account_name": "Example Industrial Automation GmbH 42",
+          "city": "Stuttgart",
+          "country": "Germany",
+          "description": "Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. ",
+          "domain": "example-42.de",
+          "employee_by_department": {
+            "Engineering": 410,
+            "Operations": 300,
+            "Sales": 120
+          },
+          "employee_count": 1242,
+          "employee_range": "1001-5000",
+          "founded_year": 1987,
+          "funding_stage": "Private Equity",
+          "global_presence": [
+            "DEU",
+            "AUT",
+            "CHE",
+            "CHN",
+            "USA"
+          ],
+          "hiring_count": 37,
+          "id": "d1_461tG5ttCaWNbqlpXWIdkkJDX6Plkg8lU4wlpDI",
+          "industry": "Industrial Machinery & Equipment",
+          "investors": [
+            "Example Capital",
+            "Industrie Fonds"
+          ],
+          "is_subsidiary": false,
+          "keywords": [
+            "automation",
+            "plc",
+            "robotics",
+            "motion control",
+            "mes",
+            "scada"
+          ],
+          "last_funding_amount": 40000000,
+          "last_funding_date": "2024-05-14",
+          "linkedin_followers": 48210,
+          "linkedin_url": "https://www.linkedin.com/company/example-42",
+          "listing_status": "private",
+          "naics": [
+            "333249"
+          ],
+          "other_industries": [
+            "Robotics",
+            "Electrical Equipment",
+            "Software"
+          ],
+          "phone": "+49 711 000000",
+          "primary_industry": "Manufacturing",
+          "region": "Europe",
+          "revenue": 250000042,
+          "revenue_range": "$100M-$500M",
+          "sic": [
+            "3569"
+          ],
+          "state": "Baden-Wurttemberg",
+          "sub_industry": "Automation Machinery Manufacturing",
+          "technologies": [
+            "SAP",
+            "Siemens TIA Portal",
+            "Azure",
+            "Salesforce",
+            "HubSpot"
+          ],
+          "total_funding": 85000000,
+          "website": "https://example-42.de"
+        },
+        "unavailable_reason": null
+      },
+      {
+        "added_at": "2026-12-01T19:19:42.565215Z",
+        "added_by": "user:2",
+        "available": true,
+        "category": "company",
+        "id": "example-41.de",
+        "record": {
+          "account_name": "Example Industrial Automation GmbH 41",
+          "city": "Stuttgart",
+          "country": "Germany",
+          "description": "Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. ",
+          "domain": "example-41.de",
+          "employee_by_department": {
+            "Engineering": 410,
+            "Operations": 300,
+            "Sales": 120
+          },
+          "employee_count": 1241,
+          "employee_range": "1001-5000",
+          "founded_year": 1987,
+          "funding_stage": "Private Equity",
+          "global_presence": [
+            "DEU",
+            "AUT",
+            "CHE",
+            "CHN",
+            "USA"
+          ],
+          "hiring_count": 37,
+          "id": "d1_WJ8gRPRMaOmHFXUKQBAGxeBrCIqWbYu2Gub0xCc",
+          "industry": "Industrial Machinery & Equipment",
+          "investors": [
+            "Example Capital",
+            "Industrie Fonds"
+          ],
+          "is_subsidiary": false,
+          "keywords": [
+            "automation",
+            "plc",
+            "robotics",
+            "motion control",
+            "mes",
+            "scada"
+          ],
+          "last_funding_amount": 40000000,
+          "last_funding_date": "2024-05-14",
+          "linkedin_followers": 48210,
+          "linkedin_url": "https://www.linkedin.com/company/example-41",
+          "listing_status": "private",
+          "naics": [
+            "333249"
+          ],
+          "other_industries": [
+            "Robotics",
+            "Electrical Equipment",
+            "Software"
+          ],
+          "phone": "+49 711 000000",
+          "primary_industry": "Manufacturing",
+          "region": "Europe",
+          "revenue": 250000041,
+          "revenue_range": "$100M-$500M",
+          "sic": [
+            "3569"
+          ],
+          "state": "Baden-Wurttemberg",
+          "sub_industry": "Automation Machinery Manufacturing",
+          "technologies": [
+            "SAP",
+            "Siemens TIA Portal",
+            "Azure",
+            "Salesforce",
+            "HubSpot"
+          ],
+          "total_funding": 85000000,
+          "website": "https://example-41.de"
+        },
+        "unavailable_reason": null
+      },
+      {
+        "added_at": "2026-12-01T19:19:42.565215Z",
+        "added_by": "user:2",
+        "available": true,
+        "category": "company",
+        "id": "example-40.de",
+        "record": {
+          "account_name": "Example Industrial Automation GmbH 40",
+          "city": "Stuttgart",
+          "country": "Germany",
+          "description": "Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. ",
+          "domain": "example-40.de",
+          "employee_by_department": {
+            "Engineering": 410,
+            "Operations": 300,
+            "Sales": 120
+          },
+          "employee_count": 1240,
+          "employee_range": "1001-5000",
+          "founded_year": 1987,
+          "funding_stage": "Private Equity",
+          "global_presence": [
+            "DEU",
+            "AUT",
+            "CHE",
+            "CHN",
+            "USA"
+          ],
+          "hiring_count": 37,
+          "id": "d1_HbOMej7NbMd822reZ54UsP5INHC9yL6BXrCCEzM",
+          "industry": "Industrial Machinery & Equipment",
+          "investors": [
+            "Example Capital",
+            "Industrie Fonds"
+          ],
+          "is_subsidiary": false,
+          "keywords": [
+            "automation",
+            "plc",
+            "robotics",
+            "motion control",
+            "mes",
+            "scada"
+          ],
+          "last_funding_amount": 40000000,
+          "last_funding_date": "2024-05-14",
+          "linkedin_followers": 48210,
+          "linkedin_url": "https://www.linkedin.com/company/example-40",
+          "listing_status": "private",
+          "naics": [
+            "333249"
+          ],
+          "other_industries": [
+            "Robotics",
+            "Electrical Equipment",
+            "Software"
+          ],
+          "phone": "+49 711 000000",
+          "primary_industry": "Manufacturing",
+          "region": "Europe",
+          "revenue": 250000040,
+          "revenue_range": "$100M-$500M",
+          "sic": [
+            "3569"
+          ],
+          "state": "Baden-Wurttemberg",
+          "sub_industry": "Automation Machinery Manufacturing",
+          "technologies": [
+            "SAP",
+            "Siemens TIA Portal",
+            "Azure",
+            "Salesforce",
+            "HubSpot"
+          ],
+          "total_funding": 85000000,
+          "website": "https://example-40.de"
+        },
+        "unavailable_reason": null
+      },
+      {
+        "added_at": "2026-12-01T19:19:42.565215Z",
+        "added_by": "user:2",
+        "available": true,
+        "category": "company",
+        "id": "example-39.de",
+        "record": {
+          "account_name": "Example Industrial Automation GmbH 39",
+          "city": "Stuttgart",
+          "country": "Germany",
+          "description": "Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. ",
+          "domain": "example-39.de",
+          "employee_by_department": {
+            "Engineering": 410,
+            "Operations": 300,
+            "Sales": 120
+          },
+          "employee_count": 1239,
+          "employee_range": "1001-5000",
+          "founded_year": 1987,
+          "funding_stage": "Private Equity",
+          "global_presence": [
+            "DEU",
+            "AUT",
+            "CHE",
+            "CHN",
+            "USA"
+          ],
+          "hiring_count": 37,
+          "id": "d1_YBcUCRkgDV07u4sjaGKt7aPfYOw0TmN4hQ07pJQ",
+          "industry": "Industrial Machinery & Equipment",
+          "investors": [
+            "Example Capital",
+            "Industrie Fonds"
+          ],
+          "is_subsidiary": false,
+          "keywords": [
+            "automation",
+            "plc",
+            "robotics",
+            "motion control",
+            "mes",
+            "scada"
+          ],
+          "last_funding_amount": 40000000,
+          "last_funding_date": "2024-05-14",
+          "linkedin_followers": 48210,
+          "linkedin_url": "https://www.linkedin.com/company/example-39",
+          "listing_status": "private",
+          "naics": [
+            "333249"
+          ],
+          "other_industries": [
+            "Robotics",
+            "Electrical Equipment",
+            "Software"
+          ],
+          "phone": "+49 711 000000",
+          "primary_industry": "Manufacturing",
+          "region": "Europe",
+          "revenue": 250000039,
+          "revenue_range": "$100M-$500M",
+          "sic": [
+            "3569"
+          ],
+          "state": "Baden-Wurttemberg",
+          "sub_industry": "Automation Machinery Manufacturing",
+          "technologies": [
+            "SAP",
+            "Siemens TIA Portal",
+            "Azure",
+            "Salesforce",
+            "HubSpot"
+          ],
+          "total_funding": 85000000,
+          "website": "https://example-39.de"
+        },
+        "unavailable_reason": null
+      },
+      {
+        "added_at": "2026-12-01T19:19:42.565215Z",
+        "added_by": "user:2",
+        "available": true,
+        "category": "company",
+        "id": "example-38.de",
+        "record": {
+          "account_name": "Example Industrial Automation GmbH 38",
+          "city": "Stuttgart",
+          "country": "Germany",
+          "description": "Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. ",
+          "domain": "example-38.de",
+          "employee_by_department": {
+            "Engineering": 410,
+            "Operations": 300,
+            "Sales": 120
+          },
+          "employee_count": 1238,
+          "employee_range": "1001-5000",
+          "founded_year": 1987,
+          "funding_stage": "Private Equity",
+          "global_presence": [
+            "DEU",
+            "AUT",
+            "CHE",
+            "CHN",
+            "USA"
+          ],
+          "hiring_count": 37,
+          "id": "d1_mV5Y1TTgLhUfJdL2i8QHJJKJh2FEgBk9zS7rMTo",
+          "industry": "Industrial Machinery & Equipment",
+          "investors": [
+            "Example Capital",
+            "Industrie Fonds"
+          ],
+          "is_subsidiary": false,
+          "keywords": [
+            "automation",
+            "plc",
+            "robotics",
+            "motion control",
+            "mes",
+            "scada"
+          ],
+          "last_funding_amount": 40000000,
+          "last_funding_date": "2024-05-14",
+          "linkedin_followers": 48210,
+          "linkedin_url": "https://www.linkedin.com/company/example-38",
+          "listing_status": "private",
+          "naics": [
+            "333249"
+          ],
+          "other_industries": [
+            "Robotics",
+            "Electrical Equipment",
+            "Software"
+          ],
+          "phone": "+49 711 000000",
+          "primary_industry": "Manufacturing",
+          "region": "Europe",
+          "revenue": 250000038,
+          "revenue_range": "$100M-$500M",
+          "sic": [
+            "3569"
+          ],
+          "state": "Baden-Wurttemberg",
+          "sub_industry": "Automation Machinery Manufacturing",
+          "technologies": [
+            "SAP",
+            "Siemens TIA Portal",
+            "Azure",
+            "Salesforce",
+            "HubSpot"
+          ],
+          "total_funding": 85000000,
+          "website": "https://example-38.de"
+        },
+        "unavailable_reason": null
+      },
+      {
+        "added_at": "2026-12-01T19:19:42.565215Z",
+        "added_by": "user:2",
+        "available": true,
+        "category": "company",
+        "id": "example-37.de",
+        "record": {
+          "account_name": "Example Industrial Automation GmbH 37",
+          "city": "Stuttgart",
+          "country": "Germany",
+          "description": "Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. ",
+          "domain": "example-37.de",
+          "employee_by_department": {
+            "Engineering": 410,
+            "Operations": 300,
+            "Sales": 120
+          },
+          "employee_count": 1237,
+          "employee_range": "1001-5000",
+          "founded_year": 1987,
+          "funding_stage": "Private Equity",
+          "global_presence": [
+            "DEU",
+            "AUT",
+            "CHE",
+            "CHN",
+            "USA"
+          ],
+          "hiring_count": 37,
+          "id": "d1_16xLhg9-S7WPlAg4DUzuMSvVZl64S3Jl1ZQAdIQ",
+          "industry": "Industrial Machinery & Equipment",
+          "investors": [
+            "Example Capital",
+            "Industrie Fonds"
+          ],
+          "is_subsidiary": false,
+          "keywords": [
+            "automation",
+            "plc",
+            "robotics",
+            "motion control",
+            "mes",
+            "scada"
+          ],
+          "last_funding_amount": 40000000,
+          "last_funding_date": "2024-05-14",
+          "linkedin_followers": 48210,
+          "linkedin_url": "https://www.linkedin.com/company/example-37",
+          "listing_status": "private",
+          "naics": [
+            "333249"
+          ],
+          "other_industries": [
+            "Robotics",
+            "Electrical Equipment",
+            "Software"
+          ],
+          "phone": "+49 711 000000",
+          "primary_industry": "Manufacturing",
+          "region": "Europe",
+          "revenue": 250000037,
+          "revenue_range": "$100M-$500M",
+          "sic": [
+            "3569"
+          ],
+          "state": "Baden-Wurttemberg",
+          "sub_industry": "Automation Machinery Manufacturing",
+          "technologies": [
+            "SAP",
+            "Siemens TIA Portal",
+            "Azure",
+            "Salesforce",
+            "HubSpot"
+          ],
+          "total_funding": 85000000,
+          "website": "https://example-37.de"
+        },
+        "unavailable_reason": null
+      },
+      {
+        "added_at": "2026-12-01T19:19:42.565215Z",
+        "added_by": "user:2",
+        "available": true,
+        "category": "company",
+        "id": "example-36.de",
+        "record": {
+          "account_name": "Example Industrial Automation GmbH 36",
+          "city": "Stuttgart",
+          "country": "Germany",
+          "description": "Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. ",
+          "domain": "example-36.de",
+          "employee_by_department": {
+            "Engineering": 410,
+            "Operations": 300,
+            "Sales": 120
+          },
+          "employee_count": 1236,
+          "employee_range": "1001-5000",
+          "founded_year": 1987,
+          "funding_stage": "Private Equity",
+          "global_presence": [
+            "DEU",
+            "AUT",
+            "CHE",
+            "CHN",
+            "USA"
+          ],
+          "hiring_count": 37,
+          "id": "d1_TOYx5auz2e6vom2fod_akIEL4snpoRDzoLed-88",
+          "industry": "Industrial Machinery & Equipment",
+          "investors": [
+            "Example Capital",
+            "Industrie Fonds"
+          ],
+          "is_subsidiary": false,
+          "keywords": [
+            "automation",
+            "plc",
+            "robotics",
+            "motion control",
+            "mes",
+            "scada"
+          ],
+          "last_funding_amount": 40000000,
+          "last_funding_date": "2024-05-14",
+          "linkedin_followers": 48210,
+          "linkedin_url": "https://www.linkedin.com/company/example-36",
+          "listing_status": "private",
+          "naics": [
+            "333249"
+          ],
+          "other_industries": [
+            "Robotics",
+            "Electrical Equipment",
+            "Software"
+          ],
+          "phone": "+49 711 000000",
+          "primary_industry": "Manufacturing",
+          "region": "Europe",
+          "revenue": 250000036,
+          "revenue_range": "$100M-$500M",
+          "sic": [
+            "3569"
+          ],
+          "state": "Baden-Wurttemberg",
+          "sub_industry": "Automation Machinery Manufacturing",
+          "technologies": [
+            "SAP",
+            "Siemens TIA Portal",
+            "Azure",
+            "Salesforce",
+            "HubSpot"
+          ],
+          "total_funding": 85000000,
+          "website": "https://example-36.de"
+        },
+        "unavailable_reason": null
+      },
+      {
+        "added_at": "2026-12-01T19:19:42.565215Z",
+        "added_by": "user:2",
+        "available": true,
+        "category": "company",
+        "id": "example-35.de",
+        "record": {
+          "account_name": "Example Industrial Automation GmbH 35",
+          "city": "Stuttgart",
+          "country": "Germany",
+          "description": "Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. ",
+          "domain": "example-35.de",
+          "employee_by_department": {
+            "Engineering": 410,
+            "Operations": 300,
+            "Sales": 120
+          },
+          "employee_count": 1235,
+          "employee_range": "1001-5000",
+          "founded_year": 1987,
+          "funding_stage": "Private Equity",
+          "global_presence": [
+            "DEU",
+            "AUT",
+            "CHE",
+            "CHN",
+            "USA"
+          ],
+          "hiring_count": 37,
+          "id": "d1_WyaSctbmdCoUkc0cUo9DZ8fKUAyYCMpzyd_1OiU",
+          "industry": "Industrial Machinery & Equipment",
+          "investors": [
+            "Example Capital",
+            "Industrie Fonds"
+          ],
+          "is_subsidiary": false,
+          "keywords": [
+            "automation",
+            "plc",
+            "robotics",
+            "motion control",
+            "mes",
+            "scada"
+          ],
+          "last_funding_amount": 40000000,
+          "last_funding_date": "2024-05-14",
+          "linkedin_followers": 48210,
+          "linkedin_url": "https://www.linkedin.com/company/example-35",
+          "listing_status": "private",
+          "naics": [
+            "333249"
+          ],
+          "other_industries": [
+            "Robotics",
+            "Electrical Equipment",
+            "Software"
+          ],
+          "phone": "+49 711 000000",
+          "primary_industry": "Manufacturing",
+          "region": "Europe",
+          "revenue": 250000035,
+          "revenue_range": "$100M-$500M",
+          "sic": [
+            "3569"
+          ],
+          "state": "Baden-Wurttemberg",
+          "sub_industry": "Automation Machinery Manufacturing",
+          "technologies": [
+            "SAP",
+            "Siemens TIA Portal",
+            "Azure",
+            "Salesforce",
+            "HubSpot"
+          ],
+          "total_funding": 85000000,
+          "website": "https://example-35.de"
+        },
+        "unavailable_reason": null
+      },
+      {
+        "added_at": "2026-12-01T19:19:42.565215Z",
+        "added_by": "user:2",
+        "available": true,
+        "category": "company",
+        "id": "example-34.de",
+        "record": {
+          "account_name": "Example Industrial Automation GmbH 34",
+          "city": "Stuttgart",
+          "country": "Germany",
+          "description": "Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. ",
+          "domain": "example-34.de",
+          "employee_by_department": {
+            "Engineering": 410,
+            "Operations": 300,
+            "Sales": 120
+          },
+          "employee_count": 1234,
+          "employee_range": "1001-5000",
+          "founded_year": 1987,
+          "funding_stage": "Private Equity",
+          "global_presence": [
+            "DEU",
+            "AUT",
+            "CHE",
+            "CHN",
+            "USA"
+          ],
+          "hiring_count": 37,
+          "id": "d1_tZRk2_-FowsCrGDMilxeQY9z_QHptQpLN2ZOXFA",
+          "industry": "Industrial Machinery & Equipment",
+          "investors": [
+            "Example Capital",
+            "Industrie Fonds"
+          ],
+          "is_subsidiary": false,
+          "keywords": [
+            "automation",
+            "plc",
+            "robotics",
+            "motion control",
+            "mes",
+            "scada"
+          ],
+          "last_funding_amount": 40000000,
+          "last_funding_date": "2024-05-14",
+          "linkedin_followers": 48210,
+          "linkedin_url": "https://www.linkedin.com/company/example-34",
+          "listing_status": "private",
+          "naics": [
+            "333249"
+          ],
+          "other_industries": [
+            "Robotics",
+            "Electrical Equipment",
+            "Software"
+          ],
+          "phone": "+49 711 000000",
+          "primary_industry": "Manufacturing",
+          "region": "Europe",
+          "revenue": 250000034,
+          "revenue_range": "$100M-$500M",
+          "sic": [
+            "3569"
+          ],
+          "state": "Baden-Wurttemberg",
+          "sub_industry": "Automation Machinery Manufacturing",
+          "technologies": [
+            "SAP",
+            "Siemens TIA Portal",
+            "Azure",
+            "Salesforce",
+            "HubSpot"
+          ],
+          "total_funding": 85000000,
+          "website": "https://example-34.de"
+        },
+        "unavailable_reason": null
+      },
+      {
+        "added_at": "2026-12-01T19:19:42.565215Z",
+        "added_by": "user:2",
+        "available": true,
+        "category": "company",
+        "id": "example-33.de",
+        "record": {
+          "account_name": "Example Industrial Automation GmbH 33",
+          "city": "Stuttgart",
+          "country": "Germany",
+          "description": "Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. ",
+          "domain": "example-33.de",
+          "employee_by_department": {
+            "Engineering": 410,
+            "Operations": 300,
+            "Sales": 120
+          },
+          "employee_count": 1233,
+          "employee_range": "1001-5000",
+          "founded_year": 1987,
+          "funding_stage": "Private Equity",
+          "global_presence": [
+            "DEU",
+            "AUT",
+            "CHE",
+            "CHN",
+            "USA"
+          ],
+          "hiring_count": 37,
+          "id": "d1_AueGeNXR-WXLhjPHYCwtbQ5kNLRFstK7geeTE24",
+          "industry": "Industrial Machinery & Equipment",
+          "investors": [
+            "Example Capital",
+            "Industrie Fonds"
+          ],
+          "is_subsidiary": false,
+          "keywords": [
+            "automation",
+            "plc",
+            "robotics",
+            "motion control",
+            "mes",
+            "scada"
+          ],
+          "last_funding_amount": 40000000,
+          "last_funding_date": "2024-05-14",
+          "linkedin_followers": 48210,
+          "linkedin_url": "https://www.linkedin.com/company/example-33",
+          "listing_status": "private",
+          "naics": [
+            "333249"
+          ],
+          "other_industries": [
+            "Robotics",
+            "Electrical Equipment",
+            "Software"
+          ],
+          "phone": "+49 711 000000",
+          "primary_industry": "Manufacturing",
+          "region": "Europe",
+          "revenue": 250000033,
+          "revenue_range": "$100M-$500M",
+          "sic": [
+            "3569"
+          ],
+          "state": "Baden-Wurttemberg",
+          "sub_industry": "Automation Machinery Manufacturing",
+          "technologies": [
+            "SAP",
+            "Siemens TIA Portal",
+            "Azure",
+            "Salesforce",
+            "HubSpot"
+          ],
+          "total_funding": 85000000,
+          "website": "https://example-33.de"
+        },
+        "unavailable_reason": null
+      },
+      {
+        "added_at": "2026-12-01T19:19:42.565215Z",
+        "added_by": "user:2",
+        "available": true,
+        "category": "company",
+        "id": "example-32.de",
+        "record": {
+          "account_name": "Example Industrial Automation GmbH 32",
+          "city": "Stuttgart",
+          "country": "Germany",
+          "description": "Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. ",
+          "domain": "example-32.de",
+          "employee_by_department": {
+            "Engineering": 410,
+            "Operations": 300,
+            "Sales": 120
+          },
+          "employee_count": 1232,
+          "employee_range": "1001-5000",
+          "founded_year": 1987,
+          "funding_stage": "Private Equity",
+          "global_presence": [
+            "DEU",
+            "AUT",
+            "CHE",
+            "CHN",
+            "USA"
+          ],
+          "hiring_count": 37,
+          "id": "d1_RY4d57BwX3q4z683DRyD45KrxG7NAWx4VzKJ2aE",
+          "industry": "Industrial Machinery & Equipment",
+          "investors": [
+            "Example Capital",
+            "Industrie Fonds"
+          ],
+          "is_subsidiary": false,
+          "keywords": [
+            "automation",
+            "plc",
+            "robotics",
+            "motion control",
+            "mes",
+            "scada"
+          ],
+          "last_funding_amount": 40000000,
+          "last_funding_date": "2024-05-14",
+          "linkedin_followers": 48210,
+          "linkedin_url": "https://www.linkedin.com/company/example-32",
+          "listing_status": "private",
+          "naics": [
+            "333249"
+          ],
+          "other_industries": [
+            "Robotics",
+            "Electrical Equipment",
+            "Software"
+          ],
+          "phone": "+49 711 000000",
+          "primary_industry": "Manufacturing",
+          "region": "Europe",
+          "revenue": 250000032,
+          "revenue_range": "$100M-$500M",
+          "sic": [
+            "3569"
+          ],
+          "state": "Baden-Wurttemberg",
+          "sub_industry": "Automation Machinery Manufacturing",
+          "technologies": [
+            "SAP",
+            "Siemens TIA Portal",
+            "Azure",
+            "Salesforce",
+            "HubSpot"
+          ],
+          "total_funding": 85000000,
+          "website": "https://example-32.de"
+        },
+        "unavailable_reason": null
+      },
+      {
+        "added_at": "2026-12-01T19:19:42.565215Z",
+        "added_by": "user:2",
+        "available": true,
+        "category": "company",
+        "id": "example-31.de",
+        "record": {
+          "account_name": "Example Industrial Automation GmbH 31",
+          "city": "Stuttgart",
+          "country": "Germany",
+          "description": "Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. ",
+          "domain": "example-31.de",
+          "employee_by_department": {
+            "Engineering": 410,
+            "Operations": 300,
+            "Sales": 120
+          },
+          "employee_count": 1231,
+          "employee_range": "1001-5000",
+          "founded_year": 1987,
+          "funding_stage": "Private Equity",
+          "global_presence": [
+            "DEU",
+            "AUT",
+            "CHE",
+            "CHN",
+            "USA"
+          ],
+          "hiring_count": 37,
+          "id": "d1_VBloQoK9WZs4YM0lVkWxdYUDhSGL9BySe7JWS7A",
+          "industry": "Industrial Machinery & Equipment",
+          "investors": [
+            "Example Capital",
+            "Industrie Fonds"
+          ],
+          "is_subsidiary": false,
+          "keywords": [
+            "automation",
+            "plc",
+            "robotics",
+            "motion control",
+            "mes",
+            "scada"
+          ],
+          "last_funding_amount": 40000000,
+          "last_funding_date": "2024-05-14",
+          "linkedin_followers": 48210,
+          "linkedin_url": "https://www.linkedin.com/company/example-31",
+          "listing_status": "private",
+          "naics": [
+            "333249"
+          ],
+          "other_industries": [
+            "Robotics",
+            "Electrical Equipment",
+            "Software"
+          ],
+          "phone": "+49 711 000000",
+          "primary_industry": "Manufacturing",
+          "region": "Europe",
+          "revenue": 250000031,
+          "revenue_range": "$100M-$500M",
+          "sic": [
+            "3569"
+          ],
+          "state": "Baden-Wurttemberg",
+          "sub_industry": "Automation Machinery Manufacturing",
+          "technologies": [
+            "SAP",
+            "Siemens TIA Portal",
+            "Azure",
+            "Salesforce",
+            "HubSpot"
+          ],
+          "total_funding": 85000000,
+          "website": "https://example-31.de"
+        },
+        "unavailable_reason": null
+      },
+      {
+        "added_at": "2026-12-01T19:19:42.565215Z",
+        "added_by": "user:2",
+        "available": true,
+        "category": "company",
+        "id": "example-30.de",
+        "record": {
+          "account_name": "Example Industrial Automation GmbH 30",
+          "city": "Stuttgart",
+          "country": "Germany",
+          "description": "Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. ",
+          "domain": "example-30.de",
+          "employee_by_department": {
+            "Engineering": 410,
+            "Operations": 300,
+            "Sales": 120
+          },
+          "employee_count": 1230,
+          "employee_range": "1001-5000",
+          "founded_year": 1987,
+          "funding_stage": "Private Equity",
+          "global_presence": [
+            "DEU",
+            "AUT",
+            "CHE",
+            "CHN",
+            "USA"
+          ],
+          "hiring_count": 37,
+          "id": "d1_tzedB943P9V8AueeFboQcVMmRV7LWredYSrcwhs",
+          "industry": "Industrial Machinery & Equipment",
+          "investors": [
+            "Example Capital",
+            "Industrie Fonds"
+          ],
+          "is_subsidiary": false,
+          "keywords": [
+            "automation",
+            "plc",
+            "robotics",
+            "motion control",
+            "mes",
+            "scada"
+          ],
+          "last_funding_amount": 40000000,
+          "last_funding_date": "2024-05-14",
+          "linkedin_followers": 48210,
+          "linkedin_url": "https://www.linkedin.com/company/example-30",
+          "listing_status": "private",
+          "naics": [
+            "333249"
+          ],
+          "other_industries": [
+            "Robotics",
+            "Electrical Equipment",
+            "Software"
+          ],
+          "phone": "+49 711 000000",
+          "primary_industry": "Manufacturing",
+          "region": "Europe",
+          "revenue": 250000030,
+          "revenue_range": "$100M-$500M",
+          "sic": [
+            "3569"
+          ],
+          "state": "Baden-Wurttemberg",
+          "sub_industry": "Automation Machinery Manufacturing",
+          "technologies": [
+            "SAP",
+            "Siemens TIA Portal",
+            "Azure",
+            "Salesforce",
+            "HubSpot"
+          ],
+          "total_funding": 85000000,
+          "website": "https://example-30.de"
+        },
+        "unavailable_reason": null
+      },
+      {
+        "added_at": "2026-12-01T19:19:42.565215Z",
+        "added_by": "user:2",
+        "available": true,
+        "category": "company",
+        "id": "example-29.de",
+        "record": {
+          "account_name": "Example Industrial Automation GmbH 29",
+          "city": "Stuttgart",
+          "country": "Germany",
+          "description": "Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. ",
+          "domain": "example-29.de",
+          "employee_by_department": {
+            "Engineering": 410,
+            "Operations": 300,
+            "Sales": 120
+          },
+          "employee_count": 1229,
+          "employee_range": "1001-5000",
+          "founded_year": 1987,
+          "funding_stage": "Private Equity",
+          "global_presence": [
+            "DEU",
+            "AUT",
+            "CHE",
+            "CHN",
+            "USA"
+          ],
+          "hiring_count": 37,
+          "id": "d1_qDj4QOxzq3o4y9wpl1pYehZ08_Ww_AEE5J4zKDs",
+          "industry": "Industrial Machinery & Equipment",
+          "investors": [
+            "Example Capital",
+            "Industrie Fonds"
+          ],
+          "is_subsidiary": false,
+          "keywords": [
+            "automation",
+            "plc",
+            "robotics",
+            "motion control",
+            "mes",
+            "scada"
+          ],
+          "last_funding_amount": 40000000,
+          "last_funding_date": "2024-05-14",
+          "linkedin_followers": 48210,
+          "linkedin_url": "https://www.linkedin.com/company/example-29",
+          "listing_status": "private",
+          "naics": [
+            "333249"
+          ],
+          "other_industries": [
+            "Robotics",
+            "Electrical Equipment",
+            "Software"
+          ],
+          "phone": "+49 711 000000",
+          "primary_industry": "Manufacturing",
+          "region": "Europe",
+          "revenue": 250000029,
+          "revenue_range": "$100M-$500M",
+          "sic": [
+            "3569"
+          ],
+          "state": "Baden-Wurttemberg",
+          "sub_industry": "Automation Machinery Manufacturing",
+          "technologies": [
+            "SAP",
+            "Siemens TIA Portal",
+            "Azure",
+            "Salesforce",
+            "HubSpot"
+          ],
+          "total_funding": 85000000,
+          "website": "https://example-29.de"
+        },
+        "unavailable_reason": null
+      },
+      {
+        "added_at": "2026-12-01T19:19:42.565215Z",
+        "added_by": "user:2",
+        "available": true,
+        "category": "company",
+        "id": "example-28.de",
+        "record": {
+          "account_name": "Example Industrial Automation GmbH 28",
+          "city": "Stuttgart",
+          "country": "Germany",
+          "description": "Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. ",
+          "domain": "example-28.de",
+          "employee_by_department": {
+            "Engineering": 410,
+            "Operations": 300,
+            "Sales": 120
+          },
+          "employee_count": 1228,
+          "employee_range": "1001-5000",
+          "founded_year": 1987,
+          "funding_stage": "Private Equity",
+          "global_presence": [
+            "DEU",
+            "AUT",
+            "CHE",
+            "CHN",
+            "USA"
+          ],
+          "hiring_count": 37,
+          "id": "d1_AUtiJAN3PJu_Yw3m6i8vAJATZoRqdYSTjokw10E",
+          "industry": "Industrial Machinery & Equipment",
+          "investors": [
+            "Example Capital",
+            "Industrie Fonds"
+          ],
+          "is_subsidiary": false,
+          "keywords": [
+            "automation",
+            "plc",
+            "robotics",
+            "motion control",
+            "mes",
+            "scada"
+          ],
+          "last_funding_amount": 40000000,
+          "last_funding_date": "2024-05-14",
+          "linkedin_followers": 48210,
+          "linkedin_url": "https://www.linkedin.com/company/example-28",
+          "listing_status": "private",
+          "naics": [
+            "333249"
+          ],
+          "other_industries": [
+            "Robotics",
+            "Electrical Equipment",
+            "Software"
+          ],
+          "phone": "+49 711 000000",
+          "primary_industry": "Manufacturing",
+          "region": "Europe",
+          "revenue": 250000028,
+          "revenue_range": "$100M-$500M",
+          "sic": [
+            "3569"
+          ],
+          "state": "Baden-Wurttemberg",
+          "sub_industry": "Automation Machinery Manufacturing",
+          "technologies": [
+            "SAP",
+            "Siemens TIA Portal",
+            "Azure",
+            "Salesforce",
+            "HubSpot"
+          ],
+          "total_funding": 85000000,
+          "website": "https://example-28.de"
+        },
+        "unavailable_reason": null
+      },
+      {
+        "added_at": "2026-12-01T19:19:42.565215Z",
+        "added_by": "user:2",
+        "available": true,
+        "category": "company",
+        "id": "example-27.de",
+        "record": {
+          "account_name": "Example Industrial Automation GmbH 27",
+          "city": "Stuttgart",
+          "country": "Germany",
+          "description": "Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. ",
+          "domain": "example-27.de",
+          "employee_by_department": {
+            "Engineering": 410,
+            "Operations": 300,
+            "Sales": 120
+          },
+          "employee_count": 1227,
+          "employee_range": "1001-5000",
+          "founded_year": 1987,
+          "funding_stage": "Private Equity",
+          "global_presence": [
+            "DEU",
+            "AUT",
+            "CHE",
+            "CHN",
+            "USA"
+          ],
+          "hiring_count": 37,
+          "id": "d1_tJTgLCTPHmtWkarRDyCK-K8yHvMYY1hV2o72cR0",
+          "industry": "Industrial Machinery & Equipment",
+          "investors": [
+            "Example Capital",
+            "Industrie Fonds"
+          ],
+          "is_subsidiary": false,
+          "keywords": [
+            "automation",
+            "plc",
+            "robotics",
+            "motion control",
+            "mes",
+            "scada"
+          ],
+          "last_funding_amount": 40000000,
+          "last_funding_date": "2024-05-14",
+          "linkedin_followers": 48210,
+          "linkedin_url": "https://www.linkedin.com/company/example-27",
+          "listing_status": "private",
+          "naics": [
+            "333249"
+          ],
+          "other_industries": [
+            "Robotics",
+            "Electrical Equipment",
+            "Software"
+          ],
+          "phone": "+49 711 000000",
+          "primary_industry": "Manufacturing",
+          "region": "Europe",
+          "revenue": 250000027,
+          "revenue_range": "$100M-$500M",
+          "sic": [
+            "3569"
+          ],
+          "state": "Baden-Wurttemberg",
+          "sub_industry": "Automation Machinery Manufacturing",
+          "technologies": [
+            "SAP",
+            "Siemens TIA Portal",
+            "Azure",
+            "Salesforce",
+            "HubSpot"
+          ],
+          "total_funding": 85000000,
+          "website": "https://example-27.de"
+        },
+        "unavailable_reason": null
+      },
+      {
+        "added_at": "2026-12-01T19:19:42.565215Z",
+        "added_by": "user:2",
+        "available": true,
+        "category": "company",
+        "id": "example-26.de",
+        "record": {
+          "account_name": "Example Industrial Automation GmbH 26",
+          "city": "Stuttgart",
+          "country": "Germany",
+          "description": "Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. ",
+          "domain": "example-26.de",
+          "employee_by_department": {
+            "Engineering": 410,
+            "Operations": 300,
+            "Sales": 120
+          },
+          "employee_count": 1226,
+          "employee_range": "1001-5000",
+          "founded_year": 1987,
+          "funding_stage": "Private Equity",
+          "global_presence": [
+            "DEU",
+            "AUT",
+            "CHE",
+            "CHN",
+            "USA"
+          ],
+          "hiring_count": 37,
+          "id": "d1_U4IGoSDknJgh-EcA71qm3qqJCI3Xqtn8Ruqy1DA",
+          "industry": "Industrial Machinery & Equipment",
+          "investors": [
+            "Example Capital",
+            "Industrie Fonds"
+          ],
+          "is_subsidiary": false,
+          "keywords": [
+            "automation",
+            "plc",
+            "robotics",
+            "motion control",
+            "mes",
+            "scada"
+          ],
+          "last_funding_amount": 40000000,
+          "last_funding_date": "2024-05-14",
+          "linkedin_followers": 48210,
+          "linkedin_url": "https://www.linkedin.com/company/example-26",
+          "listing_status": "private",
+          "naics": [
+            "333249"
+          ],
+          "other_industries": [
+            "Robotics",
+            "Electrical Equipment",
+            "Software"
+          ],
+          "phone": "+49 711 000000",
+          "primary_industry": "Manufacturing",
+          "region": "Europe",
+          "revenue": 250000026,
+          "revenue_range": "$100M-$500M",
+          "sic": [
+            "3569"
+          ],
+          "state": "Baden-Wurttemberg",
+          "sub_industry": "Automation Machinery Manufacturing",
+          "technologies": [
+            "SAP",
+            "Siemens TIA Portal",
+            "Azure",
+            "Salesforce",
+            "HubSpot"
+          ],
+          "total_funding": 85000000,
+          "website": "https://example-26.de"
+        },
+        "unavailable_reason": null
+      },
+      {
+        "added_at": "2026-12-01T19:19:42.565215Z",
+        "added_by": "user:2",
+        "available": true,
+        "category": "company",
+        "id": "example-25.de",
+        "record": {
+          "account_name": "Example Industrial Automation GmbH 25",
+          "city": "Stuttgart",
+          "country": "Germany",
+          "description": "Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. ",
+          "domain": "example-25.de",
+          "employee_by_department": {
+            "Engineering": 410,
+            "Operations": 300,
+            "Sales": 120
+          },
+          "employee_count": 1225,
+          "employee_range": "1001-5000",
+          "founded_year": 1987,
+          "funding_stage": "Private Equity",
+          "global_presence": [
+            "DEU",
+            "AUT",
+            "CHE",
+            "CHN",
+            "USA"
+          ],
+          "hiring_count": 37,
+          "id": "d1_wRM-rdhQP7ooft2zWeYF5tZJQrfAZ9scpwjiXhU",
+          "industry": "Industrial Machinery & Equipment",
+          "investors": [
+            "Example Capital",
+            "Industrie Fonds"
+          ],
+          "is_subsidiary": false,
+          "keywords": [
+            "automation",
+            "plc",
+            "robotics",
+            "motion control",
+            "mes",
+            "scada"
+          ],
+          "last_funding_amount": 40000000,
+          "last_funding_date": "2024-05-14",
+          "linkedin_followers": 48210,
+          "linkedin_url": "https://www.linkedin.com/company/example-25",
+          "listing_status": "private",
+          "naics": [
+            "333249"
+          ],
+          "other_industries": [
+            "Robotics",
+            "Electrical Equipment",
+            "Software"
+          ],
+          "phone": "+49 711 000000",
+          "primary_industry": "Manufacturing",
+          "region": "Europe",
+          "revenue": 250000025,
+          "revenue_range": "$100M-$500M",
+          "sic": [
+            "3569"
+          ],
+          "state": "Baden-Wurttemberg",
+          "sub_industry": "Automation Machinery Manufacturing",
+          "technologies": [
+            "SAP",
+            "Siemens TIA Portal",
+            "Azure",
+            "Salesforce",
+            "HubSpot"
+          ],
+          "total_funding": 85000000,
+          "website": "https://example-25.de"
+        },
+        "unavailable_reason": null
+      }
+    ],
+    "saved_list": {
+      "category": "company",
+      "created_at": "2026-12-01T19:19:42.528172Z",
+      "created_by": "user:2",
+      "id": "a0fd954f-5e24-401b-a62f-5bfd1ecbe361",
+      "item_count": 50,
+      "name": "E2E prospects f43fb62a (renamed)",
+      "updated_at": "2026-12-01T19:19:42.575160Z"
+    },
+    "total": 50
+  },
+  "headers": {
+    "content-type": "application/json",
+    "ratelimit-limit": "2000",
+    "ratelimit-remaining": "1999",
+    "ratelimit-reset": "18",
+    "x-request-id": "fd592bebd4c44f1b8e3e1495879660bc"
+  },
+  "operation": "lists_items",
+  "request": {
+    "body": null,
+    "method": "GET",
+    "path": "/v1/lists/a0fd954f-5e24-401b-a62f-5bfd1ecbe361/items",
+    "query": {}
+  },
+  "status": 200
+}

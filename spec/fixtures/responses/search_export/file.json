@@ -1,0 +1,30 @@
+{
+  "body": "entity_category,entity_id,account_name,domain,industry,sub_industry,employee_count,employee_range,founded_year,revenue,total_funding,funding_stage,linkedin_followers,country,linkedin_url,description\r\ncompany,example-1.de,Example Industrial Automation GmbH 1,example-1.de,Industrial Machinery & Equipment,Automation Machinery Manufacturing,1201,1001-5000,1987,250000001,85000000,Private Equity,48210,Germany,https://www.linkedin.com/company/example-1,\"Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. \"\r\n",
+  "headers": {
+    "content-type": "text/csv; charset=utf-8",
+    "ratelimit-limit": "2000",
+    "ratelimit-remaining": "1999",
+    "ratelimit-reset": "17",
+    "x-credits-charged": "0",
+    "x-export-field-tier": "free",
+    "x-export-row-count": "1",
+    "x-export-skipped": "0",
+    "x-request-id": "b2a7df2e235648a1ae75369b6f0768db"
+  },
+  "operation": "search_export",
+  "request": {
+    "body": {
+      "items": [
+        {
+          "category": "company",
+          "id": "example-1.de"
+        }
+      ],
+      "request_id": "560de55250e840e8b3d19ec14ba93b22"
+    },
+    "method": "POST",
+    "path": "/v1/search/export",
+    "query": {}
+  },
+  "status": 200
+}

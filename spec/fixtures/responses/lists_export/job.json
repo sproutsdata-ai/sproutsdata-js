@@ -1,0 +1,28 @@
+{
+  "body": {
+    "created_at": "2026-12-01T19:19:42.646258Z",
+    "error": null,
+    "expires_at": null,
+    "file_url": null,
+    "finished_at": null,
+    "job_id": "9ef62bcf-9e16-44e9-9f7e-b2adda9d3e9a",
+    "rows": null,
+    "skipped": null,
+    "status": "queued"
+  },
+  "headers": {
+    "content-type": "application/json",
+    "ratelimit-limit": "2000",
+    "ratelimit-remaining": "1998",
+    "ratelimit-reset": "18",
+    "x-request-id": "99dc5e0862464fb8bd20fb6343444242"
+  },
+  "operation": "lists_export",
+  "request": {
+    "body": {},
+    "method": "POST",
+    "path": "/v1/lists/a0fd954f-5e24-401b-a62f-5bfd1ecbe361/export",
+    "query": {}
+  },
+  "status": 202
+}

@@ -1,0 +1,29 @@
+{
+  "body": {
+    "code": "lists.name_taken",
+    "detail": "A list named 'e2e PROSPECTS f43fb62a' already exists.",
+    "instance": "/v1/lists",
+    "next_step": "Choose another name, or add to the list that has it.",
+    "request_id": "794d66ceb0a94c629922e944d339c5c3",
+    "status": 409,
+    "title": "List name already in use",
+    "type": "https://dashboard.sproutsdata.ai/errors/lists-name-taken"
+  },
+  "headers": {
+    "content-type": "application/problem+json",
+    "ratelimit-limit": "2000",
+    "ratelimit-remaining": "1998",
+    "ratelimit-reset": "18",
+    "x-request-id": "794d66ceb0a94c629922e944d339c5c3"
+  },
+  "operation": "lists_create",
+  "request": {
+    "body": {
+      "name": "e2e PROSPECTS f43fb62a"
+    },
+    "method": "POST",
+    "path": "/v1/lists",
+    "query": {}
+  },
+  "status": 409
+}

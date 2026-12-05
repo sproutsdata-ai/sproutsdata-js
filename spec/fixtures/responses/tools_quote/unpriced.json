@@ -1,0 +1,33 @@
+{
+  "body": {
+    "available": false,
+    "max_credits": 0.0,
+    "price": {
+      "basis": "per_call",
+      "charged": false,
+      "credits": 0.0,
+      "max_credits": 0.0,
+      "record_block": 10
+    },
+    "tool": "linkedin/company"
+  },
+  "headers": {
+    "content-type": "application/json",
+    "ratelimit-limit": "2000",
+    "ratelimit-remaining": "1998",
+    "ratelimit-reset": "43",
+    "x-request-id": "ad89873c4704482fae9f260413b8b9f3"
+  },
+  "operation": "tools_quote",
+  "request": {
+    "body": {
+      "input": {
+        "url": "https://www.linkedin.com/company/sprouts-ai"
+      }
+    },
+    "method": "POST",
+    "path": "/tools/v1/tools/linkedin/company/quote",
+    "query": {}
+  },
+  "status": 200
+}

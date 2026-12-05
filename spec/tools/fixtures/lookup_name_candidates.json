@@ -1,0 +1,166 @@
+{
+  "description": "A company lookup by name that matched four companies. A name is not a unique key: every candidate is shown, each `contains`, with `total` 4; none is picked.",
+  "tool": "sprouts_entity_lookup",
+  "options": {},
+  "arguments": {
+    "category": "company",
+    "ids": [
+      "Mercury"
+    ],
+    "by": "name"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "X-Request-Id": "req_0a9d3c5e81"
+    },
+    "body": {
+      "results": [
+        {
+          "id": "Mercury",
+          "query": "Mercury",
+          "matched_by": "name",
+          "category": "company",
+          "found": true,
+          "matches": [
+            {
+              "id": "mercury.com",
+              "account_name": "Mercury",
+              "domain": "mercury.com",
+              "industry": "Financial Services",
+              "employee_count": 1100,
+              "country": "United States",
+              "query": "Mercury",
+              "matched_by": "name",
+              "match": "contains"
+            },
+            {
+              "id": "mercuryinsurance.com",
+              "account_name": "Mercury Insurance",
+              "domain": "mercuryinsurance.com",
+              "industry": "Insurance",
+              "employee_count": 4300,
+              "country": "United States",
+              "query": "Mercury",
+              "matched_by": "name",
+              "match": "contains"
+            },
+            {
+              "id": "mercurysystems.com",
+              "account_name": "Mercury Systems",
+              "domain": "mercurysystems.com",
+              "industry": "Aerospace & Defense",
+              "employee_count": 2400,
+              "country": "United States",
+              "query": "Mercury",
+              "matched_by": "name",
+              "match": "contains"
+            },
+            {
+              "id": "mercury-marine.com",
+              "account_name": "Mercury Marine",
+              "domain": "mercury-marine.com",
+              "industry": "Manufacturing",
+              "employee_count": 6000,
+              "country": "United States",
+              "query": "Mercury",
+              "matched_by": "name",
+              "match": "contains"
+            }
+          ],
+          "total": 4,
+          "has_more": false
+        }
+      ],
+      "total": 1,
+      "total_is_estimate": false,
+      "has_more": false,
+      "next_cursor": null,
+      "resolved_search": null,
+      "suggestion": null,
+      "coverage": null,
+      "attribution": [
+        {
+          "source_corpus": "gtm_index",
+          "domain": null,
+          "as_of": "2026-09-28T00:00:00Z",
+          "url": null,
+          "quote": null
+        }
+      ],
+      "degradation": [],
+      "columns": null,
+      "meta": {
+        "as_of": "2026-10-01T09:12:44Z",
+        "credential": "api_key",
+        "credits_charged": null,
+        "environment": "live",
+        "request_id": "req_0a9d3c5e81"
+      }
+    }
+  },
+  "expected_request": {
+    "method": "POST",
+    "path": "/v1/entities/companies",
+    "body": {
+      "ids": [
+        "Mercury"
+      ],
+      "by": "name"
+    }
+  },
+  "expected_output": {
+    "caveats": [],
+    "has_more": false,
+    "next_cursor": null,
+    "request_id": "req_0a9d3c5e81",
+    "results": [
+      {
+        "found": true,
+        "has_more": false,
+        "matched_by": "name",
+        "matches": [
+          {
+            "account_name": "Mercury",
+            "country": "United States",
+            "domain": "mercury.com",
+            "employee_count": 1100,
+            "id": "mercury.com",
+            "industry": "Financial Services",
+            "match": "contains"
+          },
+          {
+            "account_name": "Mercury Insurance",
+            "country": "United States",
+            "domain": "mercuryinsurance.com",
+            "employee_count": 4300,
+            "id": "mercuryinsurance.com",
+            "industry": "Insurance",
+            "match": "contains"
+          },
+          {
+            "account_name": "Mercury Systems",
+            "country": "United States",
+            "domain": "mercurysystems.com",
+            "employee_count": 2400,
+            "id": "mercurysystems.com",
+            "industry": "Aerospace & Defense",
+            "match": "contains"
+          },
+          {
+            "account_name": "Mercury Marine",
+            "country": "United States",
+            "domain": "mercury-marine.com",
+            "employee_count": 6000,
+            "id": "mercury-marine.com",
+            "industry": "Manufacturing",
+            "match": "contains"
+          }
+        ],
+        "query": "Mercury",
+        "total": 4
+      }
+    ],
+    "total": 1
+  }
+}

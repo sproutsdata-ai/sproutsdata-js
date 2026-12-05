@@ -1,0 +1,17 @@
+{
+  "body": "",
+  "headers": {
+    "ratelimit-limit": "2000",
+    "ratelimit-remaining": "1999",
+    "ratelimit-reset": "17",
+    "x-request-id": "b40af83fc491448c82d9d0b276810713"
+  },
+  "operation": "lists_delete",
+  "request": {
+    "body": null,
+    "method": "DELETE",
+    "path": "/v1/lists/a0fd954f-5e24-401b-a62f-5bfd1ecbe361",
+    "query": {}
+  },
+  "status": 204
+}

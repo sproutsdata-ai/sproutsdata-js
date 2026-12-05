@@ -1,0 +1,26 @@
+{
+  "body": {
+    "code": "tools.run_not_found",
+    "detail": "No run with that id is visible to this credential.",
+    "instance": "/tools/v1/runs/run_00000000000000000000000000000000",
+    "request_id": "f7b1ca7d565541e38c9e6e5d709abc4a",
+    "status": 404,
+    "title": "Run not found",
+    "type": "https://dashboard.sproutsdata.ai/errors/tools-run-not-found"
+  },
+  "headers": {
+    "content-type": "application/problem+json",
+    "ratelimit-limit": "600",
+    "ratelimit-remaining": "598",
+    "ratelimit-reset": "38",
+    "x-request-id": "f7b1ca7d565541e38c9e6e5d709abc4a"
+  },
+  "operation": "tools_run",
+  "request": {
+    "body": null,
+    "method": "GET",
+    "path": "/tools/v1/runs/run_00000000000000000000000000000000",
+    "query": {}
+  },
+  "status": 404
+}

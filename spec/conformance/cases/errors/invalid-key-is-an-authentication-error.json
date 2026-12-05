@@ -1,0 +1,28 @@
+{
+  "name": "an_invalid_key_is_an_authentication_error",
+  "description": "An API key that was sent but is not valid (mistyped, revoked, rotated, expired) answers 401 auth.invalid_key. It is the same authentication error as auth.unauthorized, never retried, and keeps its request_id.",
+  "responses": [
+    {
+      "status": 401,
+      "headers": {
+        "X-Request-Id": "req_key"
+      },
+      "body": {
+        "type": "https://dashboard.sproutsdata.ai/errors/auth-invalid-key",
+        "title": "Invalid API key",
+        "status": 401,
+        "code": "auth.invalid_key",
+        "detail": "This API key is not valid: it may be mistyped, revoked or rotated. Check it on the dashboard's API keys page."
+      }
+    }
+  ],
+  "expect": {
+    "attempts": 1,
+    "error": {
+      "concept": "authentication",
+      "status": 401,
+      "code": "auth.invalid_key",
+      "request_id": "req_key"
+    }
+  }
+}

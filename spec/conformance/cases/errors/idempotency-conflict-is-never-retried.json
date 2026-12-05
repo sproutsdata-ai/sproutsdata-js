@@ -1,0 +1,28 @@
+{
+  "name": "an_idempotency_key_reused_for_another_request_is_a_conflict",
+  "description": "An Idempotency-Key used today for a different request answers 409 idempotency.conflict before any work. Sending it again cannot succeed, so it is raised at once as a conflict, never retried.",
+  "responses": [
+    {
+      "status": 409,
+      "headers": {
+        "X-Request-Id": "req_idem"
+      },
+      "body": {
+        "type": "https://dashboard.sproutsdata.ai/errors/idempotency-conflict",
+        "title": "Idempotency-Key already used for another request",
+        "status": 409,
+        "code": "idempotency.conflict",
+        "detail": "This Idempotency-Key was used today for another request."
+      }
+    }
+  ],
+  "expect": {
+    "attempts": 1,
+    "error": {
+      "concept": "conflict",
+      "status": 409,
+      "code": "idempotency.conflict",
+      "request_id": "req_idem"
+    }
+  }
+}

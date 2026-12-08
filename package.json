@@ -44,13 +44,13 @@
     "ajv": "8.20.0",
     "ajv-formats": "3.0.1",
     "dependency-cruiser": "^18.7.2",
-    "eslint": "^10.14.0",
+    "eslint": "^10.16.0",
     "miniflare": "^4.20260730.0",
     "publint": "^0.3.25",
     "size-limit": "^14.3.0",
     "tsup": "^9.0.0",
     "typescript": "~6.0.3",
-    "typescript-eslint": "^8.72.2",
+    "typescript-eslint": "^8.75.0",
     "vitest": "^5.1.0"
   }
 }

@@ -425,8 +425,8 @@ export const ERROR_CODES: Readonly<Record<ErrorCode, CodeInfo>> = {
    */
   "tools.idempotency_key_reused": { status: 409, concept: "conflict" },
   /**
-   * Sprouts staff viewing as a customer may read Tools runs but not start or
-   * delete them. An API key never receives it.
+   * SproutsData staff viewing as a customer may read Tools runs but not start
+   * or delete them. An API key never receives it.
    */
   "tools.impersonation_not_allowed": { status: 403, concept: "permission_denied" },
   /**

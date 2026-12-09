@@ -1,6 +1,6 @@
 # API contract changelog
 
-What changed in the Sprouts Data API contract that both SDKs are built against, newest
+What changed in the SproutsData API contract that both SDKs are built against, newest
 first. Each SDK's own changelog says what it did about it.
 
 The contract is the files in this directory: `openapi.json` (the published `/v1/*` API),
@@ -9,6 +9,29 @@ and how it pages), `error-codes.json`, `retry-policy.json`, `defaults.json`, the
 in `tools/` and the behavioural cases in `conformance/`.
 
 ---
+
+## 2026-12-09 — the company's name and links in the contract's own text
+
+- **public-text.json** (version 3): a `brand misspelling` pattern. Public text writes the
+  company's name as SproutsData, or Sprouts Inc. for the legal entity, and links to
+  `sproutsdata.ai`; the two support and security mailboxes keep their addresses. Both SDKs'
+  public-text checks read the pattern, so both refuse a misspelling from now on.
+- **tools/README.md**: the three tools have the SproutsData MCP server's input schemas and
+  result shape; the server serves them as `sproutsdata_search`,
+  `sproutsdata_similar_companies` and `sproutsdata_record_lookup`, and the SDKs keep the
+  `sprouts_` names.
+- **tools/fixtures/**: the two error fixtures' problem `type` URIs follow `docs_base`
+  (`https://dashboard.sproutsdata.ai/errors/`).
+- **tools-api.json**: the document's title says SproutsData.
+
+No operation, schema, code, message or tool changed.
+
+## 2026-12-08 — the last brand strings say SproutsData
+
+- **error-codes.json** (version 10): `tools.impersonation_not_allowed` says "SproutsData
+  staff". No code, status or retry changed.
+- **tools/messages.json** (version 11): `errors.connection_unsent` says "Could not reach the
+  SproutsData API". No key changed.
 
 ## 2026-12-05 — three wallets, a daily cap on free credits, whether a tool can run
 
@@ -281,7 +304,7 @@ in `tools/` and the behavioural cases in `conformance/`.
   routes. What is due is checked first: too few credits is a `402` and nothing is added,
   shown or exported. Card fields stay free.
 - **openapi.json**: `re_enrich` says which repeats are free: a value already found for the
-  same LinkedIn profile or Sprouts record. A row sent with only a name and company is
+  same LinkedIn profile or SproutsData record. A row sent with only a name and company is
   looked up, and charged, each time.
 - Not in the document, but part of the contract: reading saved lists and their exports
   needs the `dsp.lists.read` scope, and changing them `dsp.lists.write`. Keys made without

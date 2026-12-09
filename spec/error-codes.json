@@ -1,6 +1,6 @@
 {
   "$comment": "The error taxonomy every SDK maps: every code the API can send an API-key caller, at the version spec/openapi.json describes. Staff-only and internal codes (privacy.*) are left out. The Tools API's (tools.*, /tools/v1/*, in tools-api.json) are in; the codes a finished Tools run carries in its `error`, which are never an HTTP answer, are under `run_codes`. `concept` is the language-neutral name conformance cases use; each SDK maps it to an idiomatic class. `retry` is normative: an SDK that retries a code marked false is a bug. A code may be sent with a status other than its usual one (request.invalid on a 400): map by code, and by status only when the code is unknown.",
-  "version": 9,
+  "version": 10,
   "problem_media_type": "application/problem+json",
   "docs_base": "https://dashboard.sproutsdata.ai/errors/",
   "type_uri_rule": "docs_base + code with '.' and '_' replaced by '-'",
@@ -462,7 +462,7 @@
       "status": 403,
       "concept": "permission_denied",
       "retry": false,
-      "meaning": "Sprouts staff viewing as a customer may read Tools runs but not start or delete them. An API key never receives it."
+      "meaning": "SproutsData staff viewing as a customer may read Tools runs but not start or delete them. An API key never receives it."
     },
     {
       "code": "tools.input_invalid",

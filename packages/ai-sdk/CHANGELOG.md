@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.1 — 2026-12-09
+
+- Doc comments, the README and the package metadata write the company's name as
+  SproutsData (`description`, and a new `author`, `SproutsData`). The README says the
+  SproutsData MCP server shares the tools' input schemas and result shape and serves
+  them as `sproutsdata_search`, `sproutsdata_similar_companies` and
+  `sproutsdata_record_lookup`. Wording only. Requires `sproutsdata` 0.1 as before.
+
 ## 0.1.0 — 2026-12-05
 
 - The lookup tool shows every candidate a name matches, up to 10, each with how it
@@ -31,15 +39,15 @@
 
 ## 0.0.1 — 2026-10-14
 
-The first public release of `@sproutsdata.ai/ai-sdk`: the Sprouts tools for the
+The first public release of `@sproutsdata.ai/ai-sdk`: the SproutsData tools for the
 Vercel AI SDK. Until 1.0, a minor version may include breaking changes; each
 one will be listed here.
 
 ### Included
 
-- `sproutsDataTools()` returns the three Sprouts tools (`sprouts_search`,
+- `sproutsDataTools()` returns the three SproutsData tools (`sprouts_search`,
   `sprouts_similar`, `sprouts_entity_lookup`), with the same names, schemas and
-  results as the Sprouts MCP server and the SDK's `sproutsdata/tools`.
+  results as the SproutsData MCP server and the SDK's `sproutsdata/tools`.
 - `raiseSproutsDataErrors()`, a stop condition that makes a rejected key, a
   missing scope or an empty credit balance (401, 403, 402) reject
   `generateText` / `streamText`, instead of reaching the model as a tool error.

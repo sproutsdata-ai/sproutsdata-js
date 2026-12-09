@@ -270,7 +270,7 @@ export class InsufficientCreditsError extends APIError {
   }
 }
 
-/** 402 `credits.wallet_frozen`: Sprouts staff froze the wallet; contact support. */
+/** 402 `credits.wallet_frozen`: SproutsData staff froze the wallet; contact support. */
 export class WalletFrozenError extends InsufficientCreditsError {}
 
 /** 400 or 422: the request is invalid. `fieldErrors` says which field and why. */

@@ -1,13 +1,14 @@
 # @sproutsdata.ai/ai-sdk
 
-The Sprouts tools (search, look-alike search and entity lookup) for the
+The SproutsData tools (search, look-alike search and entity lookup) for the
 [Vercel AI SDK](https://ai-sdk.dev). A thin layer over the
 [`sproutsdata`](https://github.com/sproutsdata-ai/sproutsdata-js/tree/main/packages/sdk) SDK.
 
 The tools are `sproutsdata/tools`: the same names (`sprouts_search`,
 `sprouts_similar`, `sprouts_entity_lookup`), input schemas and result shape as
-the Sprouts MCP server, the OpenAI and Anthropic helpers in the SDK, and the
-LangChain adapter. This package adds only what the AI SDK needs to call them.
+the OpenAI and Anthropic helpers in the SDK and the LangChain adapter. The
+SproutsData MCP server uses the same input schemas and result shape, and serves
+the tools as `sproutsdata_search`, `sproutsdata_similar_companies` and `sproutsdata_record_lookup`. This package adds only what the AI SDK needs to call them.
 
 ## Install
 
@@ -169,8 +170,8 @@ workspace's credits.
 
 The SDK code is released under the [MIT License](LICENSE).
 
-The licence covers this code only. Use of the Sprouts Data API, and of the data
-it returns, is governed by the Sprouts
+The licence covers this code only. Use of the SproutsData API, and of the data
+it returns, is governed by the SproutsData
 [Terms and Conditions](https://sproutsdata.ai/terms) and
 [Privacy Policy](https://sproutsdata.ai/privacy), or by your agreement with
 Sprouts Inc. if you have one.

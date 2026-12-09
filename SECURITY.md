@@ -29,7 +29,7 @@ first — revocation is effective immediately — then report.
 
 ## API keys are server-side credentials
 
-The Sprouts Data API rejects any request that carries both an `Origin` header
+The SproutsData API rejects any request that carries both an `Origin` header
 and an `X-API-Key`, with `403 auth.browser_origin`, before the request reaches a
 route. There is no CORS allowlist and no browser-safe key format.
 
@@ -60,7 +60,7 @@ frontend. The packages enforce it on their side too:
 
 ## Secret scanning
 
-Sprouts API keys match `sk_dsp_live_[A-Za-z0-9_-]+`. Keys issued before test keys
+SproutsData API keys match `sk_dsp_live_[A-Za-z0-9_-]+`. Keys issued before test keys
 were retired may read `sk_dsp_test_…`; scan for `sk_dsp_(live|test)_[A-Za-z0-9_-]+`
 to catch both. If you operate a fork or a mirror, enable push protection
 with that pattern so a key cannot be committed.

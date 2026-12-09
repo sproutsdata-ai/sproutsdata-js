@@ -15,7 +15,7 @@ export class Credits extends Resource {
    * `free_platform` and `free_marketplace`. `canAfford(credits, n)` compares `n` with what the
    * platform's calls may spend (free platform and global credits; `canAfford(credits, n, 'tools')`
    * for a Tools run: free marketplace and global). A `frozen` wallet spends nothing
-   * until Sprouts unfreezes it; a billed call then throws `WalletFrozenError`. `stale` says the
+   * until SproutsData unfreezes it; a billed call then throws `WalletFrozenError`. `stale` says the
    * balance was read from a cache while the ledger was unreachable.
    */
   async retrieve(options?: RequestOptions): Promise<W.CreditsOut> {

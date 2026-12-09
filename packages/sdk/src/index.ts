@@ -1,5 +1,5 @@
 /**
- * The JavaScript and TypeScript client for the Sprouts Data API.
+ * The JavaScript and TypeScript client for the SproutsData API.
  *
  * Layers, from the outside in (each imports only those after it; `npm run lint:layers`
  * checks it): `tools` (the API as tools a model can call, on the public surface only),

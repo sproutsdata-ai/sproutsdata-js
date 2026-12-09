@@ -1,10 +1,11 @@
 # Tool specs
 
-The three Sprouts tools as data: what a model is told, what it may send, and
+The three SproutsData tools as data: what a model is told, what it may send, and
 what it gets back (contract 02 §12). The Python SDK's `sproutsdata.tools` and the
 JS SDK's `sproutsdata/tools` are both built from these files, and the JS SDK
-vendors them byte for byte. The tool names and input schemas are the Sprouts MCP
-server's, so one name means one contract on every surface.
+vendors them byte for byte. The input schemas are the SproutsData MCP
+server's too. It serves the tools as `sproutsdata_search`, `sproutsdata_similar_companies`
+and `sproutsdata_record_lookup`; both SDKs keep the `sprouts_` names, one name per contract.
 
 | File | What it holds |
 |---|---|

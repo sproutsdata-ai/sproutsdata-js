@@ -123,7 +123,7 @@ try {
 | `PermissionDeniedError` | 403 `auth.insufficient_scope` | Valid key, missing scope | Use a key with the scope |
 | `WorkspaceRequiredError` | 403 `auth.workspace_required` | The call needs a workspace | Choose a workspace |
 | `InsufficientCreditsError` | 402 `credits.insufficient` | The workspace cannot pay; nothing was charged. `availableCredits`, `requiredCredits` | Add credits; waiting does not help |
-| `WalletFrozenError` | 402 `credits.wallet_frozen` | Sprouts froze the wallet; nothing can be charged | Contact support |
+| `WalletFrozenError` | 402 `credits.wallet_frozen` | SproutsData froze the wallet; nothing can be charged | Contact support |
 | `InvalidRequestError` | 400, 413, 415 or 422 `request.invalid` | Invalid parameters; see [Validation detail](#validation-detail) | Fix the request |
 | `InvalidRequestError` | 422 `request.unsupported` | A relationship question the network cannot answer as asked; `extra.kind`, `extra.try_instead` | Reword the question |
 | `InvalidRequestError` | 422 `relationship.anchor_not_found`, `relationship.anchor_ambiguous` | A relationship anchor matched nothing, or several (`extra.candidates`) | Name it more precisely |
@@ -336,4 +336,4 @@ hash no lookup resolves. Use `lookupRef(hit)`; see
 written in background batches after the answer. Report again shortly.
 
 **Where to report a problem.** Send the failing call's request id
-(`err.requestId`, or `page.meta.request_id` on a success) to Sprouts support.
+(`err.requestId`, or `page.meta.request_id` on a success) to SproutsData support.

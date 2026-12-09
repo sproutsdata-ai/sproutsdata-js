@@ -3,7 +3,7 @@
  * reject `generateText` / `streamText`.
  *
  * What only the application can fix is raised to the application, not handed to the model. A
- * Sprouts tool throws those errors, but the AI SDK catches whatever a tool's `execute` throws
+ * SproutsData tool throws those errors, but the AI SDK catches whatever a tool's `execute` throws
  * and sends it to the model as a `tool-error`, which then apologises, retries, or invents an
  * answer. A stop condition runs after each step's tools and before the next model call, and
  * the AI SDK lets what it throws propagate; so this one rethrows the SDK's own error, and the
@@ -22,7 +22,7 @@ interface Step {
 
 /**
  * A stop condition that never stops a run: it throws the `AuthenticationError`,
- * `PermissionDeniedError` or `InsufficientCreditsError` a Sprouts tool raised in the last step.
+ * `PermissionDeniedError` or `InsufficientCreditsError` a SproutsData tool raised in the last step.
  *
  * ```ts
  * stopWhen: [stepCountIs(5), raiseSproutsDataErrors]

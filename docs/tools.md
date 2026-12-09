@@ -6,8 +6,10 @@ Anthropic, or any framework that takes a JSON Schema. It builds the tool
 definitions, runs the calls a model makes, and shapes each answer into compact
 JSON the model can read.
 
-The tools have the same names, input schemas and result shape as the Sprouts
-MCP server and the Python SDK's `sproutsdata.tools`, all from the shared spec.
+The tools have the same names, input schemas and result shape as the Python
+SDK's `sproutsdata.tools`, all from the shared spec. The SproutsData MCP server
+uses the same input schemas and result shape, and serves the tools as
+`sproutsdata_search`, `sproutsdata_similar_companies` and `sproutsdata_record_lookup`.
 No provider SDK is imported: the helpers build and read plain objects. A
 `Toolset` calls the API through the client you give it, using its public
 methods only.
@@ -91,7 +93,7 @@ not valid JSON: a provider refuses the next request if any call is left
 unanswered.
 
 If the model also has tools of your own, route by name and give only the
-Sprouts calls to the toolset:
+SproutsData calls to the toolset:
 
 ```ts
 import { SproutsData } from 'sproutsdata';

@@ -1032,7 +1032,7 @@
     }
   },
   "info": {
-    "title": "Sprouts Data Tools API"
+    "title": "SproutsData Tools API"
   },
   "openapi": "3.1.0",
   "paths": {

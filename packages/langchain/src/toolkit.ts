@@ -1,5 +1,5 @@
 /**
- * `sproutsDataTools`: the Sprouts tools for a LangChain agent, sharing one
+ * `sproutsDataTools`: the SproutsData tools for a LangChain agent, sharing one
  * client.
  *
  * A plain factory rather than a `BaseToolkit` subclass: agents take a list of

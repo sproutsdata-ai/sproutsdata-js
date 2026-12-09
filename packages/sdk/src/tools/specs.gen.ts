@@ -920,7 +920,7 @@ export const MESSAGES: MessagesSpec = {
     "unknown_tool": "No tool named `{name}` is available here. Available: {available}.",
     "timeout_sent": "The request timed out after it was sent, so it may have run and been charged. Calling the tool again sends a new request, which can be charged again. Do not retry it automatically.",
     "connection_sent": "The connection failed after the request was sent, so it may have run and been charged. Calling the tool again sends a new request, which can be charged again. Do not retry it automatically.",
-    "connection_unsent": "Could not reach the Sprouts API. The request was never sent and nothing was charged; retrying later may succeed.",
+    "connection_unsent": "Could not reach the SproutsData API. The request was never sent and nothing was charged; retrying later may succeed.",
     "gateway_no_answer": "A gateway answered {status} without a result. The request may have reached the service and been charged. Do not retry it automatically.",
     "may_have_run": "It may have run and been charged before it failed. Calling the tool again sends a new request, which can be charged again. Do not retry it automatically.",
     "response_invalid": "The API answered in a shape this SDK version cannot read. The call may have been charged; do not retry it.",

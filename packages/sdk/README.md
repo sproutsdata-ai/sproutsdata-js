@@ -1,6 +1,6 @@
 # sproutsdata
 
-The official JavaScript and TypeScript SDK for the **Sprouts Data API**: search
+The official JavaScript and TypeScript SDK for the **SproutsData API**: search
 and look up companies, people, patents, news, funding rounds, job openings and
 market research; map who knows whom; count a company's people; start agent
 runs; keep saved lists and export them; and read credits, history and feedback.
@@ -19,7 +19,7 @@ npm install sproutsdata
 export SPROUTS_API_KEY=sk_dsp_live_<your-key>
 ```
 
-Keys are created in the Sprouts Data dashboard. Every key is a live key: each
+Keys are created in the SproutsData dashboard. Every key is a live key: each
 billed call is charged to the workspace's credits, and a new workspace starts
 with sign-up credits for evaluation.
 
@@ -139,7 +139,8 @@ for await (const row of client.credits.iterTransactions({ maxResults: 20 })) con
 
 `sproutsdata/tools` gives a model three tools, `sprouts_search`,
 `sprouts_similar` and `sprouts_entity_lookup`, with the same names, schemas and
-results as the Sprouts MCP server and the Python SDK. It builds the definitions
+results as the Python SDK, and the same schemas and results as the SproutsData MCP
+server (which serves them as `sproutsdata_search`, `sproutsdata_similar_companies` and `sproutsdata_record_lookup`). It builds the definitions
 and runs the calls for OpenAI or Anthropic, without importing either SDK:
 
 ```ts
@@ -160,8 +161,8 @@ missing scope or too few credits is thrown. See
 
 | Package | What it is |
 | --- | --- |
-| [`@sproutsdata.ai/ai-sdk`](https://github.com/sproutsdata-ai/sproutsdata-js/tree/main/packages/ai-sdk) | The Sprouts tools for the Vercel AI SDK |
-| [`@sproutsdata.ai/langchain`](https://github.com/sproutsdata-ai/sproutsdata-js/tree/main/packages/langchain) | The Sprouts tools as LangChain tools, and search as a retriever |
+| [`@sproutsdata.ai/ai-sdk`](https://github.com/sproutsdata-ai/sproutsdata-js/tree/main/packages/ai-sdk) | The SproutsData tools for the Vercel AI SDK |
+| [`@sproutsdata.ai/langchain`](https://github.com/sproutsdata-ai/sproutsdata-js/tree/main/packages/langchain) | The SproutsData tools as LangChain tools, and search as a retriever |
 
 Both are thin layers over `sproutsdata/tools`, with `sproutsdata` as a peer
 dependency. A client given to an adapter is used as it is. See
@@ -245,8 +246,8 @@ SDK never sends `Origin` or `Referer` and refuses them in `defaultHeaders`, and
 
 The SDK code is released under the [MIT License](LICENSE).
 
-The licence covers this code only. Use of the Sprouts Data API, and of the data
-it returns, is governed by the Sprouts
+The licence covers this code only. Use of the SproutsData API, and of the data
+it returns, is governed by the SproutsData
 [Terms and Conditions](https://sproutsdata.ai/terms) and
 [Privacy Policy](https://sproutsdata.ai/privacy), or by your agreement with
 Sprouts Inc. if you have one.

@@ -1,9 +1,9 @@
 /**
- * `sproutsDataTools`: the Sprouts tools as Vercel AI SDK tools.
+ * `sproutsDataTools`: the SproutsData tools as Vercel AI SDK tools.
  *
  * Framework glue and nothing else. The names, descriptions and input schemas
  * come from `sproutsdata/tools`, so a model sees exactly the contract the
- * Sprouts MCP server and every other surface use, and a
+ * SproutsData MCP server and every other surface use, and a
  * call goes to `Toolset.run`, which validates the arguments, applies the
  * developer's settings, calls the API and shapes the answer.
  *
@@ -17,7 +17,7 @@
 import { jsonSchema, type JSONSchema7, type Tool, tool } from 'ai';
 import { type ConnectionOptions, resolveClient, Toolset, type ToolResult, type ToolsetOptions } from 'sproutsdata/tools';
 
-/** One Sprouts tool: the arguments a model sent, answered with a {@link ToolResult}. */
+/** One SproutsData tool: the arguments a model sent, answered with a {@link ToolResult}. */
 export type SproutsDataTool = Tool<Record<string, unknown>, ToolResult>;
 
 /**

@@ -4,7 +4,7 @@ The Tools API is a catalog of ready-made data tools: a tool looks something up o
 records (a product, a company's page, job openings) and answers with what it found. Each
 tool has an id, `<area>/<name>` (`amazon/product`, `linkedin/job-find-by-keyword`), and its
 own input, described by its `input_schema`. It is served by the same API, with the same key.
-Not to be confused with [Tools for models](tools.md), which hands the Sprouts search and
+Not to be confused with [Tools for models](tools.md), which hands the SproutsData search and
 lookup to a language model.
 
 `client.tools` reads the catalog and quotes; `client.tools.runs` runs a tool:

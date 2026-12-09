@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.1 — 2026-12-09
+
+- Doc comments, the README and the package metadata write the company's name as
+  SproutsData (`description`, and a new `author`, `SproutsData`). The README says the
+  SproutsData MCP server shares the tools' input schemas and result shape and serves
+  them as `sproutsdata_search`, `sproutsdata_similar_companies` and
+  `sproutsdata_record_lookup`. Wording only. Requires `sproutsdata` 0.1 as before.
+
 ## 0.1.0 — 2026-12-05
 
 - The lookup tool shows every candidate a name matches, up to 10, each with how it
@@ -35,18 +43,18 @@
 
 ## 0.0.1 — 2026-10-14
 
-The first public release of `@sproutsdata.ai/langchain`: the Sprouts tools as
-LangChain tools, and Sprouts search as a retriever. Until 1.0, a minor version
+The first public release of `@sproutsdata.ai/langchain`: the SproutsData tools as
+LangChain tools, and SproutsData search as a retriever. Until 1.0, a minor version
 may include breaking changes; each one will be listed here.
 
 ### Included
 
-- `sproutsDataTools()` returns the three Sprouts tools (`sprouts_search`,
+- `sproutsDataTools()` returns the three SproutsData tools (`sprouts_search`,
   `sprouts_similar`, `sprouts_entity_lookup`), with the same names, schemas and
-  results as the Sprouts MCP server and the SDK's `sproutsdata/tools`.
+  results as the SproutsData MCP server and the SDK's `sproutsdata/tools`.
 - The tool classes `SproutsDataSearchResults`, `SproutsDataFindSimilar` and
   `SproutsDataEntityLookup`, for building the tools one at a time.
-- `SproutsDataRetriever`, which turns a Sprouts search into LangChain
+- `SproutsDataRetriever`, which turns a SproutsData search into LangChain
   documents.
 - `sproutsdata` (`>=0.0.1 <0.1.0`) and `@langchain/core` (`^1.0.0`) are peer
   dependencies. Node.js 20 or later.

@@ -3,7 +3,7 @@
  *
  * A lookup takes up to 20 people and answers in the call; anything larger is a job, started at
  * once and read until it ends. The most either can cost is held first, and only values newly
- * found are charged: a value Sprouts already holds, a miss and a person on the Do-Not-Contact
+ * found are charged: a value SproutsData already holds, a miss and a person on the Do-Not-Contact
  * list cost nothing. Enrichment needs a key with the `dsp.enrichment.*` scopes, which a key
  * does not have by default.
  *

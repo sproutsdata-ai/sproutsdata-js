@@ -36,7 +36,7 @@ even on a proxy's HTML page.
 import {
   APIConnectionError,
   AuthenticationError,
-  InsufficientCreditsError,
+  InsufficientFundsError,
   InvalidRequestError,
   PermissionDeniedError,
   RateLimitError,
@@ -52,9 +52,9 @@ try {
   } else if (err instanceof WalletFrozenError) {
     // 402 credits.wallet_frozen: contact support. Check it before its parent class.
     console.error('The wallet is frozen', err.requestId);
-  } else if (err instanceof InsufficientCreditsError) {
-    // 402: waiting does not help; the workspace needs credits.
-    console.error(`need ${err.requiredCredits ?? '?'}, have ${err.availableCredits ?? '?'}`);
+  } else if (err instanceof InsufficientFundsError) {
+    // 402: waiting does not help; the workspace needs funds ($10 at the least).
+    console.error(`need $${err.requiredUsd ?? '?'}, have $${err.availableUsd ?? '?'}`);
   } else if (err instanceof PermissionDeniedError) {
     // 403: the key is valid but lacks the scope.
   } else if (err instanceof AuthenticationError) {
@@ -172,7 +172,7 @@ belongs to one class:
 
 | Class | Operations | Repeating it |
 |---|---|---|
-| `safe` | every read but `lists.items`, `runs.cancel`, `enrichment.cancel`, `credits.quote`, `feedback.votes.cast`, `lists.rename`, `lists.removeItems`, `exports.download` | costs nothing and changes nothing the first call did not |
+| `safe` | every read but `lists.items`, `runs.cancel`, `enrichment.cancel`, `balance.quote`, `feedback.votes.cast`, `lists.rename`, `lists.removeItems`, `exports.download` | costs nothing and changes nothing the first call did not |
 | `billed` | `lists.addItems`, `lists.items`, `lists.export`, `searchExport`, `runs.create` | may charge again, and reads no key: the record calls charge for the records they show **before** unlocking them, and every `runs.create` starts a new run |
 | `keyed` | `search`, `similar`, `entities.*`, `relationships.find` / `reach` / `institutions` / `ask`, `orgChart.retrieve` / `departments` / `locations` / `people`, `enrichment.create`, `enrichment.lookup`, `feedback.create` | is recognised by its `Idempotency-Key`: a billed call is charged once |
 | `once` | `lists.create`, `lists.delete` | makes a second list (409), or answers 404 for the list the first call deleted |
@@ -198,10 +198,10 @@ The hard case is work that **may have run**: a request sent with no answer, a 50
 the API's own 504 (`upstream.timeout`). A `keyed` call is repeated with the key it was
 first sent with: on a search, look-alike, lookup, relationships or org chart call, the
 same key on the same request, from the same credential, on the same UTC day, is charged
-once (the repeat answers `meta.credits_charged: 0`). A `billed` call charges before it
+once (the repeat answers `meta.charged_usd: "0.00"`). A `billed` call charges before it
 unlocks what it charged for, so the failure may have come after the charge; a `once`
 call could act twice. Both are thrown, not repeated, with a message that says what may
-have happened: check `client.credits.transactions()` or `client.lists.list()` before
+have happened: check `client.balance.transactions()` or `client.lists.list()` before
 trying again. `maxRetries: 0` turns retrying off.
 
 Every error a `keyed` call throws carries the key it sent, on `err.idempotencyKey`.
@@ -316,7 +316,7 @@ was read but is not valid: it may be revoked, rotated or expired (a revocation a
 within seconds). `auth.unauthorized` means no key reached the API: check that
 `SPROUTS_API_KEY` is set where the code runs.
 
-**403 on `credits.retrieve()` while `search()` works.** The key lacks
+**403 on `balance.retrieve()` while `search()` works.** The key lacks
 `dsp.usage.read`. See the [scope table](authentication.md#scopes).
 
 **`CursorInvalidError` in the middle of a loop.** A cursor was sent with

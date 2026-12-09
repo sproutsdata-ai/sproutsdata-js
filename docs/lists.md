@@ -127,8 +127,8 @@ the first call deleted. Check `client.lists.list()` before trying again.
 
 ## Whole records are paid for once
 
-What a saved record shows depends on the workspace. A workspace that has bought
-credits, calling with a key that has `dsp.entities.read`, sees each record whole;
+What a saved record shows depends on the workspace. A workspace that has added
+funds, calling with a key that has `dsp.entities.read`, sees each record whole;
 any other workspace or key sees the fields a search row has (the card fields).
 `field_tier` on a page of items says which: `'unlocked'` or `'free'`.
 
@@ -137,17 +137,17 @@ export, it pays the lookup price for it, and the record stays unlocked for 90 da
 any of those routes. So adding records to a list charges the ones not yet unlocked,
 reading a list charges any whose unlock has lapsed, and an export charges the rows it
 shows whole. Card fields are always free. `addItems` reports what it
-charged in `credits_charged`, `items` in `meta.credits_charged`; an export file reports it in `creditsCharged`.
+charged in `charged_usd`, `items` in `meta.charged_usd`; an export file reports it in `chargedUsd`. All are US dollars as exact decimal strings.
 
 ```ts
 declare const listId: string;
 const stripe = { category: 'company', id: 'stripe.com' } as const;
 const added = await client.lists.addItems(listId, { items: [stripe] });
-console.log(added.added, added.credits_charged); // adding it again charges 0
+console.log(added.added, added.charged_usd); // adding it again charges "0.00"
 ```
 
-It is all or nothing: what is due is checked against the balance first, and too few
-credits throws `InsufficientCreditsError` (402) with nothing added, shown or exported.
+It is all or nothing: what is due is checked against the balance first, and too little
+balance throws `InsufficientFundsError` (402) with nothing added, shown or exported.
 
 These calls read no `Idempotency-Key`, so after a gateway's 502 or 504 (the request
 may still be running behind it) the SDK does not repeat them: a repeat could charge
@@ -159,7 +159,7 @@ repeat after a call that did finish is free: its records are unlocked by then.
 
 `lists.export` and `searchExport` answer in one of two ways:
 
-- `{ kind: 'file', csv, creditsCharged, fieldTier, rows, skipped }` (an
+- `{ kind: 'file', csv, chargedUsd, fieldTier, rows, skipped }` (an
   `ExportFile`): the CSV text at once, for a small export, with what the answer
   said about it: what it cost, `'unlocked'` or `'free'` fields, its rows, and the
   records left out (Do-Not-Contact). Each is `undefined` when the answer did not say;
@@ -214,10 +214,10 @@ else console.log('export job', result.job.job_id, result.job.status);
   byte-order mark removed. A file is kept for 24 hours; after that, or for an
   unknown job, it throws `NotFoundError` (`export.not_found`).
 - `exports.download(jobId, { asFile: true })` returns the same file as an `ExportFile`
-  (`{ kind: 'file', csv, rows, skipped, fieldTier, creditsCharged }`), read
+  (`{ kind: 'file', csv, rows, skipped, fieldTier, chargedUsd }`), read
   from the export headers. A header that is missing or unreadable is
   `undefined`, never an error. The job was charged when its file was made, so
-  the download sends no `X-Credits-Charged` and `creditsCharged` is
+  the download sends no `X-Charged-USD` and `chargedUsd` is
   `undefined`.
 
 An export job reads the list when it runs, not when it was started. An export

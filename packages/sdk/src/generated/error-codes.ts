@@ -168,24 +168,28 @@ export const ERROR_CODES: Readonly<Record<ErrorCode, CodeInfo>> = {
    */
   "company.not_found": { status: 404, concept: "not_found" },
   /**
-   * A workspace that has never bought credits has spent its daily allowance of
-   * free credits for this action (search, look-alikes, lookups, relationships,
+   * A workspace that has never added funds has spent its daily allowance of
+   * free balance for this action (search, look-alikes, lookups, relationships,
    * org charts, enrichment or a Tools run). Nothing was charged and the answer
-   * is withheld. `extra` carries `action`, `daily_cap_credits`, `used_credits`
-   * and `resets_at`; its Retry-After is the next UTC midnight, so it is raised
-   * at once. Buying credits removes the limit.
+   * is withheld. `extra` carries `action`, `daily_cap_usd`, `used_usd` (US
+   * dollars, exact decimal strings), the deprecated `daily_cap_credits` and
+   * `used_credits` (one credit is one cent), and `resets_at`; its Retry-After
+   * is the next UTC midnight, so it is raised at once. Adding funds removes the
+   * limit.
    */
   "credits.free_daily_cap": { status: 429, concept: "rate_limit" },
   /**
-   * This Idempotency-Key already started another credit purchase. Purchases are
+   * This Idempotency-Key already started another top-up. Top-ups are
    * dashboard-only; an API key never gets this far.
    */
   "credits.idempotency_key_reused": { status: 409, concept: "conflict" },
   /**
-   * The workspace cannot pay for this call. Nothing was charged and the answer
-   * is withheld. `extra` carries `available_credits` and `required_credits`. No
-   * Retry-After: waiting does not help, buying credits does. Never retried,
-   * never conflated with a 429.
+   * The workspace's balance cannot pay for this call. Nothing was charged and
+   * the answer is withheld. `extra` carries `available_usd` and `required_usd`
+   * (US dollars, exact decimal strings), and the deprecated `available_credits`
+   * and `required_credits` (one credit is one cent). No Retry-After: waiting
+   * does not help, adding funds does ($10 minimum). Never retried, never
+   * conflated with a 429.
    */
   "credits.insufficient": { status: 402, concept: "insufficient_credits" },
   /**
@@ -194,22 +198,22 @@ export const ERROR_CODES: Readonly<Record<ErrorCode, CodeInfo>> = {
    */
   "credits.no_card_on_file": { status: 409, concept: "conflict" },
   /**
-   * Buying credits and saving auto top-up take a signed-in owner or billing
+   * Adding funds and saving auto top-up take a signed-in owner or billing
    * member; an API key is always refused.
    */
   "credits.purchase_not_allowed": { status: 403, concept: "permission_denied" },
   /**
-   * The credits ledger refused to hold credits for this work (an agent run or
-   * an enrichment start), so it did not run and nothing was charged. A repeat
+   * The ledger refused to hold funds for this work (an agent run or an
+   * enrichment start), so it did not run and nothing was charged. A repeat
    * cannot help: contact support with the request_id.
    */
   "credits.refused": { status: 503, concept: "credits_refused" },
   /**
-   * The credit ledger is unreachable and the backend cannot vouch for this
-   * workspace's credits (no recent balance, it does not cover the call, or the
-   * workspace already owes the most allowed while the ledger is down). Nothing
-   * was charged and the answer is withheld. Retry-After: 30. Also the answer to
-   * an agent run start while the ledger is down.
+   * The ledger is unreachable and the API cannot vouch for this workspace's
+   * balance (no recent balance, it does not cover the call, or the workspace
+   * already owes the most allowed while the ledger is down). Nothing was
+   * charged and the answer is withheld. Retry-After: 30. Also the answer to an
+   * agent run start while the ledger is down.
    */
   "credits.unavailable": { status: 503, concept: "service_unavailable" },
   /**
@@ -484,7 +488,7 @@ export const ERROR_CODES: Readonly<Record<ErrorCode, CodeInfo>> = {
    */
   "tools.tool_not_found": { status: 404, concept: "not_found" },
   /**
-   * The run was bound to more records than the API held credits for, so it was
+   * The run was bound to more records than the API held funds for, so it was
    * cancelled and nothing was charged. Never retried.
    */
   "tools.units_mismatch": { status: 503, concept: "service_unavailable" },

@@ -10,6 +10,35 @@ in `tools/` and the behavioural cases in `conformance/`.
 
 ---
 
+## 2026-12-09 — US dollars beside every credit figure; a $10 minimum top-up
+
+The product moves from credits to US dollars. One credit was one cent, so nothing stored
+changes; every amount the API states gets a dollar twin, an exact decimal string with up to
+five decimal places (`"0.00595"`: a price can be a fraction of a cent). The credit fields
+stay, unchanged, and are deprecated for 90 days. Codes (`credits.*`), scopes and routes
+(`/v1/credits*`) keep their names.
+
+- **openapi.json**: optional `*_usd` twins on `CreditsOut` and each wallet
+  (`balance_usd`, `reserved_usd`, `available_usd`, `debt_usd`), `ResponseMeta`
+  (`charged_usd`, `balance_usd`), `QuoteOut` (`usd`, `available_usd`), `TransactionOut`
+  (`amount_usd`, `balance_after_usd`), agent runs and history rows (`charged_usd`), lists
+  (`charged_usd`), relationships (`charged_usd`), enrichment (`charged_usd`, `used_usd`, a
+  row's `usd`), usage metrics (`usd`, `total_usd`), top-ups (`balance_usd`, `bonus_usd`) and
+  auto top-up (`threshold_usd`, which a request may send instead of `threshold_credits`).
+  `CreditPricing` gains required `min_usd` and `max_usd`. A top-up (`CreditPurchaseRequest`,
+  `CreditAutoTopupRequest.amount_cents`) is $10 at least (`amount_cents` >= 1000).
+- **tools-api.json**: the Tools price (`usd`, `max_usd`), a quote (`max_usd`), a run's
+  `cost` (`charged_usd`, `price_usd`) and a group's cheapest tool (`min_usd`).
+- **error-codes.json** (version 11): `credits.insufficient` carries `available_usd` and
+  `required_usd`, and `credits.free_daily_cap` `daily_cap_usd` and `used_usd`, beside the
+  deprecated credit figures. Wording in dollars; no code, status or retry changed.
+- **defaults.json** (version 11): `export_headers.charged_usd` (`X-Charged-USD`), what a CSV
+  answered at once cost, in dollars; `X-Credits-Charged` is the deprecated figure.
+- **surface-map.json** (version 4): the balance group is `balance.*`, and `credits.*` the
+  same resource under its deprecated name.
+- **tools/messages.json** (version 12): `errors.free_daily_cap` speaks of the free balance and
+  adding funds. No key changed.
+
 ## 2026-12-09 — the company's name and links in the contract's own text
 
 - **public-text.json** (version 3): a `brand misspelling` pattern. Public text writes the

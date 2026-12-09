@@ -18,7 +18,7 @@ import { convertToOpenAITool } from '@langchain/core/utils/function_calling';
 import {
   AuthenticationError,
   ClientValidationError,
-  InsufficientCreditsError,
+  InsufficientFundsError,
   PermissionDeniedError,
 } from 'sproutsdata';
 import type * as SproutsDataModule from 'sproutsdata';
@@ -176,7 +176,7 @@ describe('invoke', () => {
   it.each([
     [401, 'auth.invalid_key', AuthenticationError],
     [403, 'auth.insufficient_scope', PermissionDeniedError],
-    [402, 'credits.insufficient', InsufficientCreditsError],
+    [402, 'credits.insufficient', InsufficientFundsError],
   ] as const)('throws a %i: only the application can fix it', async (status, code, ErrorClass) => {
     const tool = search(fetchQueue(problemResponse(status, { code })));
     await expect(tool.invoke(toolCall({ query: 'x' }))).rejects.toBeInstanceOf(ErrorClass);

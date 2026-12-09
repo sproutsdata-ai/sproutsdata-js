@@ -778,22 +778,22 @@
     {
       "method": "GET",
       "path": "/v1/credits/pricing",
-      "reason": "The dashboard's billing page; buying credits and auto top-up are dashboard-only, so an API key gets 403 credits.purchase_not_allowed on the writes."
+      "reason": "The dashboard's billing page; top-ups ($10 minimum) and auto top-up are dashboard-only, so an API key gets 403 credits.purchase_not_allowed on the writes."
     },
     {
       "method": "GET",
       "path": "/v1/credits/purchases",
-      "reason": "The dashboard's billing page; buying credits and auto top-up are dashboard-only, so an API key gets 403 credits.purchase_not_allowed on the writes."
+      "reason": "The dashboard's billing page; top-ups ($10 minimum) and auto top-up are dashboard-only, so an API key gets 403 credits.purchase_not_allowed on the writes."
     },
     {
       "method": "POST",
       "path": "/v1/credits/purchases",
-      "reason": "The dashboard's billing page; buying credits and auto top-up are dashboard-only, so an API key gets 403 credits.purchase_not_allowed on the writes."
+      "reason": "The dashboard's billing page; top-ups ($10 minimum) and auto top-up are dashboard-only, so an API key gets 403 credits.purchase_not_allowed on the writes."
     },
     {
       "method": "GET",
       "path": "/v1/credits/purchases/{purchase_id}",
-      "reason": "The dashboard's billing page; buying credits and auto top-up are dashboard-only, so an API key gets 403 credits.purchase_not_allowed on the writes."
+      "reason": "The dashboard's billing page; top-ups ($10 minimum) and auto top-up are dashboard-only, so an API key gets 403 credits.purchase_not_allowed on the writes."
     },
     {
       "method": "GET",
@@ -803,12 +803,12 @@
     {
       "method": "GET",
       "path": "/v1/credits/auto-topup",
-      "reason": "The dashboard's billing page; buying credits and auto top-up are dashboard-only, so an API key gets 403 credits.purchase_not_allowed on the writes."
+      "reason": "The dashboard's billing page; top-ups ($10 minimum) and auto top-up are dashboard-only, so an API key gets 403 credits.purchase_not_allowed on the writes."
     },
     {
       "method": "PUT",
       "path": "/v1/credits/auto-topup",
-      "reason": "The dashboard's billing page; buying credits and auto top-up are dashboard-only, so an API key gets 403 credits.purchase_not_allowed on the writes."
+      "reason": "The dashboard's billing page; top-ups ($10 minimum) and auto top-up are dashboard-only, so an API key gets 403 credits.purchase_not_allowed on the writes."
     },
     {
       "method": "DELETE",

@@ -1,6 +1,6 @@
 {
   "name": "@sproutsdata.ai/ai-sdk",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "The SproutsData tools (search, look-alike and entity lookup) for the Vercel AI SDK.",
   "license": "MIT",
   "author": "SproutsData <support@sprouts.ai>",
@@ -63,12 +63,12 @@
   ],
   "peerDependencies": {
     "ai": "^7.0.0",
-    "sproutsdata": ">=0.1.0 <0.2.0"
+    "sproutsdata": ">=0.2.0 <0.3.0"
   },
   "devDependencies": {
     "@types/node": "^20.14.0",
     "ai": "^7.0.0",
-    "sproutsdata": ">=0.1.0 <0.2.0",
+    "sproutsdata": ">=0.2.0 <0.3.0",
     "tsup": "^8.2.0",
     "typescript": "^5.5.0",
     "vitest": "^4.1.11"

@@ -130,6 +130,10 @@ export interface AddItemsResponse {
   readonly added: number;
   readonly already_present: number;
   /**
+   * `credits_charged` in US dollars, as an exact decimal string.
+   */
+  readonly charged_usd: string | null;
+  /**
    * Credits this call charged: the lookup price for each record shown whole
    * that the workspace had not unlocked in the last 90 days.
    */
@@ -202,6 +206,10 @@ export interface AnchorMatch {
  * Exactly one of the answers is set, named by ``route``.
  */
 export interface AskEnvelope {
+  /**
+   * `credits_charged` in US dollars, as an exact decimal string.
+   */
+  readonly charged_usd: string | null;
   readonly compare: ComparisonEnvelope | null;
   readonly credits_charged: number | null;
   readonly fan_out: FanOutEnvelope | null;
@@ -619,11 +627,15 @@ export interface CreditAutoTopup {
   readonly disabled_reason: string | null;
   readonly enabled: boolean;
   readonly threshold_credits: number | null;
+  /**
+   * Top up when the available balance falls below this, in US dollars.
+   */
+  readonly threshold_usd: string | null;
 }
 
 export interface CreditAutoTopupRequest {
   /**
-   * What each top-up buys, in US cents.
+   * What each top-up buys, in US cents ($10+).
    */
   readonly amount_cents: number;
   /**
@@ -632,22 +644,34 @@ export interface CreditAutoTopupRequest {
   readonly daily_cap_cents?: number | null;
   readonly enabled: boolean;
   /**
-   * Buy when available credits fall below this.
+   * Deprecated: the threshold in old credits. Send `threshold_usd`.
    */
-  readonly threshold_credits: number;
+  readonly threshold_credits?: number | null;
+  /**
+   * Buy when the available balance falls below this many US dollars.
+   */
+  readonly threshold_usd?: number | string | null;
 }
 
 export interface CreditPricing {
   readonly credits_per_usd: number;
   readonly currency: string;
   /**
-   * The largest purchase.
+   * The largest top-up.
    */
   readonly max_cents: number;
   /**
-   * The smallest purchase.
+   * `max_cents` in US dollars.
+   */
+  readonly max_usd: string;
+  /**
+   * The smallest top-up ($10).
    */
   readonly min_cents: number;
+  /**
+   * `min_cents` in US dollars (`"10.00"`).
+   */
+  readonly min_usd: string;
   readonly pricing_version: string;
   /**
    * For `amount_cents`, when it was asked.
@@ -657,7 +681,15 @@ export interface CreditPricing {
 
 export interface CreditPricingQuote {
   readonly amount_cents: number;
+  /**
+   * The balance that amount buys today, in US dollars.
+   */
+  readonly balance_usd: string | null;
   readonly bonus_credits: number;
+  /**
+   * `bonus_credits` in US dollars, as an exact decimal string.
+   */
+  readonly bonus_usd: string | null;
   /**
    * The credits that amount buys today.
    */
@@ -666,7 +698,15 @@ export interface CreditPricingQuote {
 
 export interface CreditPurchase {
   readonly amount_cents: number;
+  /**
+   * The balance the amount buys, in US dollars.
+   */
+  readonly balance_usd: string | null;
   readonly bonus_credits: number;
+  /**
+   * `bonus_credits` in US dollars, as an exact decimal string.
+   */
+  readonly bonus_usd: string | null;
   readonly checkout_expires_at: string | null;
   /**
    * Stripe's payment page, while it can be paid.
@@ -699,7 +739,7 @@ export interface CreditPurchaseList {
 
 export interface CreditPurchaseRequest {
   /**
-   * What the buyer pays, in US cents.
+   * What the buyer pays, in US cents ($10 at least).
    */
   readonly amount_cents: number;
 }
@@ -710,13 +750,25 @@ export interface CreditsOut {
    */
   readonly available: number;
   /**
+   * What can be spent now, in US dollars (exact decimal string).
+   */
+  readonly available_usd: string | null;
+  /**
    * Credits in all three wallets (negative while in debt).
    */
   readonly balance: number;
   /**
+   * The balance in US dollars (exact decimal string), all three wallets.
+   */
+  readonly balance_usd: string | null;
+  /**
    * Owed after a refund or dispute; repaid first.
    */
   readonly debt: number;
+  /**
+   * `debt` in US dollars, as an exact decimal string.
+   */
+  readonly debt_usd: string | null;
   /**
    * Whether the workspace has ever bought credits.
    */
@@ -729,6 +781,10 @@ export interface CreditsOut {
    * Held for work in progress (agent runs).
    */
   readonly reserved: number;
+  /**
+   * `reserved` in US dollars, as an exact decimal string.
+   */
+  readonly reserved_usd: string | null;
   /**
    * The ledger could not be reached: this is the last balance read, and may be
    * behind.
@@ -1107,6 +1163,10 @@ export interface EnrichmentItem {
 }
 
 export interface EnrichmentJob {
+  /**
+   * `credits_charged` in US dollars, as an exact decimal string.
+   */
+  readonly charged_usd: string | null;
   readonly counts: EnrichmentJobCounts;
   readonly created_at: string;
   /**
@@ -1144,6 +1204,10 @@ export interface EnrichmentJob {
    */
   readonly suppressed_rows: readonly number[];
   readonly total_rows: number;
+  /**
+   * `credits_used` in US dollars, as an exact decimal string.
+   */
+  readonly used_usd: string | null;
   /**
    * How many values were newly found and charged for, one each whatever the
    * field (a phone number and an email are 2), once the job has ended; rows on
@@ -1245,6 +1309,10 @@ export type EnrichmentJobStatusInput =
   | "cancelled";
 
 export interface EnrichmentJobSummary {
+  /**
+   * `credits_charged` in US dollars, as an exact decimal string.
+   */
+  readonly charged_usd: string | null;
   readonly created_at: string;
   /**
    * What the job cost, in credits, once it has ended. Null while it runs, never
@@ -1326,6 +1394,10 @@ export interface EnrichmentLookupResult {
    */
   readonly suppressed_rows: readonly number[];
   /**
+   * `credits_used` in US dollars, as an exact decimal string.
+   */
+  readonly used_usd: string | null;
+  /**
    * Values newly found and charged for, one each whatever the field; rows on
    * the Do-Not-Contact list are left out. For a lookup cut by its deadline:
    * those found in the call.
@@ -1358,6 +1430,10 @@ export interface EnrichmentRow {
    * since).
    */
   readonly outcome: string;
+  /**
+   * `credits` in US dollars, as an exact decimal string.
+   */
+  readonly usd: string | null;
   /**
    * Values newly found for this row (what `credits` prices): 0 for a miss, a
    * value already known, or a row on the Do-Not-Contact list.
@@ -2413,6 +2489,10 @@ export interface MetricsBucket {
   readonly ok: number;
   readonly pending: number;
   readonly requests: number;
+  /**
+   * `credits` in US dollars, as an exact decimal string.
+   */
+  readonly usd: string | null;
 }
 
 export interface MetricsResponse {
@@ -2424,6 +2504,10 @@ export interface MetricsResponse {
   readonly total_ok: number;
   readonly total_pending: number;
   readonly total_requests: number;
+  /**
+   * `total_credits` in US dollars, as an exact decimal string.
+   */
+  readonly total_usd: string | null;
 }
 
 /**
@@ -3272,6 +3356,10 @@ export interface QuoteOut {
    */
   readonly available: number | null;
   /**
+   * `available` in US dollars, as an exact decimal string.
+   */
+  readonly available_usd: string | null;
+  /**
    * `page`: these rows of a search; `records`: per record found; `call`: flat,
    * whatever it returns; `run`: an agent run at that effort; `run_up_to`:
    * `auto` holds this much and is charged at the effort it chooses;
@@ -3292,6 +3380,10 @@ export interface QuoteOut {
    * The price list this quote is from.
    */
   readonly rate_card: string;
+  /**
+   * What the call would be charged, in US dollars (exact decimal string).
+   */
+  readonly usd: string | null;
 }
 
 /**
@@ -3596,6 +3688,16 @@ export interface ResolvedSearch {
 
 export interface ResponseMeta {
   readonly as_of: string;
+  /**
+   * What the workspace has available after this request, in US dollars (exact
+   * decimal string). null when not metered or not known just now.
+   */
+  readonly balance_usd: string | null;
+  /**
+   * What this request cost, in US dollars (exact decimal string). null when not
+   * metered.
+   */
+  readonly charged_usd: string | null;
   readonly credential: "api_key" | "session" | (string & {});
   /**
    * What the workspace has available after this request, in credits (credits
@@ -3655,6 +3757,10 @@ export interface RevenueRange {
 export interface RunDetail {
   readonly action_type: string;
   readonly actor_type: string;
+  /**
+   * `credits_charged` in US dollars, as an exact decimal string.
+   */
+  readonly charged_usd: string | null;
   readonly credits_charged: string | null;
   readonly environment: "live";
   readonly error_code: string | null;
@@ -3777,6 +3883,10 @@ export interface RunRequest {
  * A run's state and outcome, as the search service last recorded it.
  */
 export interface RunResult {
+  /**
+   * `credits_charged` in US dollars, as an exact decimal string.
+   */
+  readonly charged_usd: string | null;
   readonly coverage: SearchCoverage | null;
   /**
    * What the run cost, in credits. `null` when not metered.
@@ -3874,6 +3984,10 @@ export type RunStatus =
 export interface RunSummary {
   readonly action_type: string;
   readonly actor_type: string;
+  /**
+   * `credits_charged` in US dollars, as an exact decimal string.
+   */
+  readonly charged_usd: string | null;
   readonly credits_charged: string | null;
   readonly environment: "live";
   readonly error_code: string | null;
@@ -4438,6 +4552,10 @@ export interface ToolGroupDetail {
   readonly category: string;
   readonly logo: string | null;
   readonly min_credits: number;
+  /**
+   * `min_credits` in US dollars, as an exact decimal string (`"0.00595"`).
+   */
+  readonly min_usd: string | null;
   readonly name: string;
   readonly slug: string;
   readonly summary: string;
@@ -4454,6 +4572,10 @@ export interface ToolGroupSummary {
   readonly category: string;
   readonly logo: string | null;
   readonly min_credits: number;
+  /**
+   * `min_credits` in US dollars, as an exact decimal string (`"0.00595"`).
+   */
+  readonly min_usd: string | null;
   readonly name: string;
   readonly slug: string;
   readonly summary: string;
@@ -4472,33 +4594,46 @@ export interface ToolList {
 }
 
 /**
- * What a run of the tool costs, as the API charges it. `per_10_records`:
- * `credits` for each 10 records a run returns (10 records are one block, 11 are
- * two). `per_call`: a tool that answers with one record costs `credits` a call.
- * `max_credits` is a run of the most records the tool can return. `source` says
- * where a charged price comes from: `admin`, a price set for the tool, or
- * `catalog`, the Tools service's own price, the default. A tool with no price
- * (`charged: false`, `credits: 0`, no `source`) cannot run. New bases and
- * sources may be added.
+ * What a run of the tool costs, as the API charges it. `per_10_records`: `usd`
+ * (US dollars; `credits`, deprecated, is the same in credits, one credit a
+ * cent) for each 10 records a run returns (10 records are one block, 11 are
+ * two). `per_call`: a tool that answers with one record costs `usd` a call.
+ * `max_usd` (`max_credits`) is a run of the most records the tool can return.
+ * `source` says where a charged price comes from: `admin`, a price set for the
+ * tool, or `catalog`, the Tools service's own price, the default. A tool with
+ * no price (`charged: false`, `credits: 0`, no `source`) cannot run. New bases
+ * and sources may be added.
  */
 export interface ToolPrice {
   readonly basis: string;
   readonly charged: boolean;
   readonly credits: number;
   readonly max_credits: number;
+  /**
+   * `max_credits` in US dollars, as an exact decimal string (`"0.00595"`).
+   */
+  readonly max_usd: string | null;
   readonly record_block: number;
   readonly source: "admin" | "catalog" | (string & {});
+  /**
+   * `credits` in US dollars, as an exact decimal string (`"0.00595"`).
+   */
+  readonly usd: string | null;
 }
 
 /**
- * What one input would cost, before it runs; free. `max_credits` is what a run
- * of it holds (the records it can return, priced per 10) and the most it can be
- * charged. `runnable: false` (and `available: false`): the tool cannot run, and
- * `not_runnable_reason` says why.
+ * What one input would cost, before it runs; free. `max_usd` (`max_credits` in
+ * deprecated credits) is what a run of it holds (the records it can return,
+ * priced per 10) and the most it can be charged. `runnable: false` (and
+ * `available: false`): the tool cannot run, and `not_runnable_reason` says why.
  */
 export interface ToolQuote {
   readonly available: boolean;
   readonly max_credits: number;
+  /**
+   * `max_credits` in US dollars, as an exact decimal string (`"0.00595"`).
+   */
+  readonly max_usd: string | null;
   /**
    * `null` when runnable. `not_priced`: the tool has no price, so a start
    * answers 503 `tools.not_priced`. `unavailable`: the tool is retired, paused,
@@ -4522,12 +4657,21 @@ export interface ToolQuoteRequest {
 
 /**
  * What the run cost. Until the run is settled (read once it has ended)
- * `credits_charged` is 0 and `price_credits` null; then both are the charge.
- * Only a `succeeded` run is charged.
+ * `charged_usd` is `"0.00"` (`credits_charged` 0) and `price_usd`
+ * (`price_credits`) null; then both are the charge, in US dollars (and in
+ * deprecated credits). Only a `succeeded` run is charged.
  */
 export interface ToolRunCost {
+  /**
+   * `credits_charged` in US dollars, as an exact decimal string (`"0.00595"`).
+   */
+  readonly charged_usd: string | null;
   readonly credits_charged: number;
   readonly price_credits: number | null;
+  /**
+   * `price_credits` in US dollars, as an exact decimal string (`"0.00595"`).
+   */
+  readonly price_usd: string | null;
 }
 
 export interface ToolRunError {
@@ -4643,7 +4787,15 @@ export interface ToolUsageDay {
 
 export interface TransactionOut {
   readonly action: string | null;
+  /**
+   * Signed, in US dollars (exact decimal string): + money in, - spent.
+   */
+  readonly amount_usd: string | null;
   readonly balance_after: number;
+  /**
+   * `balance_after` in US dollars, as an exact decimal string.
+   */
+  readonly balance_after_usd: string | null;
   readonly created_at: string;
   /**
    * Signed: + credits in, - credits spent.
@@ -5037,13 +5189,25 @@ export interface WalletCreditsOut {
    */
   readonly available: number;
   /**
+   * `available` in US dollars, as an exact decimal string.
+   */
+  readonly available_usd: string | null;
+  /**
    * Credits in this wallet (global's is negative in debt).
    */
   readonly balance: number;
   /**
+   * `balance` in US dollars, as an exact decimal string.
+   */
+  readonly balance_usd: string | null;
+  /**
    * Held from it for work in progress.
    */
   readonly reserved: number;
+  /**
+   * `reserved` in US dollars, as an exact decimal string.
+   */
+  readonly reserved_usd: string | null;
 }
 
 /**

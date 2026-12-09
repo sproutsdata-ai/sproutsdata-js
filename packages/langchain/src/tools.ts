@@ -12,7 +12,7 @@
  * back to the model as an `{"error": {...}}` result it can correct, never as
  * an exception that ends the run. API failures the model can act on (404,
  * 409, 422, 429, 5xx, timeouts) come back the same way. What only the
- * application can fix (a rejected key, a missing scope, no credits) is thrown.
+ * application can fix (a rejected key, a missing scope, no funds) is thrown.
  */
 
 import { ToolMessage } from '@langchain/core/messages';
@@ -48,7 +48,7 @@ function isToolCall(value: unknown): value is ToolCall {
  *
  * Returns the toolset's canonical JSON string. Throws
  * `AuthenticationError`, `PermissionDeniedError` and
- * `InsufficientCreditsError`; every other failure is returned as data.
+ * `InsufficientFundsError`; every other failure is returned as data.
  */
 export abstract class SproutsDataTool extends StructuredTool<JSONSchema, Args, Args, string> {
   name: string;

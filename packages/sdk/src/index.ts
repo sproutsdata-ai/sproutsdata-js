@@ -28,7 +28,9 @@ export {
   ExportFailedError,
   FeatureNotAvailableError,
   GatewayError,
+  // eslint-disable-next-line @typescript-eslint/no-deprecated -- kept as an alias until the credit names are removed
   InsufficientCreditsError,
+  InsufficientFundsError,
   InternalServerError,
   InvalidRequestError,
   ListNameTakenError,
@@ -52,6 +54,8 @@ export type { AnyRecord, RecordTypes } from './core/records.js';
 export type { ServerSentEvent } from './core/sse.js';
 export type { RequestOptions } from './core/transport.js';
 export type { AnswerMeta } from './core/answer.js';
-export { canAfford, entityHit, lookupRef, missingValues, recordsOf, totalFor } from './resources/helpers.js';
+export { formatUsd, milliToUsd, usdToMilli } from './core/money.js';
+// eslint-disable-next-line @typescript-eslint/no-deprecated -- `canAfford` is kept until the credit names are removed
+export { canAfford, canAffordUsd, entityHit, lookupRef, missingValues, recordsOf, totalFor } from './resources/helpers.js';
 export type * from './types/index.js';
 export { VERSION } from './version.js';

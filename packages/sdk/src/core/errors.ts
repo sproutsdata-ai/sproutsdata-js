@@ -257,21 +257,24 @@ export class PermissionDeniedError extends APIError {}
 /** 403 `auth.workspace_required`: a signed-in user has not chosen a workspace. */
 export class WorkspaceRequiredError extends PermissionDeniedError {}
 
-/** 402: the workspace cannot pay for this call. Nothing was charged. Never retried. */
-export class InsufficientCreditsError extends APIError {
-  /** Credits the workspace has available now. */
-  get availableCredits(): number | undefined {
-    return numberIn(this.extra, 'available_credits');
-  }
-
-  /** Credits this call needs. */
-  get requiredCredits(): number | undefined {
-    return numberIn(this.extra, 'required_credits');
-  }
+/** 402: the balance cannot pay for this call (add funds, $10 minimum). Nothing was charged. Never retried. */
+export class InsufficientFundsError extends APIError {
+  /** What the workspace has available now, in US dollars (an exact decimal string). */
+  get availableUsd(): string | undefined { return stringIn(this.extra, 'available_usd'); }
+  /** What this call needs, in US dollars (an exact decimal string). */
+  get requiredUsd(): string | undefined { return stringIn(this.extra, 'required_usd'); }
+  /** @deprecated Use `availableUsd` (one old credit is one cent). */
+  get availableCredits(): number | undefined { return numberIn(this.extra, 'available_credits'); }
+  /** @deprecated Use `requiredUsd` (one old credit is one cent). */
+  get requiredCredits(): number | undefined { return numberIn(this.extra, 'required_credits'); }
 }
 
+/** @deprecated Renamed `InsufficientFundsError`; this is the same class. */
+export const InsufficientCreditsError: typeof InsufficientFundsError = InsufficientFundsError;
+/** @deprecated Renamed `InsufficientFundsError`. */ export type InsufficientCreditsError = InsufficientFundsError;
+
 /** 402 `credits.wallet_frozen`: SproutsData staff froze the wallet; contact support. */
-export class WalletFrozenError extends InsufficientCreditsError {}
+export class WalletFrozenError extends InsufficientFundsError {}
 
 /** 400 or 422: the request is invalid. `fieldErrors` says which field and why. */
 export class InvalidRequestError extends APIError {}
@@ -363,7 +366,7 @@ export class FeatureNotAvailableError extends APIError {}
 export class ServiceUnavailableError extends APIError {}
 
 /**
- * 503 `credits.refused`: the credits ledger refused to hold credits for this work. Nothing ran
+ * 503 `credits.refused`: the ledger refused to hold funds for this work. Nothing ran
  * and nothing was charged. Never retried: a repeat cannot help. Contact support with
  * `requestId`.
  */

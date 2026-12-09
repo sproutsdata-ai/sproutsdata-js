@@ -12,7 +12,7 @@ export class Search extends Resource {
    * Search the index: one page of results. Billed by the rows a search delivers: page 1 opens a
    * search session and costs the price list's base, which covers its first rows; a later page
    * costs only the rows it adds beyond those (often nothing). Calling for page 1 again opens a
-   * new session and is charged again; `meta.credits_charged` is what the page cost. A search
+   * new session and is charged again; `meta.charged_usd` is what the page cost. A search
    * that may have reached the server without an answer is retried with the `Idempotency-Key` it
    * was sent with, so the server charges it once.
    *
@@ -20,7 +20,7 @@ export class Search extends Resource {
    * `mode`, `partial_matches`, `fields`, `limit` and `cursor`). Document categories take their own `filters` and `sort`.
    *
    * @throws {ClientValidationError} The server would refuse these parameters (nothing is sent).
-   * @throws {InsufficientCreditsError} Not enough credits for the call.
+   * @throws {InsufficientFundsError} Not enough balance for the call.
    * @throws {CursorExpiredError} The cursor is older than 24 hours.
    */
   async search(params: SearchParams, options?: RequestOptions): Promise<W.SearchEnvelope> {

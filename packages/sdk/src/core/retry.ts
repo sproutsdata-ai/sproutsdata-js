@@ -7,7 +7,7 @@
  * never arrived is always retried; one whose work may have run (a timeout after sending, a
  * gateway's answer instead of the API's, a 500, the API's own timeout) only where a repeat is
  * free (`safe`) or recognised by its key (`keyed`); a deterministic answer never, nor one whose
- * code says a repeat cannot help (too many runs at once, a refused credit hold).
+ * code says a repeat cannot help (too many runs at once, a refused hold).
  */
 
 import { DEFAULTS } from '../generated/defaults.js';
@@ -79,7 +79,7 @@ export function consequence(
     return (
       'Its work may have run, and this call charges for the records it shows before it unlocks them, so it may ' +
       'have been charged. It was not repeated, because a repeat could be charged again; check ' +
-      'client.credits.transactions() before trying again.'
+      'client.balance.transactions() before trying again.'
     );
   }
   if (routeClass === 'once') {

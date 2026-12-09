@@ -48,6 +48,7 @@ export default {
       exports: () => client.exports.retrieve('j1'),
       history: () => client.history.list(),
       feedback: () => client.feedback.tags(),
+      balance: () => client.balance.retrieve(),
       credits: () => client.credits.retrieve(),
     };
     const answered = {};
@@ -80,7 +81,7 @@ try {
   const response = await mf.dispatchFetch('http://localhost/');
   const body = await response.json();
   const families = Object.keys(body.answered);
-  if (body.version !== manifest.version || body.calls !== families.length || body.refused !== 'ClientValidationError' || families.length !== 15) {
+  if (body.version !== manifest.version || body.calls !== families.length || body.refused !== 'ClientValidationError' || families.length !== 16) {
     throw new Error(`unexpected answer ${JSON.stringify(body)}`);
   }
   console.log(`ok   sproutsdata ${body.version} runs in workerd: ${String(families.length)} resource families answered, a refusal refused`);

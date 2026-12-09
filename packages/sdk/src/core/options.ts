@@ -104,7 +104,7 @@ export function checkApiKey(key: unknown): string {
     // The server would answer a bare 401; say why instead.
     throw new ClientValidationError(
       "Test keys ('sk_dsp_test_…') were retired: every key is now a live key, and its calls are charged " +
-        "to the workspace's credits. Create a key in the SproutsData dashboard.",
+        "to the workspace's balance. Create a key in the SproutsData dashboard.",
     );
   }
   if (key.length > DEFAULTS.apiKeyMaxLength || !DEFAULTS.apiKeyPattern.test(key)) {

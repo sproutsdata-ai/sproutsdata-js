@@ -24,7 +24,7 @@ describe.skipIf(STACK === undefined)('how a search is read, live', () => {
     const words = 'robotics companies in Germany';
     const unsaid = await sdk.search({ query: words, limit: 2 });
     const fast = await sdk.search({ query: words, mode: 'fast', limit: 2 });
-    const autoPrice = await sdk.credits.quote({ operation: 'search_auto', rows: 2 });
+    const autoPrice = await sdk.balance.quote({ operation: 'search_auto', rows: 2 });
     expect([unsaid.resolved_search?.mode, unsaid.resolved_search?.filters_source]).toEqual(['auto', 'parser']);
     expect(unsaid.meta.credits_charged).toBe(autoPrice.credits);
     expect([fast.resolved_search?.filters_source, fast.resolved_search?.parser_version]).toEqual(['none', 'none']);

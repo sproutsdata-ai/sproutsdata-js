@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0 — Unreleased
+
+- **Requires `sproutsdata` 0.2** (the peer range is now `>=0.2.0 <0.3.0`), which prices
+  everything in US dollars. Upgrade the two together. The docs say `InsufficientFundsError`, the new name of
+  `InsufficientCreditsError` (the same class), and `meta.charged_usd`.
+- Documents carry `charged_usd`, what the page cost in US dollars as an exact decimal string;
+  `credits_charged` is deprecated (one credit is one cent).
+
 ## 0.1.1 — 2026-12-09
 
 - Doc comments, the README and the package metadata write the company's name as

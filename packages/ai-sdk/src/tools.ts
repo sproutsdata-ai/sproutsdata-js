@@ -47,7 +47,7 @@ export interface SproutsDataToolsOptions extends ConnectionOptions, ToolsetOptio
  *
  * A tool resolves to the toolset's result object. It throws only what the
  * model cannot fix (`AuthenticationError`, `PermissionDeniedError`,
- * `InsufficientCreditsError`), and the AI SDK records a throw as a
+ * `InsufficientFundsError`), and the AI SDK records a throw as a
  * `tool-error` for the model rather than rejecting; add
  * {@link raiseSproutsDataErrors} to `stopWhen` to have them reject the call.
  */

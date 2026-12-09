@@ -1,9 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 — Unreleased
 
-- Works with `sproutsdata` 0.2 (the peer range is now `>=0.1.0 <0.3.0`), which prices
-  everything in US dollars. The docs say `InsufficientFundsError`, the new name of
+- **Requires `sproutsdata` 0.2** (the peer range is now `>=0.2.0 <0.3.0`), which prices
+  everything in US dollars. Upgrade the two together. The docs say `InsufficientFundsError`, the new name of
   `InsufficientCreditsError` (the same class), and `meta.charged_usd`.
 
 ## 0.1.1 — 2026-12-09

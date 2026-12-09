@@ -1,2 +1,2 @@
 /** Kept in sync with package.json; enforced by tests. */
-export const VERSION = '0.1.1';
+export const VERSION = '0.2.0';

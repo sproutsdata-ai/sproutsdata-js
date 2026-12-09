@@ -1,6 +1,6 @@
 # sproutsdata-js
 
-The official JavaScript and TypeScript SDK for the **Sprouts Data API**, and its
+The official JavaScript and TypeScript SDK for the **SproutsData API**, and its
 AI-framework adapters. Search and look up companies, people, patents, news,
 funding rounds, job openings and market research; map who knows whom; count a
 company's people; start agent runs; keep saved lists; and read credits, history and
@@ -8,9 +8,9 @@ feedback.
 
 | Package | Path | What it is |
 | --- | --- | --- |
-| `sproutsdata` | [`packages/sdk`](packages/sdk) | The SDK. `sproutsdata/tools` gives any function-calling model the three Sprouts tools |
-| `@sproutsdata.ai/ai-sdk` | [`packages/ai-sdk`](packages/ai-sdk) | The Sprouts tools for the [Vercel AI SDK](https://ai-sdk.dev) |
-| `@sproutsdata.ai/langchain` | [`packages/langchain`](packages/langchain) | The Sprouts tools as [LangChain](https://js.langchain.com) tools, and search as a retriever |
+| `sproutsdata` | [`packages/sdk`](packages/sdk) | The SDK. `sproutsdata/tools` gives any function-calling model the three SproutsData tools |
+| `@sproutsdata.ai/ai-sdk` | [`packages/ai-sdk`](packages/ai-sdk) | The SproutsData tools for the [Vercel AI SDK](https://ai-sdk.dev) |
+| `@sproutsdata.ai/langchain` | [`packages/langchain`](packages/langchain) | The SproutsData tools as [LangChain](https://js.langchain.com) tools, and search as a retriever |
 
 Each package versions independently. Upgrading from `sproutsdata@0.0.1`? Read
 the [migration guide](packages/sdk/MIGRATION.md).
@@ -73,7 +73,8 @@ else its LinkedIn page; a person by their LinkedIn URL; a document by its
 ## Tools for models
 
 `sproutsdata/tools` gives a model `sprouts_search`, `sprouts_similar` and
-`sprouts_entity_lookup` (the Sprouts MCP server's names, schemas and results)
+`sprouts_entity_lookup` (the SproutsData MCP server's schemas and results; it serves
+them as `sproutsdata_search`, `sproutsdata_similar_companies` and `sproutsdata_record_lookup`)
 for OpenAI, Anthropic or any function-calling model, without importing a
 provider SDK:
 
@@ -156,8 +157,8 @@ See [CONTRIBUTING.md](CONTRIBUTING.md#the-gate) for each step.
 
 The SDK code is released under the [MIT License](LICENSE).
 
-The licence covers this code only. Use of the Sprouts Data API, and of the data
-it returns, is governed by the Sprouts
+The licence covers this code only. Use of the SproutsData API, and of the data
+it returns, is governed by the SproutsData
 [Terms and Conditions](https://sproutsdata.ai/terms) and
 [Privacy Policy](https://sproutsdata.ai/privacy), or by your agreement with
 Sprouts Inc. if you have one.

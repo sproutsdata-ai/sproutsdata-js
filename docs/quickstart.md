@@ -12,7 +12,7 @@ You need:
    `fetch` (Deno, Bun, an edge runtime). The SDK has no runtime dependencies.
    It refuses to run in a browser: see
    [Authentication](authentication.md#keys-are-server-side-credentials).
-2. **An API key**, created in the Sprouts Data dashboard. Keys look like
+2. **An API key**, created in the SproutsData dashboard. Keys look like
    `sk_dsp_live_…`. Every key is a live key: each billed call is charged to the
    workspace's credits, and a new workspace starts with sign-up credits for
    evaluation.

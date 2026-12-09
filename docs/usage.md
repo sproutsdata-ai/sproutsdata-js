@@ -25,7 +25,7 @@ if (!canAfford(credits, 50)) console.warn('Fewer than 50 credits available');
 | `reserved` | Credits held for agent runs that have not settled. |
 | `available` | What can be spent now: the balance, less what is reserved and any debt. |
 | `debt` | Credits owed. |
-| `status` | The wallet's status. A `frozen` wallet spends nothing until Sprouts unfreezes it; a billed call then throws `WalletFrozenError`. |
+| `status` | The wallet's status. A `frozen` wallet spends nothing until SproutsData unfreezes it; a billed call then throws `WalletFrozenError`. |
 | `has_paid` | Whether the workspace has paid for credits. |
 | `rate_card` | The price list the workspace is billed on. |
 | `stale` | The balance was read from a cache while the ledger was unreachable. |

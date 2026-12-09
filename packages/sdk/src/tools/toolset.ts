@@ -1,5 +1,5 @@
 /**
- * `Toolset`: the three Sprouts tools over a `SproutsData` client.
+ * `Toolset`: the three SproutsData tools over a `SproutsData` client.
  *
  * A call goes through four steps, and only the third touches the network:
  *
@@ -101,7 +101,7 @@ function rowDomain(hit: SearchHit): string | undefined {
 }
 
 /**
- * The Sprouts tools over a `SproutsData` client.
+ * The SproutsData tools over a `SproutsData` client.
  *
  * ```ts
  * const tools = new Toolset(new SproutsData());

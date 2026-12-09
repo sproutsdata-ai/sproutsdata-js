@@ -61,7 +61,7 @@ const OPTION_NAMES: readonly string[] = Object.keys(OPTIONS_TAKEN);
 export function resolveOptions(options: ClientOptions = {}): ResolvedOptions {
   if (isBrowserLike()) {
     throw new ClientValidationError(
-      'The Sprouts Data API refuses an API key sent from a browser (any request with an Origin ' +
+      'The SproutsData API refuses an API key sent from a browser (any request with an Origin ' +
         'header), so this SDK runs on servers only: Node.js, Deno, Bun or an edge runtime.',
     );
   }
@@ -96,7 +96,7 @@ export function checkOptionNames(options: object): void {
 export function checkApiKey(key: unknown): string {
   if (typeof key !== 'string' || key === '') {
     throw new ClientValidationError(
-      `No API key. Pass \`apiKey\` or set ${DEFAULTS.env.apiKey}. Keys are created in the Sprouts Data ` +
+      `No API key. Pass \`apiKey\` or set ${DEFAULTS.env.apiKey}. Keys are created in the SproutsData ` +
         "dashboard and look like 'sk_dsp_live_…'.",
     );
   }
@@ -104,12 +104,12 @@ export function checkApiKey(key: unknown): string {
     // The server would answer a bare 401; say why instead.
     throw new ClientValidationError(
       "Test keys ('sk_dsp_test_…') were retired: every key is now a live key, and its calls are charged " +
-        "to the workspace's credits. Create a key in the Sprouts Data dashboard.",
+        "to the workspace's credits. Create a key in the SproutsData dashboard.",
     );
   }
   if (key.length > DEFAULTS.apiKeyMaxLength || !DEFAULTS.apiKeyPattern.test(key)) {
     throw new ClientValidationError(
-      "That is not a Sprouts Data API key: keys look like 'sk_dsp_live_…', at most " +
+      "That is not a SproutsData API key: keys look like 'sk_dsp_live_…', at most " +
         `${String(DEFAULTS.apiKeyMaxLength)} characters.`,
     );
   }

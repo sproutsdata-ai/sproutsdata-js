@@ -1,7 +1,7 @@
 # Migrating from sproutsdata 0.0.1
 
 This guide is for applications written against the published `sproutsdata@0.0.1`. The SDK
-now runs on a new version of the Sprouts Data API, and several calls were renamed, removed or
+now runs on a new version of the SproutsData API, and several calls were renamed, removed or
 reshaped on the way. Each section below shows the 0.0.1 code first and the current code after
 it.
 
@@ -363,7 +363,7 @@ console.log(usage.total_credits);
 import { canAfford } from 'sproutsdata';
 
 const balance = await client.credits.retrieve();
-if (balance.status === 'frozen') console.warn('The wallet is frozen: contact Sprouts support.');
+if (balance.status === 'frozen') console.warn('The wallet is frozen: contact SproutsData support.');
 if (canAfford(balance, 10)) {
   // ...
 }

@@ -1,10 +1,10 @@
 /**
- * The three Sprouts tools as LangChain `StructuredTool`s, over
+ * The three SproutsData tools as LangChain `StructuredTool`s, over
  * `sproutsdata/tools`.
  *
  * Each class is framework glue and nothing else. The name, the description
  * and the JSON Schema come from a `Toolset`'s `definitions()`, so a LangChain
- * agent sees exactly the contract the Sprouts MCP server and every other
+ * agent sees exactly the contract the SproutsData MCP server and every other
  * surface use. A call goes to `Toolset.run`, and the model
  * gets the toolset's canonical JSON back.
  *
@@ -44,7 +44,7 @@ function isToolCall(value: unknown): value is ToolCall {
 }
 
 /**
- * A Sprouts tool for LangChain, run by a `sproutsdata/tools` toolset.
+ * A SproutsData tool for LangChain, run by a `sproutsdata/tools` toolset.
  *
  * Returns the toolset's canonical JSON string. Throws
  * `AuthenticationError`, `PermissionDeniedError` and

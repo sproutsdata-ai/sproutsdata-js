@@ -1,8 +1,9 @@
 # Integrations
 
 Every integration gives a model the same three tools, `sprouts_search`,
-`sprouts_similar` and `sprouts_entity_lookup`, with the same names, input
-schemas and results as the Sprouts MCP server, because each one is built on
+`sprouts_similar` and `sprouts_entity_lookup`, with the same input schemas and
+results as the SproutsData MCP server (which serves them as
+`sproutsdata_search`, `sproutsdata_similar_companies` and `sproutsdata_record_lookup`), because each one is built on
 [`sproutsdata/tools`](../tools.md).
 
 ## Packages

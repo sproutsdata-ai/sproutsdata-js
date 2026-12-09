@@ -1,6 +1,6 @@
 # sproutsdata docs
 
-The JavaScript and TypeScript SDK for the Sprouts Data API: search and look up
+The JavaScript and TypeScript SDK for the SproutsData API: search and look up
 companies, people, patents, news, funding rounds, job openings and market
 research, map who knows whom, count a company's people, enrich the records you
 hold, start agent runs, and keep saved lists.
@@ -33,7 +33,7 @@ Upgrading from `sproutsdata@0.0.1`? Read the
 | [Saved lists and export](lists.md) | The workspace's saved lists, and CSV export of lists and search rows |
 | [Feedback](feedback.md) | Reporting on an answer, and voting on one |
 | [Credits and usage history](usage.md) | The balance, the ledger, the call history and daily totals |
-| [Tools for models](tools.md) | The three Sprouts tools for OpenAI, Anthropic and any function-calling model |
+| [Tools for models](tools.md) | The three SproutsData tools for OpenAI, Anthropic and any function-calling model |
 | [Integrations](integrations/README.md) | The Vercel AI SDK and LangChain packages, and other frameworks |
 
 ## Elsewhere

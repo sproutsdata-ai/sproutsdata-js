@@ -1,8 +1,9 @@
 {
   "name": "@sproutsdata.ai/langchain",
-  "version": "0.1.0",
-  "description": "The Sprouts Data tools (search, look-alike and entity lookup) and search retriever for LangChain.",
+  "version": "0.1.1",
+  "description": "The SproutsData tools (search, look-alike and entity lookup) and search retriever for LangChain.",
   "license": "MIT",
+  "author": "SproutsData <support@sprouts.ai>",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/sproutsdata-ai/sproutsdata-js.git",

@@ -16,7 +16,7 @@
       "Retry-After": "2"
     },
     "body": {
-      "type": "https://docs.sprouts.ai/errors/quota-burst-exceeded",
+      "type": "https://dashboard.sproutsdata.ai/errors/quota-burst-exceeded",
       "title": "Too many requests",
       "status": 429,
       "code": "quota.burst_exceeded",

@@ -19,7 +19,7 @@ The SDK sends the key in `X-API-Key` and nowhere else.
 sk_dsp_live_<secret>
 ```
 
-Keys are created in the Sprouts Data dashboard. The client checks the shape of
+Keys are created in the SproutsData dashboard. The client checks the shape of
 the key before it sends anything: `sk_dsp_live_`, then the secret, at most 200
 characters. A key with a trailing newline (a common
 copy-paste accident) is refused with a `ClientValidationError`. The secret may
@@ -129,7 +129,7 @@ For a web application, your server holds the key and calls the API; the browser
 calls your server:
 
 ```
-browser  --(your auth)-->  your server  --(X-API-Key)-->  Sprouts Data API
+browser  --(your auth)-->  your server  --(X-API-Key)-->  SproutsData API
 ```
 
 If a server-side call fails with 401 although the key is valid, check whether
@@ -181,7 +181,7 @@ are still read when the new names are unset, with a deprecation warning; they
 stop being read at 1.0.
 
 The constructor sends nothing. It throws `ClientValidationError` when the key
-is missing or not a Sprouts Data key, when `baseUrl` is not an absolute
+is missing or not a SproutsData key, when `baseUrl` is not an absolute
 `https://` URL (plain `http://` only for `localhost` and `127.0.0.1`), when
 `timeoutMs` is not a positive number, when `maxRetries` is negative or not a
 whole number, when `defaultHeaders` sets `Origin`, `Referer` or a header the

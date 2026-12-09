@@ -39,18 +39,18 @@
     "@eslint-community/eslint-plugin-eslint-comments": "^4.8.1",
     "@eslint/js": "^10.0.1",
     "@size-limit/preset-small-lib": "^14.3.0",
-    "@types/node": "^22.20.5",
-    "@vitest/coverage-v8": "^5.1.0",
+    "@types/node": "^26.6.11",
+    "@vitest/coverage-v8": "^5.1.2",
     "ajv": "8.20.0",
     "ajv-formats": "3.0.1",
-    "dependency-cruiser": "^18.7.2",
-    "eslint": "^10.14.0",
+    "dependency-cruiser": "^18.9.0",
+    "eslint": "^10.16.0",
     "miniflare": "^4.20260730.0",
     "publint": "^0.3.25",
     "size-limit": "^14.3.0",
     "tsup": "^9.0.0",
-    "typescript": "~6.0.3",
-    "typescript-eslint": "^8.72.2",
-    "vitest": "^5.1.0"
+    "typescript": "~7.0.2",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
   }
 }

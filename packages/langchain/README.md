@@ -4,6 +4,8 @@ The Sprouts tools (search, look-alike search and entity lookup) as
 [LangChain](https://js.langchain.com) tools, and Sprouts search as a retriever.
 A thin layer over the [`sproutsdata`](https://github.com/sproutsdata-ai/sproutsdata-js/tree/main/packages/sdk) SDK.
 
+Website: https://sproutsdata.ai/?utm_source=langchain_js&utm_medium=directory&utm_campaign=p0_listings&utm_content=m-017
+
 The tools are `sproutsdata/tools`: the same names (`sprouts_search`,
 `sprouts_similar`, `sprouts_entity_lookup`), input schemas and result shape as
 the Sprouts MCP server, the OpenAI and Anthropic helpers in the SDK, the

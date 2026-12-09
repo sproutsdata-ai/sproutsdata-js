@@ -2272,6 +2272,21 @@
           }
         },
         {
+          "description": "`credits_charged` in US dollars, as an exact decimal string.",
+          "name": "charged_usd",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        },
+        {
           "default": 0.0,
           "description": "Credits this call charged: the lookup price for each record shown whole that the workspace had not unlocked in the last 90 days.",
           "name": "credits_charged",
@@ -2465,6 +2480,21 @@
       "description": "Exactly one of the answers is set, named by ``route``.",
       "direction": "output",
       "fields": [
+        {
+          "description": "`credits_charged` in US dollars, as an exact decimal string.",
+          "name": "charged_usd",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        },
         {
           "name": "compare",
           "required": false,
@@ -5070,6 +5100,21 @@
               }
             ]
           }
+        },
+        {
+          "description": "Top up when the available balance falls below this, in US dollars.",
+          "name": "threshold_usd",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
         }
       ],
       "kind": "object",
@@ -5083,9 +5128,9 @@
         {
           "constraints": {
             "maximum": 1000000000.0,
-            "minimum": 1.0
+            "minimum": 1000.0
           },
-          "description": "What each top-up buys, in US cents.",
+          "description": "What each top-up buys, in US cents ($10+).",
           "name": "amount_cents",
           "required": true,
           "type": {
@@ -5123,11 +5168,36 @@
             "maximum": 1000000000.0,
             "minimum": 0.001
           },
-          "description": "Buy when available credits fall below this.",
+          "description": "Deprecated: the threshold in old credits. Send `threshold_usd`.",
           "name": "threshold_credits",
-          "required": true,
+          "required": false,
           "type": {
-            "prim": "number"
+            "union": [
+              {
+                "prim": "number"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        },
+        {
+          "description": "Buy when the available balance falls below this many US dollars.",
+          "name": "threshold_usd",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "number"
+              },
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
           }
         }
       ],
@@ -5154,7 +5224,7 @@
           }
         },
         {
-          "description": "The largest purchase.",
+          "description": "The largest top-up.",
           "name": "max_cents",
           "required": true,
           "type": {
@@ -5162,11 +5232,27 @@
           }
         },
         {
-          "description": "The smallest purchase.",
+          "description": "`max_cents` in US dollars.",
+          "name": "max_usd",
+          "required": true,
+          "type": {
+            "prim": "string"
+          }
+        },
+        {
+          "description": "The smallest top-up ($10).",
           "name": "min_cents",
           "required": true,
           "type": {
             "prim": "integer"
+          }
+        },
+        {
+          "description": "`min_cents` in US dollars (`\"10.00\"`).",
+          "name": "min_usd",
+          "required": true,
+          "type": {
+            "prim": "string"
           }
         },
         {
@@ -5208,10 +5294,40 @@
           }
         },
         {
+          "description": "The balance that amount buys today, in US dollars.",
+          "name": "balance_usd",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        },
+        {
           "name": "bonus_credits",
           "required": true,
           "type": {
             "prim": "number"
+          }
+        },
+        {
+          "description": "`bonus_credits` in US dollars, as an exact decimal string.",
+          "name": "bonus_usd",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
           }
         },
         {
@@ -5239,10 +5355,40 @@
           }
         },
         {
+          "description": "The balance the amount buys, in US dollars.",
+          "name": "balance_usd",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        },
+        {
           "name": "bonus_credits",
           "required": true,
           "type": {
             "prim": "number"
+          }
+        },
+        {
+          "description": "`bonus_credits` in US dollars, as an exact decimal string.",
+          "name": "bonus_usd",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
           }
         },
         {
@@ -5401,9 +5547,9 @@
         {
           "constraints": {
             "maximum": 1000000000.0,
-            "minimum": 1.0
+            "minimum": 1000.0
           },
-          "description": "What the buyer pays, in US cents.",
+          "description": "What the buyer pays, in US cents ($10 at least).",
           "name": "amount_cents",
           "required": true,
           "type": {
@@ -5428,6 +5574,21 @@
           }
         },
         {
+          "description": "What can be spent now, in US dollars (exact decimal string).",
+          "name": "available_usd",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        },
+        {
           "description": "Credits in all three wallets (negative while in debt).",
           "name": "balance",
           "required": true,
@@ -5436,11 +5597,41 @@
           }
         },
         {
+          "description": "The balance in US dollars (exact decimal string), all three wallets.",
+          "name": "balance_usd",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        },
+        {
           "description": "Owed after a refund or dispute; repaid first.",
           "name": "debt",
           "required": true,
           "type": {
             "prim": "number"
+          }
+        },
+        {
+          "description": "`debt` in US dollars, as an exact decimal string.",
+          "name": "debt_usd",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
           }
         },
         {
@@ -5465,6 +5656,21 @@
           "required": true,
           "type": {
             "prim": "number"
+          }
+        },
+        {
+          "description": "`reserved` in US dollars, as an exact decimal string.",
+          "name": "reserved_usd",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
           }
         },
         {
@@ -7743,6 +7949,21 @@
       "direction": "output",
       "fields": [
         {
+          "description": "`credits_charged` in US dollars, as an exact decimal string.",
+          "name": "charged_usd",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        },
+        {
           "name": "counts",
           "required": true,
           "type": {
@@ -7929,6 +8150,21 @@
           "required": true,
           "type": {
             "prim": "integer"
+          }
+        },
+        {
+          "description": "`credits_used` in US dollars, as an exact decimal string.",
+          "name": "used_usd",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
           }
         },
         {
@@ -8302,6 +8538,21 @@
       "direction": "output",
       "fields": [
         {
+          "description": "`credits_charged` in US dollars, as an exact decimal string.",
+          "name": "charged_usd",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        },
+        {
           "name": "created_at",
           "required": true,
           "type": {
@@ -8633,6 +8884,21 @@
           }
         },
         {
+          "description": "`credits_used` in US dollars, as an exact decimal string.",
+          "name": "used_usd",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        },
+        {
           "description": "Values newly found and charged for, one each whatever the field; rows on the Do-Not-Contact list are left out. For a lookup cut by its deadline: those found in the call.",
           "name": "values_found",
           "required": true,
@@ -8707,6 +8973,21 @@
           "required": true,
           "type": {
             "prim": "string"
+          }
+        },
+        {
+          "description": "`credits` in US dollars, as an exact decimal string.",
+          "name": "usd",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
           }
         },
         {
@@ -13433,6 +13714,21 @@
           "type": {
             "prim": "integer"
           }
+        },
+        {
+          "description": "`credits` in US dollars, as an exact decimal string.",
+          "name": "usd",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
         }
       ],
       "kind": "object",
@@ -13501,6 +13797,21 @@
           "required": true,
           "type": {
             "prim": "integer"
+          }
+        },
+        {
+          "description": "`total_credits` in US dollars, as an exact decimal string.",
+          "name": "total_usd",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
           }
         }
       ],
@@ -18378,6 +18689,21 @@
           }
         },
         {
+          "description": "`available` in US dollars, as an exact decimal string.",
+          "name": "available_usd",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        },
+        {
           "description": "`page`: these rows of a search; `records`: per record found; `call`: flat, whatever it returns; `run`: an agent run at that effort; `run_up_to`: `auto` holds this much and is charged at the effort it chooses; `values_up_to`: enrichment holds this much (every value asked for) and is charged only for the values newly found.",
           "name": "basis",
           "required": true,
@@ -18440,6 +18766,21 @@
           "required": true,
           "type": {
             "prim": "string"
+          }
+        },
+        {
+          "description": "What the call would be charged, in US dollars (exact decimal string).",
+          "name": "usd",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
           }
         }
       ],
@@ -20353,6 +20694,36 @@
           }
         },
         {
+          "description": "What the workspace has available after this request, in US dollars (exact decimal string). null when not metered or not known just now.",
+          "name": "balance_usd",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        },
+        {
+          "description": "What this request cost, in US dollars (exact decimal string). null when not metered.",
+          "name": "charged_usd",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        },
+        {
           "default": "api_key",
           "name": "credential",
           "required": false,
@@ -20507,6 +20878,21 @@
           "required": true,
           "type": {
             "prim": "string"
+          }
+        },
+        {
+          "description": "`credits_charged` in US dollars, as an exact decimal string.",
+          "name": "charged_usd",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
           }
         },
         {
@@ -21019,6 +21405,21 @@
       "direction": "output",
       "fields": [
         {
+          "description": "`credits_charged` in US dollars, as an exact decimal string.",
+          "name": "charged_usd",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        },
+        {
           "name": "coverage",
           "required": false,
           "type": {
@@ -21348,6 +21749,21 @@
           "required": true,
           "type": {
             "prim": "string"
+          }
+        },
+        {
+          "description": "`credits_charged` in US dollars, as an exact decimal string.",
+          "name": "charged_usd",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
           }
         },
         {
@@ -23722,6 +24138,21 @@
           }
         },
         {
+          "description": "`min_credits` in US dollars, as an exact decimal string (`\"0.00595\"`).",
+          "name": "min_usd",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        },
+        {
           "name": "name",
           "required": true,
           "type": {
@@ -23821,6 +24252,21 @@
           }
         },
         {
+          "description": "`min_credits` in US dollars, as an exact decimal string (`\"0.00595\"`).",
+          "name": "min_usd",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        },
+        {
           "name": "name",
           "required": true,
           "type": {
@@ -23910,7 +24356,7 @@
     },
     "ToolPrice": {
       "additional": false,
-      "description": "What a run of the tool costs, as the API charges it. `per_10_records`: `credits` for each 10 records a run returns (10 records are one block, 11 are two). `per_call`: a tool that answers with one record costs `credits` a call. `max_credits` is a run of the most records the tool can return. `source` says where a charged price comes from: `admin`, a price set for the tool, or `catalog`, the Tools service's own price, the default. A tool with no price (`charged: false`, `credits: 0`, no `source`) cannot run. New bases and sources may be added.",
+      "description": "What a run of the tool costs, as the API charges it. `per_10_records`: `usd` (US dollars; `credits`, deprecated, is the same in credits, one credit a cent) for each 10 records a run returns (10 records are one block, 11 are two). `per_call`: a tool that answers with one record costs `usd` a call. `max_usd` (`max_credits`) is a run of the most records the tool can return. `source` says where a charged price comes from: `admin`, a price set for the tool, or `catalog`, the Tools service's own price, the default. A tool with no price (`charged: false`, `credits: 0`, no `source`) cannot run. New bases and sources may be added.",
       "direction": "output",
       "fields": [
         {
@@ -23942,6 +24388,21 @@
           }
         },
         {
+          "description": "`max_credits` in US dollars, as an exact decimal string (`\"0.00595\"`).",
+          "name": "max_usd",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        },
+        {
           "name": "record_block",
           "required": true,
           "type": {
@@ -23961,6 +24422,21 @@
               }
             ]
           }
+        },
+        {
+          "description": "`credits` in US dollars, as an exact decimal string (`\"0.00595\"`).",
+          "name": "usd",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
         }
       ],
       "kind": "object",
@@ -23969,7 +24445,7 @@
     },
     "ToolQuote": {
       "additional": false,
-      "description": "What one input would cost, before it runs; free. `max_credits` is what a run of it holds (the records it can return, priced per 10) and the most it can be charged. `runnable: false` (and `available: false`): the tool cannot run, and `not_runnable_reason` says why.",
+      "description": "What one input would cost, before it runs; free. `max_usd` (`max_credits` in deprecated credits) is what a run of it holds (the records it can return, priced per 10) and the most it can be charged. `runnable: false` (and `available: false`): the tool cannot run, and `not_runnable_reason` says why.",
       "direction": "output",
       "fields": [
         {
@@ -23984,6 +24460,21 @@
           "required": true,
           "type": {
             "prim": "number"
+          }
+        },
+        {
+          "description": "`max_credits` in US dollars, as an exact decimal string (`\"0.00595\"`).",
+          "name": "max_usd",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
           }
         },
         {
@@ -24051,9 +24542,24 @@
     },
     "ToolRunCost": {
       "additional": false,
-      "description": "What the run cost. Until the run is settled (read once it has ended) `credits_charged` is 0 and `price_credits` null; then both are the charge. Only a `succeeded` run is charged.",
+      "description": "What the run cost. Until the run is settled (read once it has ended) `charged_usd` is `\"0.00\"` (`credits_charged` 0) and `price_usd` (`price_credits`) null; then both are the charge, in US dollars (and in deprecated credits). Only a `succeeded` run is charged.",
       "direction": "output",
       "fields": [
+        {
+          "description": "`credits_charged` in US dollars, as an exact decimal string (`\"0.00595\"`).",
+          "name": "charged_usd",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        },
         {
           "name": "credits_charged",
           "required": true,
@@ -24068,6 +24574,21 @@
             "union": [
               {
                 "prim": "number"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        },
+        {
+          "description": "`price_credits` in US dollars, as an exact decimal string (`\"0.00595\"`).",
+          "name": "price_usd",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "string"
               },
               {
                 "prim": "null"
@@ -24839,10 +25360,40 @@
           }
         },
         {
+          "description": "Signed, in US dollars (exact decimal string): + money in, - spent.",
+          "name": "amount_usd",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        },
+        {
           "name": "balance_after",
           "required": true,
           "type": {
             "prim": "number"
+          }
+        },
+        {
+          "description": "`balance_after` in US dollars, as an exact decimal string.",
+          "name": "balance_after_usd",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
           }
         },
         {
@@ -26591,6 +27142,21 @@
           }
         },
         {
+          "description": "`available` in US dollars, as an exact decimal string.",
+          "name": "available_usd",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        },
+        {
           "description": "Credits in this wallet (global's is negative in debt).",
           "name": "balance",
           "required": true,
@@ -26599,11 +27165,41 @@
           }
         },
         {
+          "description": "`balance` in US dollars, as an exact decimal string.",
+          "name": "balance_usd",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        },
+        {
           "description": "Held from it for work in progress.",
           "name": "reserved",
           "required": true,
           "type": {
             "prim": "number"
+          }
+        },
+        {
+          "description": "`reserved` in US dollars, as an exact decimal string.",
+          "name": "reserved_usd",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
           }
         }
       ],

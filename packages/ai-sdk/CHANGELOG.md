@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Works with `sproutsdata` 0.2 (the peer range is now `>=0.1.0 <0.3.0`), which prices
+  everything in US dollars. The docs say `InsufficientFundsError`, the new name of
+  `InsufficientCreditsError` (the same class), and `meta.charged_usd`.
+
 ## 0.1.1 — 2026-12-09
 
 - Doc comments, the README and the package metadata write the company's name as

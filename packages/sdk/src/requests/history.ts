@@ -1,4 +1,4 @@
-/** The queries of the usage history, metrics and the credit ledger. */
+/** The queries of the usage history, metrics and the ledger. */
 
 import type { HistoryParams, PageParams, TimeWindow } from '../types/index.js';
 import { chars, checkLimit, refuse } from './build.js';
@@ -33,7 +33,7 @@ export function windowQuery(window: TimeWindow): WindowQuery {
   return { ...(from === undefined ? {} : { from }), ...(to === undefined ? {} : { to }) };
 }
 
-/** The query of a page of the credit ledger. */
+/** The query of a page of the ledger. */
 export function ledgerQuery<T extends { readonly limit?: number }>(params: T): T {
   checkLimit('credits.transactions', 'limit', params.limit, MAX_PAGE_SIZE);
   return params;

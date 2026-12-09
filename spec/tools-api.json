@@ -212,6 +212,18 @@
             "title": "Min Credits",
             "type": "number"
           },
+          "min_usd": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "`min_credits` in US dollars, as an exact decimal string (`\"0.00595\"`).",
+            "title": "Min Usd"
+          },
           "name": {
             "title": "Name",
             "type": "string"
@@ -290,6 +302,18 @@
             "title": "Min Credits",
             "type": "number"
           },
+          "min_usd": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "`min_credits` in US dollars, as an exact decimal string (`\"0.00595\"`).",
+            "title": "Min Usd"
+          },
           "name": {
             "title": "Name",
             "type": "string"
@@ -363,7 +387,7 @@
         "type": "object"
       },
       "ToolPrice": {
-        "description": "What a run of the tool costs, as the API charges it. `per_10_records`: `credits` for each 10 records a run returns (10 records are one block, 11 are two). `per_call`: a tool that answers with one record costs `credits` a call. `max_credits` is a run of the most records the tool can return. `source` says where a charged price comes from: `admin`, a price set for the tool, or `catalog`, the Tools service's own price, the default. A tool with no price (`charged: false`, `credits: 0`, no `source`) cannot run. New bases and sources may be added.",
+        "description": "What a run of the tool costs, as the API charges it. `per_10_records`: `usd` (US dollars; `credits`, deprecated, is the same in credits, one credit a cent) for each 10 records a run returns (10 records are one block, 11 are two). `per_call`: a tool that answers with one record costs `usd` a call. `max_usd` (`max_credits`) is a run of the most records the tool can return. `source` says where a charged price comes from: `admin`, a price set for the tool, or `catalog`, the Tools service's own price, the default. A tool with no price (`charged: false`, `credits: 0`, no `source`) cannot run. New bases and sources may be added.",
         "properties": {
           "basis": {
             "title": "Basis",
@@ -381,6 +405,18 @@
             "title": "Max Credits",
             "type": "number"
           },
+          "max_usd": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "`max_credits` in US dollars, as an exact decimal string (`\"0.00595\"`).",
+            "title": "Max Usd"
+          },
           "record_block": {
             "title": "Record Block",
             "type": "integer"
@@ -392,6 +428,18 @@
             ],
             "title": "Source",
             "type": "string"
+          },
+          "usd": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "`credits` in US dollars, as an exact decimal string (`\"0.00595\"`).",
+            "title": "Usd"
           }
         },
         "required": [
@@ -405,7 +453,7 @@
         "type": "object"
       },
       "ToolQuote": {
-        "description": "What one input would cost, before it runs; free. `max_credits` is what a run of it holds (the records it can return, priced per 10) and the most it can be charged. `runnable: false` (and `available: false`): the tool cannot run, and `not_runnable_reason` says why.",
+        "description": "What one input would cost, before it runs; free. `max_usd` (`max_credits` in deprecated credits) is what a run of it holds (the records it can return, priced per 10) and the most it can be charged. `runnable: false` (and `available: false`): the tool cannot run, and `not_runnable_reason` says why.",
         "properties": {
           "available": {
             "title": "Available",
@@ -414,6 +462,18 @@
           "max_credits": {
             "title": "Max Credits",
             "type": "number"
+          },
+          "max_usd": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "`max_credits` in US dollars, as an exact decimal string (`\"0.00595\"`).",
+            "title": "Max Usd"
           },
           "not_runnable_reason": {
             "anyOf": [
@@ -468,8 +528,20 @@
         "type": "object"
       },
       "ToolRunCost": {
-        "description": "What the run cost. Until the run is settled (read once it has ended) `credits_charged` is 0 and `price_credits` null; then both are the charge. Only a `succeeded` run is charged.",
+        "description": "What the run cost. Until the run is settled (read once it has ended) `charged_usd` is `\"0.00\"` (`credits_charged` 0) and `price_usd` (`price_credits`) null; then both are the charge, in US dollars (and in deprecated credits). Only a `succeeded` run is charged.",
         "properties": {
+          "charged_usd": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "`credits_charged` in US dollars, as an exact decimal string (`\"0.00595\"`).",
+            "title": "Charged Usd"
+          },
           "credits_charged": {
             "title": "Credits Charged",
             "type": "number"
@@ -484,6 +556,18 @@
               }
             ],
             "title": "Price Credits"
+          },
+          "price_usd": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "`price_credits` in US dollars, as an exact decimal string (`\"0.00595\"`).",
+            "title": "Price Usd"
           }
         },
         "required": [
@@ -1093,7 +1177,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "Too many requests (`quota.burst_exceeded`), too many runs going for the workspace (`tools.too_many_runs`), the Tools service is busy (`tools.busy`), the workspace's daily spend cap is reached (`tools.spend_cap_exceeded`), or a workspace that has never bought credits has spent its daily free allowance (`credits.free_daily_cap`). See `Retry-After`."
+            "description": "Too many requests (`quota.burst_exceeded`), too many runs going for the workspace (`tools.too_many_runs`), the Tools service is busy (`tools.busy`), the workspace's daily spend cap is reached (`tools.spend_cap_exceeded`), or a workspace that has never added funds has spent its daily free allowance (`credits.free_daily_cap`). See `Retry-After`."
           },
           "503": {
             "content": {
@@ -1218,7 +1302,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "Too many requests (`quota.burst_exceeded`), too many runs going for the workspace (`tools.too_many_runs`), the Tools service is busy (`tools.busy`), the workspace's daily spend cap is reached (`tools.spend_cap_exceeded`), or a workspace that has never bought credits has spent its daily free allowance (`credits.free_daily_cap`). See `Retry-After`."
+            "description": "Too many requests (`quota.burst_exceeded`), too many runs going for the workspace (`tools.too_many_runs`), the Tools service is busy (`tools.busy`), the workspace's daily spend cap is reached (`tools.spend_cap_exceeded`), or a workspace that has never added funds has spent its daily free allowance (`credits.free_daily_cap`). See `Retry-After`."
           },
           "503": {
             "content": {
@@ -1329,7 +1413,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "Too many requests (`quota.burst_exceeded`), too many runs going for the workspace (`tools.too_many_runs`), the Tools service is busy (`tools.busy`), the workspace's daily spend cap is reached (`tools.spend_cap_exceeded`), or a workspace that has never bought credits has spent its daily free allowance (`credits.free_daily_cap`). See `Retry-After`."
+            "description": "Too many requests (`quota.burst_exceeded`), too many runs going for the workspace (`tools.too_many_runs`), the Tools service is busy (`tools.busy`), the workspace's daily spend cap is reached (`tools.spend_cap_exceeded`), or a workspace that has never added funds has spent its daily free allowance (`credits.free_daily_cap`). See `Retry-After`."
           },
           "503": {
             "content": {
@@ -1482,7 +1566,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "Too many requests (`quota.burst_exceeded`), too many runs going for the workspace (`tools.too_many_runs`), the Tools service is busy (`tools.busy`), the workspace's daily spend cap is reached (`tools.spend_cap_exceeded`), or a workspace that has never bought credits has spent its daily free allowance (`credits.free_daily_cap`). See `Retry-After`."
+            "description": "Too many requests (`quota.burst_exceeded`), too many runs going for the workspace (`tools.too_many_runs`), the Tools service is busy (`tools.busy`), the workspace's daily spend cap is reached (`tools.spend_cap_exceeded`), or a workspace that has never added funds has spent its daily free allowance (`credits.free_daily_cap`). See `Retry-After`."
           },
           "503": {
             "content": {
@@ -1584,7 +1668,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "Not enough credits to hold the run (`credits.insufficient`, with `available_credits` and `required_credits`), or the wallet is frozen (`credits.wallet_frozen`). Nothing was held."
+            "description": "Not enough balance to hold the run (`credits.insufficient`, with `available_usd` and `required_usd`), or the wallet is frozen (`credits.wallet_frozen`). Nothing was held."
           },
           "403": {
             "content": {
@@ -1661,7 +1745,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "Too many requests (`quota.burst_exceeded`), too many runs going for the workspace (`tools.too_many_runs`), the Tools service is busy (`tools.busy`), the workspace's daily spend cap is reached (`tools.spend_cap_exceeded`), or a workspace that has never bought credits has spent its daily free allowance (`credits.free_daily_cap`). See `Retry-After`."
+            "description": "Too many requests (`quota.burst_exceeded`), too many runs going for the workspace (`tools.too_many_runs`), the Tools service is busy (`tools.busy`), the workspace's daily spend cap is reached (`tools.spend_cap_exceeded`), or a workspace that has never added funds has spent its daily free allowance (`credits.free_daily_cap`). See `Retry-After`."
           },
           "503": {
             "content": {
@@ -1776,7 +1860,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "Too many requests (`quota.burst_exceeded`), too many runs going for the workspace (`tools.too_many_runs`), the Tools service is busy (`tools.busy`), the workspace's daily spend cap is reached (`tools.spend_cap_exceeded`), or a workspace that has never bought credits has spent its daily free allowance (`credits.free_daily_cap`). See `Retry-After`."
+            "description": "Too many requests (`quota.burst_exceeded`), too many runs going for the workspace (`tools.too_many_runs`), the Tools service is busy (`tools.busy`), the workspace's daily spend cap is reached (`tools.spend_cap_exceeded`), or a workspace that has never added funds has spent its daily free allowance (`credits.free_daily_cap`). See `Retry-After`."
           },
           "503": {
             "content": {
@@ -1885,7 +1969,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "Too many requests (`quota.burst_exceeded`), too many runs going for the workspace (`tools.too_many_runs`), the Tools service is busy (`tools.busy`), the workspace's daily spend cap is reached (`tools.spend_cap_exceeded`), or a workspace that has never bought credits has spent its daily free allowance (`credits.free_daily_cap`). See `Retry-After`."
+            "description": "Too many requests (`quota.burst_exceeded`), too many runs going for the workspace (`tools.too_many_runs`), the Tools service is busy (`tools.busy`), the workspace's daily spend cap is reached (`tools.spend_cap_exceeded`), or a workspace that has never added funds has spent its daily free allowance (`credits.free_daily_cap`). See `Retry-After`."
           },
           "503": {
             "content": {
@@ -2018,7 +2102,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "Too many requests (`quota.burst_exceeded`), too many runs going for the workspace (`tools.too_many_runs`), the Tools service is busy (`tools.busy`), the workspace's daily spend cap is reached (`tools.spend_cap_exceeded`), or a workspace that has never bought credits has spent its daily free allowance (`credits.free_daily_cap`). See `Retry-After`."
+            "description": "Too many requests (`quota.burst_exceeded`), too many runs going for the workspace (`tools.too_many_runs`), the Tools service is busy (`tools.busy`), the workspace's daily spend cap is reached (`tools.spend_cap_exceeded`), or a workspace that has never added funds has spent its daily free allowance (`credits.free_daily_cap`). See `Retry-After`."
           },
           "503": {
             "content": {
@@ -2129,7 +2213,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "Too many requests (`quota.burst_exceeded`), too many runs going for the workspace (`tools.too_many_runs`), the Tools service is busy (`tools.busy`), the workspace's daily spend cap is reached (`tools.spend_cap_exceeded`), or a workspace that has never bought credits has spent its daily free allowance (`credits.free_daily_cap`). See `Retry-After`."
+            "description": "Too many requests (`quota.burst_exceeded`), too many runs going for the workspace (`tools.too_many_runs`), the Tools service is busy (`tools.busy`), the workspace's daily spend cap is reached (`tools.spend_cap_exceeded`), or a workspace that has never added funds has spent its daily free allowance (`credits.free_daily_cap`). See `Retry-After`."
           },
           "503": {
             "content": {
@@ -2288,7 +2372,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "Too many requests (`quota.burst_exceeded`), too many runs going for the workspace (`tools.too_many_runs`), the Tools service is busy (`tools.busy`), the workspace's daily spend cap is reached (`tools.spend_cap_exceeded`), or a workspace that has never bought credits has spent its daily free allowance (`credits.free_daily_cap`). See `Retry-After`."
+            "description": "Too many requests (`quota.burst_exceeded`), too many runs going for the workspace (`tools.too_many_runs`), the Tools service is busy (`tools.busy`), the workspace's daily spend cap is reached (`tools.spend_cap_exceeded`), or a workspace that has never added funds has spent its daily free allowance (`credits.free_daily_cap`). See `Retry-After`."
           },
           "503": {
             "content": {
@@ -2411,7 +2495,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "Too many requests (`quota.burst_exceeded`), too many runs going for the workspace (`tools.too_many_runs`), the Tools service is busy (`tools.busy`), the workspace's daily spend cap is reached (`tools.spend_cap_exceeded`), or a workspace that has never bought credits has spent its daily free allowance (`credits.free_daily_cap`). See `Retry-After`."
+            "description": "Too many requests (`quota.burst_exceeded`), too many runs going for the workspace (`tools.too_many_runs`), the Tools service is busy (`tools.busy`), the workspace's daily spend cap is reached (`tools.spend_cap_exceeded`), or a workspace that has never added funds has spent its daily free allowance (`credits.free_daily_cap`). See `Retry-After`."
           },
           "503": {
             "content": {
@@ -2566,7 +2650,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "Too many requests (`quota.burst_exceeded`), too many runs going for the workspace (`tools.too_many_runs`), the Tools service is busy (`tools.busy`), the workspace's daily spend cap is reached (`tools.spend_cap_exceeded`), or a workspace that has never bought credits has spent its daily free allowance (`credits.free_daily_cap`). See `Retry-After`."
+            "description": "Too many requests (`quota.burst_exceeded`), too many runs going for the workspace (`tools.too_many_runs`), the Tools service is busy (`tools.busy`), the workspace's daily spend cap is reached (`tools.spend_cap_exceeded`), or a workspace that has never added funds has spent its daily free allowance (`credits.free_daily_cap`). See `Retry-After`."
           },
           "503": {
             "content": {
@@ -2690,7 +2774,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "Too many requests (`quota.burst_exceeded`), too many runs going for the workspace (`tools.too_many_runs`), the Tools service is busy (`tools.busy`), the workspace's daily spend cap is reached (`tools.spend_cap_exceeded`), or a workspace that has never bought credits has spent its daily free allowance (`credits.free_daily_cap`). See `Retry-After`."
+            "description": "Too many requests (`quota.burst_exceeded`), too many runs going for the workspace (`tools.too_many_runs`), the Tools service is busy (`tools.busy`), the workspace's daily spend cap is reached (`tools.spend_cap_exceeded`), or a workspace that has never added funds has spent its daily free allowance (`credits.free_daily_cap`). See `Retry-After`."
           },
           "503": {
             "content": {

@@ -30,7 +30,7 @@ for await (const hit of client.iterSimilar({ anchors: ['acme.com'], maxResults: 
 | `enrichment.results` | `enrichment.iterResults` |
 | `lists.items` | `lists.iterItems` |
 | `history.list` | `history.iterList` |
-| `credits.transactions` | `credits.iterTransactions` |
+| `balance.transactions` | `balance.iterTransactions` |
 | `feedback.list` | `feedback.iterList` |
 | `runs.list` | `runs.iterList` |
 | `runs.results` | `runs.iterResults` |
@@ -77,7 +77,7 @@ do {
    entity lookups, agent runs, relationships and the org chart, a walk that would
    go past them throws `PaginationDepthExceededError` before asking for that page.
    Narrow the request to reach the rest. The other lists (a list's items, the
-   credit ledger, the usage history, feedback, enrichment jobs, Tools runs) have
+   ledger, the usage history, feedback, enrichment jobs, Tools runs) have
    no such limit.
 4. **A short page is not the last page.** Rows can be removed after a page is
    cut (Do-Not-Contact rules, for example), so the walks go on while

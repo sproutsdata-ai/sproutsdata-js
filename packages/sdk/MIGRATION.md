@@ -9,8 +9,69 @@ A quick way to find what needs changing is to upgrade and run the TypeScript com
 every change below is a type error. The few that are not (a default that changed, a value that
 is now a string) are marked **Behaviour change**.
 
+## Credits → USD
+
+**0.2.0.** The API now prices everything in US dollars, and so does the SDK. One credit was one
+cent, so no amount changes: `500` credits is `"5.00"`. Every `*_usd` field is an exact decimal
+string, never a float, because a price can be a fraction of a cent (a search page can cost
+`"0.00595"`). Funds are added in the dashboard, $10 at the least.
+
+Nothing breaks: every credit name below still works in 0.2.0, marked `@deprecated` (your
+editor strikes it through), and the API still sends the credit figures beside the dollar ones.
+They will be removed in a later release.
+
+| Deprecated | Use |
+|---|---|
+| `client.credits` | `client.balance` (the same object) |
+| `Credits` (the resource class) | `Balance` |
+| `InsufficientCreditsError` | `InsufficientFundsError` (the same class: `instanceof` works with either) |
+| `err.availableCredits`, `err.requiredCredits` | `err.availableUsd`, `err.requiredUsd` |
+| `canAfford(balance, credits, spender?)` | `canAffordUsd(balance, usd, spender?)`, with `usd` a dollar string (`'0.50'`) |
+| `ExportFile.creditsCharged` (`X-Credits-Charged`) | `ExportFile.chargedUsd` (`X-Charged-USD`) |
+| `balance`, `reserved`, `available`, `debt` on the balance and each wallet | `balance_usd`, `reserved_usd`, `available_usd`, `debt_usd` |
+| `meta.credits_charged`, `meta.credits_balance` | `meta.charged_usd`, `meta.balance_usd` |
+| `credits_charged` on a run, a history row, a list, a job | `charged_usd` |
+| a quote's `credits`, `available` | `usd`, `available_usd` |
+| a ledger row's `credits`, `balance_after` | `amount_usd`, `balance_after_usd` |
+| a Tools price's `credits`, `max_credits`; a run's `cost.credits_charged` | `usd`, `max_usd`; `cost.charged_usd` |
+| `history.metrics()` `total_credits`, a bucket's `credits` | `total_usd`, `usd` |
+
+`canAffordUsd` is a new name rather than a new meaning for `canAfford`, so code that passes a
+number of credits keeps its meaning. It throws `ClientValidationError` for an amount that is
+not a dollar string with at most five decimal places.
+
+Add, compare and show dollar strings with the new helpers, not `Number`:
+
+```ts
+import { canAffordUsd, formatUsd, milliToUsd, usdToMilli } from 'sproutsdata';
+
+const balance = await client.balance.retrieve();
+if (!canAffordUsd(balance, '0.50')) console.warn('Less than $0.50 left');
+
+let spent = 0n; // thousandths of a cent
+for await (const row of client.balance.iterTransactions({ maxResults: 100 })) {
+  if (row.kind === 'charge' && row.amount_usd !== null) spent -= usdToMilli(row.amount_usd);
+}
+console.log(milliToUsd(spent), formatUsd(spent, 'balance')); // "0.31595" "$0.31"
+```
+
+```ts
+import { InsufficientFundsError } from 'sproutsdata';
+
+try {
+  await client.search({ query: 'fintech' });
+} catch (err) {
+  if (err instanceof InsufficientFundsError) console.error(`need $${err.requiredUsd ?? '?'}, have $${err.availableUsd ?? '?'}`);
+  else throw err;
+}
+```
+
+The error codes keep their names (`credits.insufficient`, `credits.wallet_frozen`, ...), and
+the endpoints their paths (`/v1/credits`).
+
 ## Contents
 
+- [Credits → USD](#credits--usd) (0.2.0)
 - [Requirements](#requirements)
 - [The client](#the-client)
 - [API keys](#api-keys)
@@ -344,10 +405,10 @@ The credits answer has a new shape, and `credits.usage()` is gone.
 
 | 0.0.1 | Now |
 |---|---|
-| `credits.retrieve()` returning `platform`, `scope`, `allocated`, `shared`, `spendable`, `as_of` | `credits.retrieve()` returning `balance`, `reserved`, `available`, `debt`, `status`, `has_paid`, `rate_card`, `stale` |
-| `spendable` | `available` (the balance, less what is reserved and any debt), the total of the three `wallets`; `canAfford(balance, n)` compares with what the platform's calls may spend (`free_platform` and `global`), `canAfford(balance, n, 'tools')` with what a Tools run may (`free_marketplace` and `global`) |
-| `allocated.expires_at` | No equivalent: credits have no fixed expiry |
-| `credits.usage({ granularity, from, to })` (this key's spend) | `credits.transactions()` / `iterTransactions()` for the ledger; `history.list()` and `history.metrics()` for calls and daily totals |
+| `credits.retrieve()` returning `platform`, `scope`, `allocated`, `shared`, `spendable`, `as_of` | `balance.retrieve()` returning `balance_usd`, `reserved_usd`, `available_usd`, `debt_usd`, `status`, `has_paid`, `rate_card`, `stale` |
+| `spendable` | `available_usd` (the balance, less what is reserved and any debt), the total of the three `wallets`; `canAffordUsd(balance, usd)` compares with what the platform's calls may spend (`free_platform` and `global`), `canAffordUsd(balance, usd, 'tools')` with what a Tools run may (`free_marketplace` and `global`) |
+| `allocated.expires_at` | No equivalent: funds have no fixed expiry |
+| `credits.usage({ granularity, from, to })` (this key's spend) | `balance.transactions()` / `iterTransactions()` for the ledger; `history.list()` and `history.metrics()` for calls and daily totals |
 
 <!-- snippet: skip -->
 ```ts
@@ -360,23 +421,24 @@ console.log(usage.total_credits);
 
 ```ts
 // Now
-import { canAfford } from 'sproutsdata';
+import { canAffordUsd } from 'sproutsdata';
 
-const balance = await client.credits.retrieve();
+const balance = await client.balance.retrieve();
 if (balance.status === 'frozen') console.warn('The wallet is frozen: contact SproutsData support.');
-if (canAfford(balance, 10)) {
+if (canAffordUsd(balance, '0.10')) {
   // ...
 }
 
-for await (const row of client.credits.iterTransactions({ maxResults: 20 })) {
-  console.log(row.created_at, row.kind, row.credits, row.balance_after, row.action ?? row.source);
+for await (const row of client.balance.iterTransactions({ maxResults: 20 })) {
+  console.log(row.created_at, row.kind, row.amount_usd, row.balance_after_usd, row.action ?? row.source);
 }
 ```
 
-A ledger row's `credits` is signed: negative for a charge, positive for a grant.
+A ledger row's `amount_usd` is signed: negative for a charge, positive for a grant.
+Since 0.2.0 the figures are US dollars: see [Credits → USD](#credits--usd).
 
 A billed call on a frozen wallet throws `WalletFrozenError`, a subclass of
-`InsufficientCreditsError`.
+`InsufficientFundsError`.
 
 ## Members
 
@@ -761,7 +823,7 @@ New classes:
 |---|---|
 | `GatewayError` | 408, 502 or 504 from a gateway in front of the API, not the API itself: the work may still finish and be charged, so only a free or keyed call is repeated |
 | `WorkspaceRequiredError` | 403: the call needs a workspace (a subclass of `PermissionDeniedError`) |
-| `WalletFrozenError` | 402 `credits.wallet_frozen` (a subclass of `InsufficientCreditsError`) |
+| `WalletFrozenError` | 402 `credits.wallet_frozen` (a subclass of `InsufficientFundsError`) |
 | `ListNameTakenError` | 409 `lists.name_taken` (a subclass of `ConflictError`) |
 | `OrgChartCompanyAmbiguousError` | 422 `org_chart.company_ambiguous`, with `candidates` (a subclass of `InvalidRequestError`) |
 | `ExportFailedError` | An export job ended `failed`; `job` is its last state |
@@ -774,8 +836,8 @@ Renamed and reshaped members:
 
 | 0.0.1 | Now |
 |---|---|
-| `InsufficientCreditsError.available` | `availableCredits` |
-| `InsufficientCreditsError.required` | `requiredCredits` |
+| `InsufficientCreditsError.available` | `InsufficientFundsError.availableUsd` (0.1: `availableCredits`) |
+| `InsufficientCreditsError.required` | `InsufficientFundsError.requiredUsd` (0.1: `requiredCredits`) |
 | `InsufficientCreditsError.actionType` | Removed |
 | `APIError.problem` | `extra` (the problem's `extra` object), `body` (the decoded body), `instance`, `type` |
 | `APITimeoutError.lastEventId` | `lastEventId` is on `APIConnectionError`, which `APITimeoutError` extends |

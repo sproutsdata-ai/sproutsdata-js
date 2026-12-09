@@ -28,8 +28,8 @@ underscores only.
 
 ## Every key is charged
 
-Every key spends the workspace's credits; a new workspace starts with sign-up
-credits for evaluation. Test keys (`sk_dsp_test_…`) were retired, and the server
+Every key spends the workspace's balance, in US dollars; a new workspace starts
+with a free allowance for evaluation. Test keys (`sk_dsp_test_…`) were retired, and the server
 no longer accepts them. The client refuses one when it is constructed, with a
 `ClientValidationError` that says so, rather than letting the call fail with a
 bare `401`.
@@ -39,7 +39,7 @@ affecting production. Every response says what it cost:
 
 ```ts
 const page = await client.search({ query: 'fintech' });
-console.log(page.meta.credits_charged);
+console.log(page.meta.charged_usd);
 ```
 
 The key does not decide which deployment answers. The SDK talks to
@@ -56,7 +56,7 @@ that capability.
 |---|---|
 | `dsp.search.read` | `search`, `similar` (and their `iter*` forms), `filterValues`, `documentFilterValues`, `sorts`, `coverage`, `relationships.*`, `orgChart.*` |
 | `dsp.entities.read` | `entities.*` |
-| `dsp.usage.read` | `credits.*`, `history.*` |
+| `dsp.usage.read` | `balance.*` (and `credits.*`), `history.*` |
 | `dsp.agents.write` | `runs.create`, `runs.cancel` |
 | `dsp.agents.read` or `dsp.agents.write` | `runs.retrieve`, `runs.wait`, `runs.list`, `runs.results`, `runs.events` |
 | `dsp.enrichment.write` | `enrichment.create`, `enrichment.cancel`, `enrichment.lookup` |
@@ -72,7 +72,7 @@ that capability.
 A key made with the default scopes has `dsp.search.read`, `dsp.entities.read`,
 `dsp.lists.read`, `dsp.lists.write`, `dsp.usage.read` and `dsp.tools.read`; keys made before the list
 scopes existed were granted both. Whole records (in a lookup, a saved list or an
-export) need `dsp.entities.read` and a workspace that has bought credits: any other
+export) need `dsp.entities.read` and a workspace that has added funds: any other
 key or workspace sees the fields a search row has.
 
 A key made with the default scopes has no `dsp.agents.*`, `dsp.enrichment.*` or
@@ -106,7 +106,7 @@ Quote `err.requestId` to support for the reason.
 import { AuthenticationError, PermissionDeniedError } from 'sproutsdata';
 
 try {
-  await client.credits.retrieve();
+  await client.balance.retrieve();
 } catch (err) {
   if (err instanceof AuthenticationError) console.error('Check SPROUTS_API_KEY', err.requestId);
   else if (err instanceof PermissionDeniedError) console.error('This key lacks dsp.usage.read', err.requestId);
@@ -116,7 +116,7 @@ try {
 
 ## Keys are server-side credentials
 
-A key spends the workspace's credits, and a key shipped in frontend code is
+A key spends the workspace's balance, and a key shipped in frontend code is
 readable by every visitor. A key is therefore never sent from a browser:
 
 - **The API** refuses any key sent with an `Origin` header, with a plain 401

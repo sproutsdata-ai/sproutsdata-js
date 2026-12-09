@@ -10,18 +10,24 @@ import type * as W from '../generated/wire.js';
 export type * from '../generated/wire.js';
 export type { RateLimitInfo } from './rate-limit.js';
 
+/** The workspace's balance (`client.balance.retrieve()`): the API's `CreditsOut`, by its new name. */
+export type BalanceOut = W.CreditsOut;
+
 /** An export answered at once: its CSV text, and what the answer said about it (`undefined` where it did not say). */
 export interface ExportFile {
   readonly kind: 'file';
   /** The CSV text, the byte-order mark removed. */
   readonly csv: string;
   /**
-   * What making the file cost, in credits: each record shown whole that the workspace had not unlocked in the
-   * last 90 days, at the lookup price (card fields are free). An export too big to answer at once is an
-   * `ExportJob` instead, charged when its file is ready.
+   * What making the file cost, in US dollars as an exact decimal string (`X-Charged-USD`): each record shown
+   * whole that the workspace had not unlocked in the last 90 days, at the lookup price (card fields are free).
+   * An export too big to answer at once is an `ExportJob` instead, charged when its file is ready. Read from the
+   * old credit header (one credit is one cent) when the dollar one is not sent.
    */
+  readonly chargedUsd: string | undefined;
+  /** @deprecated Use `chargedUsd`. What making the file cost, in old credits. */
   readonly creditsCharged: number | undefined;
-  /** `'unlocked'` (whole records: a workspace that has bought credits, calling with `dsp.entities.read`) or `'free'` (the search-row fields). */
+  /** `'unlocked'` (whole records: a workspace that has added funds, calling with `dsp.entities.read`) or `'free'` (the search-row fields). */
   readonly fieldTier: string | undefined;
   /** The rows in the file. */
   readonly rows: number | undefined;

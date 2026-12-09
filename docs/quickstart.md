@@ -14,8 +14,8 @@ You need:
    [Authentication](authentication.md#keys-are-server-side-credentials).
 2. **An API key**, created in the SproutsData dashboard. Keys look like
    `sk_dsp_live_…`. Every key is a live key: each billed call is charged to the
-   workspace's credits, and a new workspace starts with sign-up credits for
-   evaluation.
+   workspace's balance in US dollars, and a new workspace starts with a free
+   allowance for evaluation.
 3. **The scopes your calls need** on that key. See
    [Authentication](authentication.md#scopes).
 
@@ -25,13 +25,13 @@ A search is billed per search session. Page 1 opens a session and costs the
 price list's base, which covers its first rows. A later page of the same
 session costs only the rows it adds beyond those (often nothing), and a page
 already paid for is free. Asking for page 1 again opens a new session and is
-charged again. Every billed answer says what it cost in `meta.credits_charged`.
+charged again. Every billed answer says what it cost in `meta.charged_usd`, in US dollars.
 
 Look-alikes and relationships are billed by session in the same way. Lookups
 are billed once per value found, however many records it shows, org charts per
 call, and agent runs when they settle. A record shown whole (a lookup, a saved list, an export) is paid
 for once and then free for 90 days; see [Lists and exports](lists.md). Coverage,
-sorts, filter values, credits, history and feedback are free.
+sorts, filter values, the balance, history and feedback are free.
 
 ## Install
 
@@ -65,7 +65,7 @@ const page = await client.search({
   limit: 10,
 });
 
-console.log(`${page.total}${page.total_is_estimate ? '+' : ''} matches; this page cost ${page.meta.credits_charged ?? 0} credits`);
+console.log(`${page.total}${page.total_is_estimate ? '+' : ''} matches; this page cost $${page.meta.charged_usd ?? '0.00'}`);
 
 for (const hit of page.results) {
   // A row always has id, category and score; the rest is the record's own fields.
@@ -297,7 +297,7 @@ The answer carries fields that say how far to trust it:
 | `resolved_search` | What the server decided the request meant: the filters an `auto` reading inferred (`filters_source`), the sort applied, any conflicts. |
 | `suggestion` | Advisory, or `null`: a different `category` would probably have answered better (`kind: 'search'`; the rows still come from the search you asked for), or, on an empty first page, filters to leave out (`kind: 'relax'`, with `without`). |
 | `attribution` | Which corpora the content came from, and how fresh each is. |
-| `meta` | `request_id` (quote it to support), `as_of`, `credential`, `credits_charged`. |
+| `meta` | `request_id` (quote it to support), `as_of`, `credential`, `charged_usd` (and the deprecated `credits_charged`), `balance_usd`. |
 
 Show degraded recall to your own users rather than hiding it:
 

@@ -38,11 +38,11 @@ const found = await client.enrichment.lookup({ items: people, fields: ['EMAIL', 
 for (const row of found.results) {
   console.log(row.input['external_id'], row.outcome, row.fields['EMAIL']?.value ?? null);
 }
-console.log(found.values_found, 'values found,', found.meta.credits_charged, 'credits');
+console.log(found.values_found, 'values found,', '$' + String(found.meta.charged_usd));
 ```
 
 A lookup that does not finish in the call answers `complete: false`: it became
-the job `found.job_id`, which settles its credits when it ends. `wait` for it
+the job `found.job_id`, which settles its charge when it ends. `wait` for it
 and read its `results`. `wait_seconds` (0.1 to 20; the server's default is 15)
 bounds how long the lookup may take. A workspace may take fewer than 20 items
 in a lookup: more is `InvalidRequestError` (`request.too_large`), so start a
@@ -54,9 +54,9 @@ job instead.
 const people = [{ full_name: 'Ada Lovelace', company_domain: 'example.com', external_id: 'crm-1' }];
 const handle = await client.enrichment.create({ items: people, fields: ['EMAIL'], name: 'Q4 prospects' });
 const job = await client.enrichment.wait(handle.job_id);
-console.log(job.status, job.values_found, job.credits_charged);
+console.log(job.status, job.values_found, job.charged_usd);
 for await (const row of client.enrichment.iterResults(handle.job_id)) {
-  console.log(row.idx, row.outcome, row.values_found, row.credits);
+  console.log(row.idx, row.outcome, row.values_found, row.usd);
 }
 ```
 
@@ -89,11 +89,11 @@ console.log(accounts.results[0]?.fields['DOMAIN']?.value);
 ## What it costs
 
 Each field has its own price, set in the workspace's price list: by default an
-email, a domain or a LinkedIn page costs 1 credit and a phone number 9. The most
+email, a domain or a LinkedIn page costs $0.01 and a phone number $0.09. The most
 a request can cost is held first: every field asked of every item, each at its
-price. One request may hold at most 30,000 credits; one that could cost more is
+price. One request may hold at most $300; one that could cost more is
 refused (`InvalidRequestError`): split it, or ask for fewer fields. A quote
-shows the hold (`credits.quote({ operation: 'enrichment', rows, fields })`,
+shows the hold (`balance.quote({ operation: 'enrichment', rows, fields })`,
 with `rows` the number of records, basis `values_up_to`). It can be higher than
 a job's hold, never lower: an item that asks for fewer fields is held for fewer.
 When the work ends, only the values newly found are charged:
@@ -107,10 +107,11 @@ When the work ends, only the values newly found are charged:
 - a failed or cancelled job is charged for the values it found before it
   stopped.
 
-A job's `credits_used` and a row's `credits` are what the values newly found
-cost, each at its field's price; `credits_charged` is what the job cost, set
-once it has ended. `values_found` counts those same values, one each whatever
-the field (an email and a phone number found are 2 values and 10 credits): on
+A job's `used_usd` and a row's `usd` are what the values newly found
+cost, each at its field's price; `charged_usd` is what the job cost, set
+once it has ended (`credits_used`, `credits` and `credits_charged` are the
+deprecated credit figures, a credit a cent). `values_found` counts those same values, one each whatever
+the field (an email and a phone number found are 2 values and $0.10): on
 a lookup, on each row, and on a job once it has ended (`null` while it runs,
 and for jobs that ended before it was added). Rows on the Do-Not-Contact list
 are left out of both. Reading a job that has ended settles it.

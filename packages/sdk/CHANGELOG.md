@@ -1,5 +1,37 @@
 # Changelog
 
+## 0.2.0 — Unreleased
+
+Everything is priced in US dollars (one credit was one cent, so no amount changes). Nothing
+breaks: every credit name still works, deprecated. [MIGRATION.md](MIGRATION.md#credits--usd)
+maps each old name to its new one.
+
+### Added
+
+- Every model carries its amounts in US dollars as exact decimal strings beside the credit
+  figures: `balance_usd`, `available_usd`, `reserved_usd`, `debt_usd` on the balance and each
+  wallet; `meta.charged_usd` and `meta.balance_usd`; `charged_usd` on runs, history rows,
+  lists, enrichment and Tools runs; a quote's `usd`; a ledger row's `amount_usd` and
+  `balance_after_usd`; a Tools price's `usd` and `max_usd`; `history.metrics()` `total_usd`.
+- `client.balance` (the `Balance` resource), `InsufficientFundsError` with `availableUsd` and
+  `requiredUsd`, and `canAffordUsd(balance, usd, spender?)`, which compares exactly.
+- `usdToMilli`, `milliToUsd` and `formatUsd`: read, write and show dollar strings as `bigint`
+  thousandths of a cent, without floating point.
+- `ExportFile.chargedUsd`, read from `X-Charged-USD` (or from `X-Credits-Charged`, a credit a
+  cent, when only that is sent).
+- The `BalanceOut` type.
+
+### Deprecated
+
+- `client.credits` and `Credits` (use `client.balance`, `Balance`), `InsufficientCreditsError`
+  (the same class as `InsufficientFundsError`), `availableCredits` and `requiredCredits`,
+  `canAfford`, and `ExportFile.creditsCharged`. They will be removed in a later release.
+
+### Changed
+
+- Docs, examples and messages speak of dollars and a balance, and say funds are added in the
+  dashboard, $10 at the least. The spec is synced from sproutsdata-py.
+
 ## 0.1.1 — 2026-12-09
 
 Wording only: no call, type or behaviour changed.

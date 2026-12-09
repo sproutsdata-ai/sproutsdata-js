@@ -28,14 +28,14 @@ needs `dsp.tools.write` (see [Authentication](authentication.md)).
 
 Every tool carries its `price`:
 
-| `basis` | `credits` | Example, at 3 credits |
+| `basis` | `usd` | Example, at $0.03 |
 |---|---|---|
-| `per_10_records` | for each 10 records the run returns (11 records are two blocks) | 3 records: 3; 50 records: 15 |
-| `per_call` | a call, for a tool that answers with one record | 3 |
+| `per_10_records` | for each 10 records the run returns (11 records are two blocks) | 3 records: $0.03; 50 records: $0.15 |
+| `per_call` | a call, for a tool that answers with one record | $0.03 |
 
-`max_credits` on a tool is a run of the most records it can return, which for a tool that
+`max_usd` on a tool is a run of the most records it can return, which for a tool that
 lists records can be large: a ceiling, not the price. Quote the input you mean to run
-instead: the quote's `max_credits` is what that run holds, and the most it can be charged.
+instead: the quote's `max_usd` is what that run holds, and the most it can be charged.
 A tool with `runnable: false` cannot run, and `not_runnable_reason` says why:
 `not_priced` (a start answers 503 `tools.not_priced`) or `unavailable` (retired,
 paused or switched off). `price.source` is `admin` (a price set for the tool) or
@@ -45,18 +45,18 @@ paused or switched off). `price.source` is `admin` (a price set for the tool) or
 
 ```ts
 const found = await client.tools.list({ q: 'linkedin jobs by keyword', limit: 5 });
-for (const tool of found.items) console.log(tool.id, tool.price.basis, tool.price.credits, tool.runnable);
+for (const tool of found.items) console.log(tool.id, tool.price.basis, tool.price.usd, tool.runnable);
 
 const detail = await client.tools.retrieve('linkedin/job-find-by-keyword');
 console.log(detail.input_schema);
 
 const search = { keyword: 'product manager', location: 'Paris', country: 'FR', limit: 20 };
 const quote = await client.tools.quote('linkedin/job-find-by-keyword', search);
-console.log(`holds at most ${String(quote.max_credits)} credits`);
+console.log(`holds at most $${String(quote.max_usd)}`);
 
 let run = await client.tools.runs.start({ tool: 'linkedin/job-find-by-keyword', input: search });
 if (run.status === 'queued' || run.status === 'running') run = await client.tools.runs.wait(run.run_id);
-console.log(run.status, run.units, 'records', run.cost.credits_charged, 'credits', run.output);
+console.log(run.status, run.units, 'records', '$' + String(run.cost.charged_usd), run.output);
 ```
 
 `start` waits up to `wait_seconds` (the API's default 10, at most 20) for the run to end. A
@@ -69,7 +69,7 @@ A run ends `succeeded`, `no_match` (nothing found), `rejected` (the input was re
 `failed`, `cancelled`, `expired` (past its `deadline_at`) or `unresolved` (its outcome is
 being reviewed). One that did not succeed is returned, not thrown: `run.error` says why, and
 it is not charged. **Only a `succeeded` run is charged**, for the records it returned: the
-first read that sees a run ended settles it, and `cost.credits_charged` (0 until then) says
+first read that sees a run ended settles it, and `cost.charged_usd` (`"0.00"` until then) says
 what it cost. The `output` is the tool's own shape, described by its `output_schema`.
 
 ## A start is never paid twice
@@ -94,7 +94,7 @@ another tool, or from another key, `tools.idempotency_key_reused`.
 
 ```ts
 for await (const past of client.tools.runs.iterList({ tool: 'amazon/product', maxResults: 50 })) {
-  console.log(past.run_id, past.status, past.cost.credits_charged);
+  console.log(past.run_id, past.status, past.cost.charged_usd);
 }
 
 const pending = await client.tools.runs.start({
@@ -133,4 +133,4 @@ try {
 | `tools.busy` | 429 | The Tools service is busy; retried after its `Retry-After`, with the start's key. |
 | `tools.spend_cap_exceeded` | 429 | The workspace's daily Tools cap is reached; `Retry-After` is the next UTC midnight. |
 | `tools.run_finished` | 409 | A cancel of a run that has already ended (`ConflictError`). |
-| `credits.insufficient` | 402 | Not enough credits to hold the run (`InsufficientCreditsError`). |
+| `credits.insufficient` | 402 | Not enough balance to hold the run (`InsufficientFundsError`). |

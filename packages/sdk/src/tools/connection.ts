@@ -27,10 +27,12 @@ export interface ConnectionOptions {
 /** The brand every `SproutsData` client carries, whichever copy of the package made it. */
 export const CLIENT_BRAND: unique symbol = Symbol.for('sproutsdata.client');
 
-/** The errors only the application can act on: a key (401), a scope (403), credits (402), a redirect (its base URL). */
+/** The errors only the application can act on: a key (401), a scope (403), the balance (402), a redirect (its base URL). */
 export const APPLICATION_ERRORS: ReadonlySet<string> = new Set([
   'AuthenticationError',
   'PermissionDeniedError',
+  'InsufficientFundsError',
+  // Its name in a copy of the package from before 0.2.0.
   'InsufficientCreditsError',
   'RedirectRefusedError',
 ]);

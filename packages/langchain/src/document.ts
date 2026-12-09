@@ -40,7 +40,9 @@ export interface SproutsDataDocumentMetadata {
   request_id: string;
   as_of: string;
   credential: string;
-  /** What the page cost, in credits; `null` when not metered. */
+  /** What the page cost, in US dollars as an exact decimal string; `null` when not metered. */
+  charged_usd: string | null;
+  /** @deprecated Use `charged_usd` (one credit is one cent). What the page cost, in credits. */
   credits_charged: number | null;
   /**
    * What the platform decided the request meant: its `category`,
@@ -85,6 +87,8 @@ export function envelopeToDocuments(envelope: SearchEnvelope, options: EnvelopeT
       request_id: meta.request_id,
       as_of: meta.as_of,
       credential: meta.credential,
+      charged_usd: meta.charged_usd,
+      // eslint-disable-next-line @typescript-eslint/no-deprecated -- still filled while the API sends it
       credits_charged: meta.credits_charged,
       total: envelope.total,
       total_exact: envelope.total_exact ?? null,

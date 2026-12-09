@@ -134,7 +134,7 @@ A JSON string, compact and with sorted keys; or, when invoked with a model's
 | --- | --- |
 | Arguments that break the schema, an unknown argument, a tool rule | Returned to the model: `{"error": {"code": "invalid_arguments", ...}}` with every problem listed |
 | 404, 409, 422, 429, 5xx, timeouts | Returned to the model, with the server's code and message |
-| 401, 403, 402 | Thrown: `AuthenticationError`, `PermissionDeniedError`, `InsufficientCreditsError` |
+| 401, 403, 402 | Thrown: `AuthenticationError`, `PermissionDeniedError`, `InsufficientFundsError` |
 | No key, a refused base URL, settings beside a client, an invalid option | Thrown by `sproutsDataTools()` or the retriever's constructor |
 
 LangChain checks a JSON Schema tool's input itself and throws on a mismatch,
@@ -175,7 +175,7 @@ for (const doc of docs) console.log(doc.pageContent, doc.metadata['request_id'])
 
 Each `Document` renders a short line per category as `pageContent` (lossy by
 design) and carries the complete raw row under `metadata.record`. Request-level
-fields (`request_id`, `as_of`, `credential`, `credits_charged`,
+fields (`request_id`, `as_of`, `credential`, `charged_usd`, the deprecated `credits_charged`,
 `total`, `total_exact`, `total_is_estimate`, `degradation`, `attribution` and
 `resolved_search`) are copied onto every document, typed as
 `SproutsDataDocumentMetadata`, because a step deep in a chain sees one
@@ -226,15 +226,15 @@ Generated from `package.json`; `tests/readme.test.ts` fails when they differ.
 | --- | --- |
 | Node.js | >=22.12.0 |
 | `@langchain/core` | ^1.0.0 |
-| `sproutsdata` | >=0.1.0 <0.2.0 |
+| `sproutsdata` | >=0.1.0 <0.3.0 |
 <!-- compat:end -->
 
 ## Cost
 
 Every tool call and every retrieval is billed (each answer's
-`meta.credits_charged` says what it cost), and an agent loop can fire several
+`meta.charged_usd` says what it cost, in US dollars), and an agent loop can fire several
 per user turn. Every key is a live key, so each of those calls is charged to the
-workspace's credits.
+workspace's balance.
 
 ## See also
 

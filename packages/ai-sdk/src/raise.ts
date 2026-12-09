@@ -1,5 +1,5 @@
 /**
- * `raiseSproutsDataErrors`: make a rejected key, a missing scope or an empty credit balance
+ * `raiseSproutsDataErrors`: make a rejected key, a missing scope or an empty balance
  * reject `generateText` / `streamText`.
  *
  * What only the application can fix is raised to the application, not handed to the model. A
@@ -22,7 +22,7 @@ interface Step {
 
 /**
  * A stop condition that never stops a run: it throws the `AuthenticationError`,
- * `PermissionDeniedError` or `InsufficientCreditsError` a SproutsData tool raised in the last step.
+ * `PermissionDeniedError` or `InsufficientFundsError` a SproutsData tool raised in the last step.
  *
  * ```ts
  * stopWhen: [stepCountIs(5), raiseSproutsDataErrors]

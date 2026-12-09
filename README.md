@@ -3,7 +3,7 @@
 The official JavaScript and TypeScript SDK for the **SproutsData API**, and its
 AI-framework adapters. Search and look up companies, people, patents, news,
 funding rounds, job openings and market research; map who knows whom; count a
-company's people; start agent runs; keep saved lists; and read credits, history and
+company's people; start agent runs; keep saved lists; and read the balance, history and
 feedback.
 
 | Package | Path | What it is |
@@ -24,8 +24,8 @@ export SPROUTS_API_KEY=sk_dsp_live_<your-key>
 
 Node.js 22.12.0 or newer (or Deno, Bun or an edge runtime); no runtime
 dependencies. The SDK runs on servers only: it refuses to run in a browser.
-Every key is a live key: each billed call is charged to the workspace's credits,
-and a new workspace starts with sign-up credits for evaluation.
+Every key is a live key: each billed call is charged to the workspace's balance
+in US dollars, and a new workspace starts with a free allowance for evaluation.
 
 ## Quick start
 
@@ -67,7 +67,7 @@ else its LinkedIn page; a person by their LinkedIn URL; a document by its
 | `runs.*` | Agents: start an agent run, follow it, read it. [Agent runs](docs/runs.md) |
 | `tools.*` | Ready-made data tools run by id: the catalog and quotes, free; a run is charged only if it succeeds, and a start is never paid twice. [The Tools API](docs/tools-api.md) |
 | `lists.*`, `searchExport`, `exports.*` | Saved lists, and CSV export as a file or a job; whole records are paid for once. [Saved lists](docs/lists.md) |
-| `credits.*`, `history.*` | The balance, the ledger, the call history and daily totals; free. [Credits and usage](docs/usage.md) |
+| `balance.*`, `history.*` | The balance in US dollars, the ledger, the call history and daily totals; free. [Balance and usage](docs/usage.md) |
 | `feedback.*` | Reports and votes on answers; free. [Feedback](docs/feedback.md) |
 
 ## Tools for models
@@ -102,7 +102,7 @@ see [Integrations](docs/integrations/README.md).
 ## Errors and retries
 
 Everything the SDK throws is a `SproutsDataError`. Branch on the class or on
-`err.code`, and quote `err.requestId` to support. A 402 (no credits) and a 429
+`err.code`, and quote `err.requestId` to support. A 402 (no funds) and a 429
 (rate limited) are different: waiting never fixes the first. A request the
 server would refuse is refused locally with a `ClientValidationError`, before
 anything is sent.

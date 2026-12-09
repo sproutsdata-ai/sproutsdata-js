@@ -110,7 +110,7 @@ function rowDomain(hit: SearchHit): string | undefined {
  * ```
  *
  * What a model can fix comes back as data (`{ error: {...} }`); what only the application can
- * fix (a rejected key, a missing scope, no credits) is thrown.
+ * fix (a rejected key, a missing scope, no funds) is thrown.
  */
 export class Toolset {
   readonly #client: SproutsData;
@@ -158,7 +158,7 @@ export class Toolset {
   /**
    * Run one tool call: the result, or `{ error: {...} }` the model can act on.
    *
-   * @throws {AuthenticationError | PermissionDeniedError | InsufficientCreditsError | RedirectRefusedError} Only what the model cannot fix.
+   * @throws {AuthenticationError | PermissionDeniedError | InsufficientFundsError | RedirectRefusedError} Only what the model cannot fix.
    */
   async run(name: string, args?: ToolArguments): Promise<ToolResult> {
     const plan = this.#prepare(name, args);

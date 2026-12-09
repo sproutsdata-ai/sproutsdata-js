@@ -1,7 +1,7 @@
 /**
  * Enrichment: values for records you already hold. People (`contacts`) are enriched for `EMAIL`
  * and `PHONE`, companies (`accounts`) for `DOMAIN`, `PHONE` and `LINKEDIN_URL`. Each field has
- * its price (by default 1 credit, a phone number 9). The most a request can cost (every field of
+ * its price (by default $0.01, a phone number $0.09). The most a request can cost (every field of
  * every row, at its price) is held first; only values newly found are charged. A value already known, a miss and a row on the Do-Not-Contact list cost nothing.
  * Needs a key with `dsp.enrichment.write` to start, cancel and look up, and
  * `dsp.enrichment.read` (or write) to read; a key's default scopes have neither.
@@ -31,7 +31,7 @@ export class Enrichment extends Resource {
    * unless `options.idempotencyKey` gives it, and resends it on its own retries.
    *
    * @throws {ClientValidationError} A request the server would refuse, in its words.
-   * @throws {InsufficientCreditsError} The workspace cannot hold what the job may cost.
+   * @throws {InsufficientFundsError} The workspace cannot hold what the job may cost.
    * @throws {ConflictError} The key already started a job with another body.
    * @throws {PermissionDeniedError} The key lacks `dsp.enrichment.write`.
    */
@@ -52,8 +52,8 @@ export class Enrichment extends Resource {
 
   /**
    * A job as it stands: `status` (`queued`, `running`, `cancelling`, `completed`, `failed`,
-   * `cancelled`), `counts`, `credits_used`, and `credits_charged` and `values_found`, set once
-   * it has ended. Free; reading a job that has ended settles its credits.
+   * `cancelled`), `counts`, `used_usd`, and `charged_usd` and `values_found`, set once
+   * it has ended. Free; reading a job that has ended settles its charge.
    */
   async retrieve(jobId: string, options?: RequestOptions): Promise<W.EnrichmentJob> {
     return this.json('enrichmentRetrieve', { path: { job_id: jobId } }, options);
@@ -89,7 +89,7 @@ export class Enrichment extends Resource {
   /**
    * One page of a job's rows so far, in order (up to 500 a page). Free. Each row has its
    * `input`, an `outcome`, the `fields` found (each with a `status`, a `value` and whether it
-   * was `verified`), and the `credits` it used. Rows are kept for 7 days after a job ends.
+   * was `verified`), and the `usd` it used. Rows are kept for 7 days after a job ends.
    *
    * @throws {ResultsExpiredError} The job's rows are no longer kept.
    */
@@ -113,7 +113,7 @@ export class Enrichment extends Resource {
    * first again and is charged once.
    *
    * @throws {ClientValidationError} A request the server would refuse, in its words.
-   * @throws {InsufficientCreditsError} The workspace cannot hold what the lookup may cost.
+   * @throws {InsufficientFundsError} The workspace cannot hold what the lookup may cost.
    * @throws {InvalidRequestError} More items than this workspace's lookups take
    *   (`request.too_large`): start a job instead.
    */

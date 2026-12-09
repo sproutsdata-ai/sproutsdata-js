@@ -1,9 +1,9 @@
-/** Phase 7 live: history, feedback, credits and quotes on the real stack. */
+/** Phase 7 live: history, feedback, the balance and quotes on the real stack. */
 
 import { describe, expect, it } from 'vitest';
 
 import { ClientValidationError, NotFoundError } from '../../src/core/errors.js';
-import { canAfford } from '../../src/resources/helpers.js';
+import { canAffordUsd } from '../../src/resources/helpers.js';
 import type { ReportView } from '../../src/types/index.js';
 import { collect } from '../support/rig.js';
 import { client, raw, setting, STACK } from './stack.js';
@@ -57,15 +57,16 @@ describe.skipIf(STACK === undefined)('phase 7, live', () => {
 
   it('a search writes a charge into the ledger', async () => {
     const sdk = client();
-    const balance = await sdk.credits.retrieve();
-    const newest = (await sdk.credits.transactions({ limit: 1 })).results[0]?.id;
+    const balance = await sdk.balance.retrieve();
+    const newest = (await sdk.balance.transactions({ limit: 1 })).results[0]?.id;
     await sdk.search({ query: 'robotics in Germany', limit: 1 });
-    const after = (await sdk.credits.transactions({ limit: 10 })).results;
+    const after = (await sdk.balance.transactions({ limit: 10 })).results;
     const fresh = after.slice(0, after.findIndex((row) => row.id === newest));
     const charge = fresh.find((row) => row.kind === 'charge');
     expect(charge?.credits).toBeLessThan(0);
+    expect(charge?.amount_usd).toMatch(/^-0\.\d+$/);
     expect(charge?.action?.startsWith('dsp.search')).toBe(true);
-    expect(canAfford(balance, 0.5)).toBe(true);
+    expect(canAffordUsd(balance, '0.005')).toBe(true);
   });
 
   // A search sent without `mode` is read in `auto` mode, and quoted as `search_auto`.
@@ -74,7 +75,7 @@ describe.skipIf(STACK === undefined)('phase 7, live', () => {
     ['search', 'fast'],
   ] as const)('a quote is what the meter then charges (%s)', async (operation, mode) => {
     const sdk = client();
-    const quote = await sdk.credits.quote({ operation, rows: 1 });
+    const quote = await sdk.balance.quote({ operation, rows: 1 });
     const page = await sdk.search({ query: 'robotics', category: 'company', limit: 1, ...(mode === undefined ? {} : { mode }) });
     expect(quote.basis).toBe('page');
     // `available` and `covered` rest on a balance read moments ago: null on a cold cache.
@@ -84,7 +85,7 @@ describe.skipIf(STACK === undefined)('phase 7, live', () => {
   });
 
   it('a quote the SDK refuses is the server\'s refusal', async () => {
-    await expect(client().credits.quote({ operation: 'agent_run' })).rejects.toBeInstanceOf(ClientValidationError);
+    await expect(client().balance.quote({ operation: 'agent_run' })).rejects.toBeInstanceOf(ClientValidationError);
     expect((await raw('POST', '/v1/credits/quote', { operation: 'agent_run' })).status).toBe(422);
   });
 

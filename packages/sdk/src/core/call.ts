@@ -13,6 +13,7 @@ import type { ExportJobView } from '../generated/wire.js';
 import type { ExportFile, ExportResult } from '../types/index.js';
 import type { Answer, AnswerMeta } from './answer.js';
 import { APIResponseValidationError, isRecord } from './errors.js';
+import { creditsToMilli, milliToUsd } from './money.js';
 import { follow, start, type PageInput } from './pagination.js';
 import type { ServerSentEvent } from './sse.js';
 import type { Operation, RequestOptions, Transport } from './transport.js';
@@ -131,6 +132,8 @@ export async function callExport<K extends OperationName>(transport: Transport, 
 /** A plain decimal, as the API writes a charge (`2`, `2.5`, `1e+06`); both SDKs read the same header the same way. */
 const DECIMAL = /^[0-9]+(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?$/;
 const COUNT = /^[0-9]+$/;
+/** US dollars as the API writes them (`0.00595`). */
+const USD = /^[0-9]+(?:\.[0-9]+)?$/;
 
 /**
  * A CSV answered at once, with what its headers say about it. A header that is missing or unreadable reads as
@@ -139,15 +142,25 @@ const COUNT = /^[0-9]+$/;
 export function exportFile(csv: string, headers: Readonly<Record<string, string>>): ExportFile {
   const names = DEFAULTS.exportHeaders;
   const charged = headers[names.creditsCharged]?.trim() ?? '';
+  const creditsCharged = DECIMAL.test(charged) ? Number(charged) : undefined;
   const tier = headers[names.fieldTier]?.trim() ?? '';
   return {
     kind: 'file',
     csv,
-    creditsCharged: DECIMAL.test(charged) ? Number(charged) : undefined,
+    chargedUsd: chargedUsd(headers[names.chargedUsd], creditsCharged),
+    // eslint-disable-next-line @typescript-eslint/no-deprecated -- still filled while the API sends it
+    creditsCharged,
     fieldTier: tier === '' ? undefined : tier,
     rows: count(headers[names.rows]),
     skipped: count(headers[names.skipped]),
   };
+}
+
+/** `X-Charged-USD` exactly as sent; an answer with only the old header is read as dollars (a credit is a cent). */
+function chargedUsd(header: string | undefined, credits: number | undefined): string | undefined {
+  const usd = header?.trim() ?? '';
+  if (USD.test(usd)) return usd;
+  return credits === undefined ? undefined : milliToUsd(creditsToMilli(credits));
 }
 
 function count(raw: string | undefined): number | undefined {

@@ -1,133 +1,111 @@
-# Release one package from a tag.
+# Release from main: a package whose package.json version npm does not have yet is published to
+# npm by this workflow, then tagged, with a GitHub Release.
 #
-#   v0.0.1             -> packages/sdk        (sproutsdata)
-#   langchain-v0.0.1   -> packages/langchain  (@sproutsdata.ai/langchain)
-#   ai-sdk-v0.0.1      -> packages/ai-sdk     (@sproutsdata.ai/ai-sdk)
+#   packages/sdk        sproutsdata                  tags v0.2.0
+#   packages/langchain  @sproutsdata.ai/langchain    tags langchain-v0.2.0
+#   packages/ai-sdk     @sproutsdata.ai/ai-sdk       tags ai-sdk-v0.2.0
 #
-# Same scheme as sproutsdata-py: the plain `v*` namespace is the core SDK, and an
-# adapter's tag carries its directory name. Each package versions independently.
+# Same tag scheme as sproutsdata-py: the plain `v*` namespace is the core SDK, and an adapter's
+# tag carries its directory name. Each package versions independently.
 #
 # How a release happens:
-#   1. A PR bumps `version` in the package's package.json and src/version.ts,
-#      and adds the CHANGELOG entry.
-#      It is reviewed and merged like any change.
-#   2. Someone tags that commit on main and pushes the tag.
-#   3. This workflow re-runs the full gate, checks the tag matches the version
-#      and sits on main, and waits in the `npm` environment.
-#   4. A required reviewer approves the deployment. Only then is the package
-#      published to npm, with provenance, and the GitHub Release created.
+#   1. A pull request to qa bumps `version` in the package's package.json and src/version.ts, and
+#      dates its CHANGELOG heading (`## 0.2.0 — 2026-12-15`). It is reviewed and merged like any
+#      change. qa is then promoted to main.
+#   2. On the push to main, `plan` (scripts/release-plan.mjs) lists the versions npm does not have.
+#      A push that bumps nothing plans nothing and stops there.
+#   3. The whole CI gate (ci.yml) runs again on the merged commit, `verify` checks each version,
+#      and `publish` waits in the `npm` environment until one of its reviewers approves.
+#   4. `publish` uploads the packages in dependency order (the sdk before the adapters) and checks
+#      that npm records each as published by GitHub Actions, with provenance. `github-release`
+#      then tags the merged commit and creates each GitHub Release from the changelog.
 #
-# Authentication: npm Trusted Publishing (OIDC). npm trusts this repository,
-# this workflow file and the `npm` environment, so no token is stored. As far as
-# we know, a trusted publisher can only be added to a package that already
-# exists, so the FIRST publish of each package uses an NPM_TOKEN environment
-# secret: a granular token with a short expiry. After that first publish, add
-# the trusted publisher on npmjs.com and delete the secret.
+# Authentication: npm Trusted Publishing (OIDC). No npm token exists anywhere. Each package has,
+# on npmjs.com, a trusted publisher naming this repository, this file (release.yml) and the `npm`
+# environment, with `npm publish` among its allowed actions. npm then records the version as
+# published by "GitHub Actions" and generates its provenance attestation. Never add an NPM_TOKEN
+# secret: npm would publish as the token's owner, and check-published.mjs would fail the run.
 #
-# Two switches keep a tag from publishing before the safeguards exist:
-#   - the repository must be public (GitHub Free offers environment reviewers
-#     only on public repositories, and npm provenance needs a public repo), and
-#   - the repository variable PUBLISH_ENABLED must be `true`. Set it only after
-#     the `npm` environment has a required reviewer.
-# Without them a tag still verifies and creates a GitHub Release.
+# Two switches, and a run without them plans, gates and verifies (including `npm publish
+# --dry-run`) and uploads nothing:
+#   - the repository variable PUBLISH_ENABLED must be `true`;
+#   - the repository must be public: npm generates provenance only for public source.
 #
-# Rehearsal: run this workflow by hand. It runs the gate and `npm publish
-# --dry-run`, which shows exactly what would be uploaded, without uploading.
+# Rehearsal: run this workflow by hand (Actions > release > Run workflow) on any branch. It plans,
+# gates and verifies, with `npm publish --dry-run`; it never publishes, tags or creates a release.
+#
+# Recovery: re-run the failed jobs. A version already on npm is not uploaded again, and an
+# existing release is left alone, so a re-run finishes what the last attempt started. A version
+# on npm without its tag (a run that failed after publishing) is planned as `release-only`.
+
 name: release
 
 on:
   push:
-    tags: ["v*", "langchain-v*", "ai-sdk-v*"]
+    branches: [main]
   workflow_dispatch:
-    inputs:
-      package:
-        description: "Package to rehearse (dry run only; real publishes come from tags)"
-        type: choice
-        options: [sdk, langchain, ai-sdk]
-        required: true
 
 permissions:
   contents: read
 
 concurrency:
+  # One release of main at a time, never cancelled halfway through an upload. A rehearsal on
+  # another branch has its own group, so it never queues behind (or displaces) a release.
   group: release-${{ github.ref }}
   cancel-in-progress: false
 
-jobs:
-  gate:
-    # The whole CI gate (ci.yml), unchanged: what merges is what publishes. It gets the
-    # secrets so its public-text check reads the denied words.
-    uses: ./.github/workflows/ci.yml
-    secrets: inherit
+defaults:
+  run:
+    # `-eo pipefail`: a failing command anywhere in a step fails the step.
+    shell: bash
 
-  verify:
-    needs: gate
+jobs:
+  plan:
     runs-on: ubuntu-latest
     outputs:
-      dir: ${{ steps.resolve.outputs.dir }}
-      name: ${{ steps.resolve.outputs.name }}
-      version: ${{ steps.resolve.outputs.version }}
+      releases: ${{ steps.plan.outputs.releases }}
+      any: ${{ steps.plan.outputs.any }}
+      publish: ${{ steps.plan.outputs.publish }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          # Full history, so the "is this commit on main" check below can run.
-          fetch-depth: 0
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
           cache: npm
+      - run: npm ci
+      - name: What this commit releases
+        id: plan
+        run: node scripts/release-plan.mjs
 
-      - name: Resolve the package
-        id: resolve
-        env:
-          INPUT_PACKAGE: ${{ inputs.package }}
-        run: |
-          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
-            DIR="packages/$INPUT_PACKAGE"
-          else
-            case "$GITHUB_REF_NAME" in
-              v*)           DIR=packages/sdk;       TAG_VERSION="${GITHUB_REF_NAME#v}" ;;
-              langchain-v*) DIR=packages/langchain; TAG_VERSION="${GITHUB_REF_NAME#langchain-v}" ;;
-              ai-sdk-v*)    DIR=packages/ai-sdk;    TAG_VERSION="${GITHUB_REF_NAME#ai-sdk-v}" ;;
-              *) echo "::error::unknown tag $GITHUB_REF_NAME"; exit 1 ;;
-            esac
-          fi
-          NAME=$(node -p "require('./$DIR/package.json').name")
-          VERSION=$(node -p "require('./$DIR/package.json').version")
-          if [ -n "${TAG_VERSION:-}" ] && [ "$TAG_VERSION" != "$VERSION" ]; then
-            echo "::error::tag is $GITHUB_REF_NAME but $DIR/package.json says $VERSION"
-            exit 1
-          fi
-          SRC_VERSION=$(node -e "const m=require('fs').readFileSync('$DIR/src/version.ts','utf8').match(/VERSION\s*=\s*'([^']+)'/); console.log(m ? m[1] : '')")
-          if [ "$SRC_VERSION" != "$VERSION" ]; then
-            echo "::error::$DIR/src/version.ts says '$SRC_VERSION' but package.json says $VERSION"
-            exit 1
-          fi
-          {
-            echo "dir=$DIR"
-            echo "name=$NAME"
-            echo "version=$VERSION"
-          } >> "$GITHUB_OUTPUT"
-          echo "releasing $NAME $VERSION from $DIR"
+  gate:
+    # The whole CI gate, unchanged, on the commit being released: what merges is what publishes.
+    # It gets the secrets so its public-text check reads the denied words.
+    needs: plan
+    if: needs.plan.outputs.any == 'true'
+    uses: ./.github/workflows/ci.yml
+    secrets: inherit
 
-      - name: Tagged commit is on main
-        # A tag on an unmerged branch would publish code nobody reviewed.
-        if: github.ref_type == 'tag'
-        run: |
-          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
-            echo "::error::$GITHUB_REF_NAME points at a commit that is not on main"
-            exit 1
-          fi
-
-      - name: The CHANGELOG dates this version
-        if: github.ref_type == 'tag'
-        env:
-          DIR: ${{ steps.resolve.outputs.dir }}
-          VERSION: ${{ steps.resolve.outputs.version }}
-        run: node scripts/check-changelog.mjs "$VERSION" "$DIR/CHANGELOG.md"
-
+  verify:
+    # The gate's tests already hold each src/version.ts to its package.json, and each adapter's
+    # range to the core. This adds what only a release needs.
+    needs: [plan, gate]
+    runs-on: ubuntu-latest
+    env:
+      RELEASES: ${{ needs.plan.outputs.releases }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
       - run: npm ci
       - run: npm run build
+
+      - name: Each changelog dates its version
+        run: |
+          while IFS=$'\t' read -r dir version; do
+            node scripts/check-changelog.mjs "$version" "$dir/CHANGELOG.md"
+          done < <(jq -r '.[] | [.dir, .version] | @tsv' <<<"$RELEASES")
 
       - name: Nothing in the repository or the packages names a service behind the API
         # The gate warns and checks the patterns alone without the words; a release does not.
@@ -135,31 +113,35 @@ jobs:
           SPROUTSDATA_DENIED_WORDS: ${{ secrets.SPROUTSDATA_DENIED_WORDS }}
         run: node scripts/check-public-text.mjs --require-words
 
-      - name: What would be published
-        env:
-          DIR: ${{ steps.resolve.outputs.dir }}
-        run: npm publish --dry-run -w "$DIR"
+      - name: What npm would upload
+        run: |
+          while IFS=$'\t' read -r dir dist_tag; do
+            npm publish --dry-run --tag "$dist_tag" -w "$dir"
+          done < <(jq -r '.[] | select(.action == "publish") | [.dir, .distTag] | @tsv' <<<"$RELEASES")
 
       - name: Say why nothing will be published
-        if: github.ref_type == 'tag' && (github.event.repository.private || vars.PUBLISH_ENABLED != 'true')
-        run: echo "::notice::Publishing is switched off (repository private or PUBLISH_ENABLED not 'true'). Creating the GitHub Release only."
+        if: >-
+          github.event_name == 'push'
+          && needs.plan.outputs.publish == 'true'
+          && (github.event.repository.private || vars.PUBLISH_ENABLED != 'true')
+        run: echo "::notice::Publishing is switched off (repository private or PUBLISH_ENABLED not 'true'). Nothing is uploaded."
 
   publish:
-    needs: verify
+    needs: [plan, verify]
     if: >-
       github.event_name == 'push'
-      && github.ref_type == 'tag'
+      && needs.plan.outputs.publish == 'true'
       && !github.event.repository.private
       && vars.PUBLISH_ENABLED == 'true'
     runs-on: ubuntu-latest
-    # The required reviewer on this environment is the approval step.
-    environment:
-      name: npm
-      url: https://www.npmjs.com/package/${{ needs.verify.outputs.name }}
+    # A reviewer of this environment approving the deployment is the go-ahead to publish.
+    environment: npm
     permissions:
       contents: read
-      # OIDC for Trusted Publishing and for the provenance statement.
+      # The OIDC token npm exchanges for a short-lived publish credential, and signs provenance with.
       id-token: write
+    env:
+      RELEASES: ${{ needs.plan.outputs.releases }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -168,48 +150,76 @@ jobs:
           registry-url: https://registry.npmjs.org
           cache: npm
       - name: npm with Trusted Publishing support
-        # Trusted Publishing needs npm 11.5.1 or later; Node 22 ships npm 10.
+        # Trusted Publishing needs npm 11.5.1 or later (and Node 22.14.0 or later); Node 22 ships npm 10.
         run: npm install -g npm@11.19.1
       - run: npm ci
-      - name: Build the sdk
-        # The adapters' prepublishOnly runs their tests, which import the sdk
-        # from its workspace build.
+      - name: Build
+        # The adapters' prepublishOnly runs their tests, which import the sdk from its workspace build.
         run: npm run build
       - name: Nothing in what is published names a service behind the API
         # The build above is what is uploaded, so it is checked again here.
         env:
           SPROUTSDATA_DENIED_WORDS: ${{ secrets.SPROUTSDATA_DENIED_WORDS }}
         run: node scripts/check-public-text.mjs --require-words
-      - name: Publish
-        env:
-          DIR: ${{ needs.verify.outputs.dir }}
-          # Empty once Trusted Publishing is set up; npm then uses OIDC.
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-        # prepublishOnly re-runs the package's typecheck, tests and build, so
-        # what is uploaded is built in this job from the tagged commit.
-        run: npm publish -w "$DIR" --provenance --access public
+
+      - name: Publish, the sdk before the adapters
+        # prepublishOnly re-runs each package's typecheck, tests and build, so what is uploaded is
+        # built here from the merged commit. A version an earlier attempt uploaded is skipped.
+        run: |
+          while IFS=$'\t' read -r dir name version dist_tag; do
+            if npm view "$name@$version" version >/dev/null 2>&1; then
+              echo "$name@$version is already on npm"
+              continue
+            fi
+            npm publish -w "$dir" --tag "$dist_tag"
+          done < <(jq -r '.[] | select(.action == "publish") | [.dir, .name, .version, .distTag] | @tsv' <<<"$RELEASES")
+
+      - name: npm records GitHub Actions as the publisher, with provenance
+        run: |
+          mapfile -t specs < <(jq -r '.[] | select(.action == "publish") | "\(.name)@\(.version)"' <<<"$RELEASES")
+          node scripts/check-published.mjs "${specs[@]}"
 
   github-release:
-    needs: [verify, publish]
+    # Only for versions on npm: the ones `publish` uploaded and checked, and any `release-only`
+    # entry. With publishing switched off (`publish` skipped), nothing new is tagged, so a later
+    # run still publishes those versions.
+    needs: [plan, verify, publish]
     if: >-
       always()
       && github.event_name == 'push'
-      && github.ref_type == 'tag'
       && needs.verify.result == 'success'
       && (needs.publish.result == 'success' || needs.publish.result == 'skipped')
     runs-on: ubuntu-latest
     permissions:
       contents: write
+    env:
+      RELEASES: ${{ needs.plan.outputs.releases }}
+      PUBLISHED: ${{ needs.publish.result == 'success' }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
     steps:
-      - name: Create the release
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GH_REPO: ${{ github.repository }}
-          NAME: ${{ needs.verify.outputs.name }}
-          VERSION: ${{ needs.verify.outputs.version }}
-          DIR: ${{ needs.verify.outputs.dir }}
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+      - name: Tag the merged commit and create each release
+        # The tag is created with the release, on this commit. A tag made with GITHUB_TOKEN starts
+        # no workflow, so it cannot trigger another release. The repository's "latest" release
+        # stays the core SDK's.
         run: |
-          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 && { echo "release exists"; exit 0; }
-          gh release create "$GITHUB_REF_NAME" \
-            --title "$NAME $VERSION" \
-            --notes "See [$DIR/CHANGELOG.md](https://github.com/$GH_REPO/blob/$GITHUB_REF_NAME/$DIR/CHANGELOG.md)."
+          while IFS=$'\t' read -r dir name version tag dist_tag action; do
+            if [ "$action" = publish ] && [ "$PUBLISHED" != true ]; then
+              echo "$name@$version was not published in this run; no tag or release"
+              continue
+            fi
+            if gh release view "$tag" >/dev/null 2>&1; then
+              echo "$tag: the release exists"
+              continue
+            fi
+            flags=()
+            if [ "$dist_tag" = next ]; then flags+=(--prerelease); fi
+            if [ "$dir" != packages/sdk ]; then flags+=(--latest=false); fi
+            node scripts/changelog-section.mjs "$version" "$dir/CHANGELOG.md" >"$RUNNER_TEMP/notes.md"
+            gh release create "$tag" --target "$GITHUB_SHA" --title "$name $version" \
+              --notes-file "$RUNNER_TEMP/notes.md" "${flags[@]}"
+          done < <(jq -r '.[] | [.dir, .name, .version, .tag, .distTag, .action] | @tsv' <<<"$RELEASES")

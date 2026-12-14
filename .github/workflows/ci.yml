@@ -40,6 +40,8 @@ jobs:
       - name: Vendored spec and generated code are current
         run: npm run check:generated
       - run: npm run typecheck
+      - name: The release scripts' decisions
+        run: npm run test:scripts
       - name: Every code block in the docs compiles
         run: npm run check:docs
       - run: npm run check:links

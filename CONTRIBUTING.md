@@ -179,21 +179,31 @@ needs a test and a `CHANGELOG.md` entry in the package it touches.
 
 ## Releases
 
-Each package versions independently and releases from its own tag: `v0.1.0` for
-`sproutsdata`, `langchain-v0.1.0` and `ai-sdk-v0.1.0` for the adapters. An
-adapter's peer range on `sproutsdata` must be satisfiable from npm, so the SDK
-always publishes first.
+Releases are automatic: a package whose `package.json` version npm does not have
+yet is published when it reaches `main`, by `.github/workflows/release.yml`.
+Nobody tags or runs `npm publish` by hand; npm records each version as published
+by GitHub Actions, with provenance (npm Trusted Publishing, no token).
 
-1. Open a pull request that bumps `version` in the package's `package.json` and
-   `src/version.ts`, and dates the version's `CHANGELOG.md` heading
-   (`## 0.1.0 — 2026-12-01`; the release refuses a tag whose heading still says
-   "Unreleased", `scripts/check-changelog.mjs`). Merge it after review.
-2. Tag the merge commit on `main` and push the tag:
-   `git tag v0.0.2 && git push origin v0.0.2`.
-3. The release workflow runs the gate again and waits for approval in the `npm`
-   environment. A required reviewer approves it in the Actions tab.
-4. The package is published to npm with provenance, then the GitHub Release is
-   created.
+Each package versions independently and is tagged on release: `v0.1.0` for
+`sproutsdata`, `langchain-v0.1.0` and `ai-sdk-v0.1.0` for the adapters. The SDK
+publishes before the adapters, and the release refuses an adapter whose range on
+`sproutsdata` nothing on npm or earlier in the same release satisfies.
 
-To rehearse, run the release workflow by hand. It runs `npm publish --dry-run`
-and shows what would be uploaded.
+1. Open a pull request to `qa` that bumps `version` in the package's
+   `package.json` and `src/version.ts`, and dates the version's `CHANGELOG.md`
+   heading (`## 0.1.0 — 2026-12-01`; the release refuses a heading that still
+   says "Unreleased", `scripts/check-changelog.mjs`). Merge it after review.
+2. Promote `qa` to `main`. On that push the release workflow plans what to
+   publish (`scripts/release-plan.mjs`), runs the gate again on the merged
+   commit, and waits for approval in the `npm` environment. Any one of its
+   reviewers approves it in the Actions tab.
+3. Each new version is published to npm, checked to show GitHub Actions as its
+   publisher (`scripts/check-published.mjs`), then tagged with its GitHub
+   Release, whose notes are the version's changelog section.
+
+A push to `main` that bumps no version releases nothing. If a run fails, re-run
+it: versions already on npm are not uploaded again.
+
+To rehearse, run the release workflow by hand on any branch. It plans, runs the
+gate and `npm publish --dry-run`, and shows what would be uploaded; it never
+publishes. `node scripts/release-plan.mjs` prints the same plan locally.

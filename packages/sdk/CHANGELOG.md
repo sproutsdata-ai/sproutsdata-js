@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.0 — Unreleased
+## 0.2.0 — 2026-12-15
 
 Everything is priced in US dollars (one credit was one cent, so no amount changes). Nothing
 breaks: every credit name still works, deprecated. [MIGRATION.md](MIGRATION.md#credits--usd)

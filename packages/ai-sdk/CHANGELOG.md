@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.0 — Unreleased
+## 0.2.0 — 2026-12-15
 
 - **Requires `sproutsdata` 0.2** (the peer range is now `>=0.2.0 <0.3.0`), which prices
   everything in US dollars. Upgrade the two together. The docs say `InsufficientFundsError`, the new name of

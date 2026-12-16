@@ -189,11 +189,11 @@ describe('search', () => {
       },
       degradation: [
         { reason: 'no_match', impact: 'recall', detail: 'No company there has 5,000+ staff.' },
-        { reason: 'sparse_filter', impact: 'recall', detail: '`revenue` is held by 2.0%.' },
+        { reason: 'sparse_filter', impact: 'recall', detail: 'Revenue has low coverage.' },
       ],
       resolved_search: {
         ...(COMPANY['resolved_search'] as object),
-        sparse_filters: [{ filter: 'revenue', record_type: 'company', populated: 2, of: 100, share: 0.02 }],
+        sparse_filters: [{ filter: 'revenue', label: 'Revenue', record_type: 'company', no_data: false }],
       },
       meta: { ...meta, credits_balance: 412.5 },
     };
@@ -204,7 +204,7 @@ describe('search', () => {
     expect(suggestion?.category).toBeNull();
     expect(suggestion?.without).toEqual([{ filter: 'hq_country', label: 'HQ in Iceland', total: 40 }]);
     expect(answer.degradation.map((d) => d.reason)).toEqual(['no_match', 'sparse_filter']);
-    expect(answer.resolved_search?.sparse_filters[0]?.share).toBe(0.02);
+    expect(answer.resolved_search?.sparse_filters[0]).toMatchObject({ label: 'Revenue', no_data: false });
     expect(answer.meta.credits_balance).toBe(412.5);
     expect(answer.meta.environment).toBeUndefined();
   });

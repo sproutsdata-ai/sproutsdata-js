@@ -10561,7 +10561,7 @@
             "type": "array"
           },
           "sparse_filters": {
-            "description": "Applied filters whose field fewer than 5% of records hold, thinnest first: a small count may reflect missing data rather than a narrow ask. Companies and people only.",
+            "description": "Applied filters with low coverage (few records hold their field), thinnest first: a small count may reflect missing data rather than a narrow ask. Companies and people only.",
             "items": {
               "$ref": "#/components/schemas/SparseFilter"
             },
@@ -12552,22 +12552,22 @@
         "type": "string"
       },
       "SparseFilter": {
-        "description": "An applied filter whose field few records hold.",
+        "description": "An applied filter with low coverage: few records hold its field.",
         "properties": {
           "filter": {
             "description": "The applied filter, as named in `filters`.",
             "title": "Filter",
             "type": "string"
           },
-          "of": {
-            "description": "Records of that type in the index.",
-            "title": "Of",
-            "type": "integer"
+          "label": {
+            "description": "The filter as a person reads it.",
+            "title": "Label",
+            "type": "string"
           },
-          "populated": {
-            "description": "Records of that type holding the filter's field.",
-            "title": "Populated",
-            "type": "integer"
+          "no_data": {
+            "description": "No record of that type holds the field, so the filter empties the search.",
+            "title": "No Data",
+            "type": "boolean"
           },
           "record_type": {
             "enum": [
@@ -12576,19 +12576,13 @@
             ],
             "title": "Record Type",
             "type": "string"
-          },
-          "share": {
-            "description": "`populated` / `of`, 0 to 1: the most this search can reach.",
-            "title": "Share",
-            "type": "number"
           }
         },
         "required": [
           "filter",
+          "label",
           "record_type",
-          "populated",
-          "of",
-          "share"
+          "no_data"
         ],
         "title": "SparseFilter",
         "type": "object"

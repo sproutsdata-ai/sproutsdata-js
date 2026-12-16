@@ -10,6 +10,28 @@ in `tools/` and the behavioural cases in `conformance/`.
 
 ---
 
+## 2026-12-17 — The key is `SPROUTSDATA_API_KEY`
+
+- **defaults.json**: `env.api_key` is `SPROUTSDATA_API_KEY` and `env.base_url`
+  `SPROUTSDATA_BASE_URL`, the product's name. `SPROUTS_API_KEY` and `SPROUTS_BASE_URL` are
+  the deprecated names for both SDKs: still read when the new ones are unset, with a
+  warning, until 1.0.
+
+---
+
+## 2026-12-17 — A thin filter is named, not measured
+
+- **openapi.json**: `SparseFilter` (each row of `resolved_search.sparse_filters`) is
+  `{filter, label, record_type, no_data}`, as dsp-backend sends it since a935c67:
+  `populated`, `of` and `share` are gone; `label` is the filter as a person reads it and
+  `no_data` says no record holds the field (the filter empties the search). The
+  `sparse_filter` degradation's `detail` names the filter instead of measuring it.
+- **fixtures/responses/search/thin_filter** and **tools/fixtures/search_thin_filter**: the
+  same answers in the new shape, converted by hand from the earlier recordings (the
+  backend's own wording and labels); to be re-recorded on the next e2e run.
+
+---
+
 ## 2026-12-17 — People are looked up at `/v1/entities/people`
 
 - **openapi.json**: `POST /v1/entities/people` (`entities_people`) looks up people.

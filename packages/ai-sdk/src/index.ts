@@ -7,7 +7,7 @@
  *
  * const result = await generateText({
  *   model,
- *   tools: sproutsDataTools(), // reads SPROUTS_API_KEY
+ *   tools: sproutsDataTools(), // reads SPROUTSDATA_API_KEY
  *   stopWhen: [stepCountIs(5), raiseSproutsDataErrors],
  *   prompt: 'Find payments companies in Germany.',
  * });

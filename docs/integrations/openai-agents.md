@@ -19,7 +19,7 @@ import { Toolset, toJson, type OpenAIResponsesTool } from 'sproutsdata/tools';
 // The strict-mode JSON Schema shape `tool()` takes.
 type StrictSchema = Extract<JsonSchemaDefinition['schema'], { additionalProperties: false }>;
 
-const toolset = new Toolset(new SproutsData()); // reads SPROUTS_API_KEY
+const toolset = new Toolset(new SproutsData()); // reads SPROUTSDATA_API_KEY
 
 const tools = (toolset.openai({ api: 'responses' }) as OpenAIResponsesTool[]).map((definition) =>
   tool({

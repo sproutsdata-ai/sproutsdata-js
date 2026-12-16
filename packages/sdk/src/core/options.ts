@@ -15,9 +15,9 @@ import { isBrowserLike, readEnvWithFallback } from './runtime.js';
 
 /** What a client is constructed with. Every field is optional. */
 export interface ClientOptions {
-  /** The API key; else `SPROUTS_API_KEY`. Keys look like `sk_dsp_live_…`. */
+  /** The API key; else `SPROUTSDATA_API_KEY`. Keys look like `sk_dsp_live_…`. */
   readonly apiKey?: string;
-  /** The API's origin; else `SPROUTS_BASE_URL`, else the production API. */
+  /** The API's origin; else `SPROUTSDATA_BASE_URL`, else the production API. */
   readonly baseUrl?: string;
   /** Milliseconds to wait for each attempt's answer. */
   readonly timeoutMs?: number;

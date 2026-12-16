@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- The README and examples read the key from `SPROUTSDATA_API_KEY` (and `SPROUTSDATA_BASE_URL`),
+  the name `sproutsdata` now reads; `SPROUTS_API_KEY` still works, with a deprecation warning,
+  until 1.0.
+
 ## 0.2.0 — 2026-12-15
 
 - **Requires `sproutsdata` 0.2** (the peer range is now `>=0.2.0 <0.3.0`), which prices

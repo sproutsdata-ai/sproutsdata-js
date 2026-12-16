@@ -27,7 +27,7 @@ function main(argv) {
       .filter((line) => line.includes('='))
       .map((line) => [line.slice(0, line.indexOf('=')), line.slice(line.indexOf('=') + 1)]),
   );
-  const env = { ...process.env, SPROUTS_API_KEY: stack.SPROUTSDATA_E2E_KEY, SPROUTS_BASE_URL: stack.SPROUTSDATA_E2E_BASE_URL };
+  const env = { ...process.env, SPROUTSDATA_API_KEY: stack.SPROUTSDATA_E2E_KEY, SPROUTSDATA_BASE_URL: stack.SPROUTSDATA_E2E_BASE_URL };
   // The provider examples replay a scripted call when no provider key is set.
   delete env.OPENAI_API_KEY;
   delete env.ANTHROPIC_API_KEY;

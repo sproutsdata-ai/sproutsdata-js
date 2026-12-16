@@ -7,7 +7,7 @@
  * list cost nothing. Enrichment needs a key with the `dsp.enrichment.*` scopes, which a key
  * does not have by default.
  *
- *   export SPROUTS_API_KEY=sk_dsp_live_<your-key>
+ *   export SPROUTSDATA_API_KEY=sk_dsp_live_<your-key>
  *   node examples/enrichment.ts
  */
 

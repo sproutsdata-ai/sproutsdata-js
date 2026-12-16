@@ -16,7 +16,7 @@ in the [migration guide](MIGRATION.md).
 
 ```sh
 npm install sproutsdata
-export SPROUTS_API_KEY=sk_dsp_live_<your-key>
+export SPROUTSDATA_API_KEY=sk_dsp_live_<your-key>
 ```
 
 Keys are created in the SproutsData dashboard. Every key is a live key: each
@@ -30,7 +30,7 @@ Search, then fetch the full record behind the first row:
 ```ts
 import { SproutsData, entityHit, lookupRef, recordsOf } from 'sproutsdata';
 
-const client = new SproutsData(); // reads SPROUTS_API_KEY
+const client = new SproutsData(); // reads SPROUTSDATA_API_KEY
 
 const page = await client.search({ query: 'fintech companies in Germany', mode: 'auto', limit: 10 });
 console.log(`${page.total}${page.total_is_estimate ? '+' : ''} matches, $${page.meta.charged_usd ?? '0.00'}`);
@@ -217,8 +217,8 @@ requests a minute per endpoint.
 
 | Option | Environment variable | Default |
 |---|---|---|
-| `apiKey` | `SPROUTS_API_KEY` | none: required |
-| `baseUrl` | `SPROUTS_BASE_URL` | `https://api.sproutsdata.ai` |
+| `apiKey` | `SPROUTSDATA_API_KEY` | none: required |
+| `baseUrl` | `SPROUTSDATA_BASE_URL` | `https://api.sproutsdata.ai` |
 | `timeoutMs` | | `120000` |
 | `maxRetries` | | `2` |
 | `defaultHeaders`, `fetch`, `onResponse` | | none |

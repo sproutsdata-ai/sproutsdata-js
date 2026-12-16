@@ -1,5 +1,5 @@
 /**
- * `Toolset`: the three Sprouts tools over a `SproutsData` client.
+ * `Toolset`: the three SproutsData tools over a `SproutsData` client.
  *
  * A call goes through four steps, and only the third touches the network:
  *
@@ -101,7 +101,7 @@ function rowDomain(hit: SearchHit): string | undefined {
 }
 
 /**
- * The Sprouts tools over a `SproutsData` client.
+ * The SproutsData tools over a `SproutsData` client.
  *
  * ```ts
  * const tools = new Toolset(new SproutsData());
@@ -110,7 +110,7 @@ function rowDomain(hit: SearchHit): string | undefined {
  * ```
  *
  * What a model can fix comes back as data (`{ error: {...} }`); what only the application can
- * fix (a rejected key, a missing scope, no credits) is thrown.
+ * fix (a rejected key, a missing scope, no funds) is thrown.
  */
 export class Toolset {
   readonly #client: SproutsData;
@@ -158,7 +158,7 @@ export class Toolset {
   /**
    * Run one tool call: the result, or `{ error: {...} }` the model can act on.
    *
-   * @throws {AuthenticationError | PermissionDeniedError | InsufficientCreditsError | RedirectRefusedError} Only what the model cannot fix.
+   * @throws {AuthenticationError | PermissionDeniedError | InsufficientFundsError | RedirectRefusedError} Only what the model cannot fix.
    */
   async run(name: string, args?: ToolArguments): Promise<ToolResult> {
     const plan = this.#prepare(name, args);

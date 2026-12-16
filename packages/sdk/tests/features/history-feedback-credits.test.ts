@@ -1,15 +1,16 @@
-/** History (H1-H4), feedback (B1-B6) and credits (K1-K3). */
+/* eslint-disable @typescript-eslint/no-deprecated -- the deprecated credit names are tested until they are removed */
+/** History (H1-H4), feedback (B1-B6) and the balance (K1-K4). */
 
 import { describe, expect, it } from 'vitest';
 
-import { ClientValidationError, InsufficientCreditsError, WalletFrozenError } from '../../src/core/errors.js';
-import { Credits } from '../../src/resources/credits.js';
+import { ClientValidationError, InsufficientCreditsError, InsufficientFundsError, WalletFrozenError } from '../../src/core/errors.js';
+import { Balance, Credits } from '../../src/resources/credits.js';
 import { Feedback } from '../../src/resources/feedback.js';
 import { EFFORT_NAMES } from '../../src/requests/effort.js';
-import { canAfford } from '../../src/resources/helpers.js';
+import { canAfford, canAffordUsd } from '../../src/resources/helpers.js';
 import { History } from '../../src/resources/history.js';
 import { Search } from '../../src/resources/search.js';
-import type { CreditsOut, HistoryParams, QuoteIn, VoteParams } from '../../src/types/index.js';
+import type { BalanceOut, CreditsOut, HistoryParams, QuoteIn, VoteParams } from '../../src/types/index.js';
 import { assertValidRequest, recorded, recordedBody, respond } from '../support/answers.js';
 import { collect, rig } from '../support/rig.js';
 
@@ -156,7 +157,7 @@ describe('credits', () => {
   });
 
   it('K1: canAfford counts only the wallets the work may spend', () => {
-    const wallet = (available: number) => ({ balance: available, reserved: 0, available });
+    const wallet = (available: number) => ({ balance: available, reserved: 0, available, balance_usd: null, reserved_usd: null, available_usd: null });
     const base = recordedBody<CreditsOut>('credits_retrieve', 'balance');
     // 10 bought, 5 free for the platform's calls, 100 free for Tools runs only.
     const balance: CreditsOut = { ...base, balance: 115, reserved: 0, available: 115, wallets: { global: wallet(10), free_platform: wallet(5), free_marketplace: wallet(100) } };
@@ -223,6 +224,43 @@ describe('credits', () => {
     expect(r.body(0)).toEqual({ operation: 'lookup', rows: 1000 });
   });
 
+  it('K1: the balance in dollars, and canAffordUsd compares exactly', async () => {
+    const wallet = (usd: string, credits: number) => ({ balance: credits, reserved: 0, available: credits, balance_usd: usd, reserved_usd: '0.00', available_usd: usd });
+    const body = {
+      ...recordedBody<object>('credits_retrieve', 'balance'),
+      balance_usd: '9.19215',
+      reserved_usd: '0.17',
+      available_usd: '9.02215',
+      debt_usd: '0.00',
+      wallets: { global: wallet('8.83', 883), free_platform: wallet('0.19215', 19.215), free_marketplace: { balance: 1, reserved: 0, available: 1 } },
+    };
+    const r = rig([respond('credits_retrieve', 200, body)]);
+    const balance: BalanceOut = await new Balance(r.transport).retrieve();
+    expect([balance.balance_usd, balance.available_usd, balance.reserved_usd]).toEqual(['9.19215', '9.02215', '0.17']);
+    expect(canAffordUsd(balance, '9.02215')).toBe(true);
+    expect(canAffordUsd(balance, '9.02216')).toBe(false);
+    // The free marketplace wallet has no dollar twin here: its 1 credit is read as $0.01.
+    expect(canAffordUsd(balance, '8.84', 'tools')).toBe(true);
+    expect(canAffordUsd(balance, '8.84001', 'tools')).toBe(false);
+    expect(() => canAffordUsd(balance, '0.000001')).toThrow(ClientValidationError);
+    expect(() => canAffordUsd(balance, 'ten')).toThrow(ClientValidationError);
+    const { wallets: _wallets, ...before } = balance; // an answer from before the wallets
+    expect(canAffordUsd(before as CreditsOut, '9.02215')).toBe(true);
+    expect(canAffordUsd({ ...before, available_usd: null } as unknown as CreditsOut, '9.02215')).toBe(true); // 902.215 credits
+  });
+
+  it('K1: credits is the balance under its deprecated names', () => {
+    expect(Credits).toBe(Balance);
+    expect(InsufficientCreditsError).toBe(InsufficientFundsError);
+  });
+
+  it('K4: a quote reads a sub-cent price exactly', async () => {
+    const body = { ...recordedBody<object>('credits_quote', 'search_page'), credits: 0.595, usd: '0.00595', available_usd: '9.4843' };
+    const r = rig([respond('credits_quote', 200, body)]);
+    const quote = await new Balance(r.transport).quote({ operation: 'search' });
+    expect([quote.usd, quote.available_usd]).toEqual(['0.00595', '9.4843']);
+  });
+
   it('K2: transactions page by cursor, with signed credits', async () => {
     const first = { ...recordedBody<{ results: { kind: string; credits: number }[] }>('credits_transactions', 'first_page'), next_cursor: 'c1' };
     const r = rig([respond('credits_transactions', 200, first), respond('credits_transactions', 200, { ...first, next_cursor: null }), recorded('credits_transactions', 'first_page')]);
@@ -241,6 +279,8 @@ describe('credits', () => {
     const error = await new Search(r.transport).search({ query: 'x' }).catch((err: unknown) => err);
     expect(error).toBeInstanceOf(WalletFrozenError);
     expect(error).toBeInstanceOf(InsufficientCreditsError);
+    expect(error).toBeInstanceOf(InsufficientFundsError);
     expect(r.sent).toHaveLength(1);
   });
 });
+/* eslint-enable @typescript-eslint/no-deprecated -- the end of the file */

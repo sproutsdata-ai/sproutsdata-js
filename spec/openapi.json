@@ -267,6 +267,18 @@
             "title": "Already Present",
             "type": "integer"
           },
+          "charged_usd": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "`credits_charged` in US dollars, as an exact decimal string.",
+            "title": "Charged Usd"
+          },
           "credits_charged": {
             "default": 0.0,
             "description": "Credits this call charged: the lookup price for each record shown whole that the workspace had not unlocked in the last 90 days.",
@@ -417,6 +429,18 @@
       "AskEnvelope": {
         "description": "Exactly one of the answers is set, named by ``route``.",
         "properties": {
+          "charged_usd": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "`credits_charged` in US dollars, as an exact decimal string.",
+            "title": "Charged Usd"
+          },
           "compare": {
             "anyOf": [
               {
@@ -757,6 +781,18 @@
               }
             ],
             "title": "Threshold Credits"
+          },
+          "threshold_usd": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Top up when the available balance falls below this, in US dollars.",
+            "title": "Threshold Usd"
           }
         },
         "required": [
@@ -774,9 +810,9 @@
       "AutoTopupIn": {
         "properties": {
           "amount_cents": {
-            "description": "What each top-up buys, in US cents.",
+            "description": "What each top-up buys, in US cents ($10+).",
             "maximum": 1000000000.0,
-            "minimum": 1.0,
+            "minimum": 1000.0,
             "title": "Amount Cents",
             "type": "integer"
           },
@@ -799,16 +835,39 @@
             "type": "boolean"
           },
           "threshold_credits": {
-            "description": "Buy when available credits fall below this.",
-            "maximum": 1000000000.0,
-            "minimum": 0.001,
-            "title": "Threshold Credits",
-            "type": "number"
+            "anyOf": [
+              {
+                "maximum": 1000000000.0,
+                "minimum": 0.001,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Deprecated: the threshold in old credits. Send `threshold_usd`.",
+            "title": "Threshold Credits"
+          },
+          "threshold_usd": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "maximum": 10000000.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Buy when the available balance falls below this many US dollars.",
+            "title": "Threshold Usd"
           }
         },
         "required": [
           "enabled",
-          "threshold_credits",
           "amount_cents"
         ],
         "title": "AutoTopupIn",
@@ -1820,15 +1879,51 @@
             "title": "Available",
             "type": "number"
           },
+          "available_usd": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What can be spent now, in US dollars (exact decimal string).",
+            "title": "Available Usd"
+          },
           "balance": {
             "description": "Credits in all three wallets (negative while in debt).",
             "title": "Balance",
             "type": "number"
           },
+          "balance_usd": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The balance in US dollars (exact decimal string), all three wallets.",
+            "title": "Balance Usd"
+          },
           "debt": {
             "description": "Owed after a refund or dispute; repaid first.",
             "title": "Debt",
             "type": "number"
+          },
+          "debt_usd": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "`debt` in US dollars, as an exact decimal string.",
+            "title": "Debt Usd"
           },
           "has_paid": {
             "description": "Whether the workspace has ever bought credits.",
@@ -1844,6 +1939,18 @@
             "description": "Held for work in progress (agent runs).",
             "title": "Reserved",
             "type": "number"
+          },
+          "reserved_usd": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "`reserved` in US dollars, as an exact decimal string.",
+            "title": "Reserved Usd"
           },
           "stale": {
             "default": false,
@@ -5092,6 +5199,18 @@
       },
       "Job": {
         "properties": {
+          "charged_usd": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "`credits_charged` in US dollars, as an exact decimal string.",
+            "title": "Charged Usd"
+          },
           "counts": {
             "$ref": "#/components/schemas/JobCounts"
           },
@@ -5226,6 +5345,18 @@
           "total_rows": {
             "title": "Total Rows",
             "type": "integer"
+          },
+          "used_usd": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "`credits_used` in US dollars, as an exact decimal string.",
+            "title": "Used Usd"
           },
           "values_found": {
             "anyOf": [
@@ -5793,6 +5924,18 @@
       },
       "JobSummary": {
         "properties": {
+          "charged_usd": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "`credits_charged` in US dollars, as an exact decimal string.",
+            "title": "Charged Usd"
+          },
           "created_at": {
             "format": "date-time",
             "title": "Created At",
@@ -6460,6 +6603,18 @@
             "title": "Suppressed Rows",
             "type": "array"
           },
+          "used_usd": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "`credits_used` in US dollars, as an exact decimal string.",
+            "title": "Used Usd"
+          },
           "values_found": {
             "description": "Values newly found and charged for, one each whatever the field; rows on the Do-Not-Contact list are left out. For a lookup cut by its deadline: those found in the call.",
             "title": "Values Found",
@@ -6812,6 +6967,18 @@
           "requests": {
             "title": "Requests",
             "type": "integer"
+          },
+          "usd": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "`credits` in US dollars, as an exact decimal string.",
+            "title": "Usd"
           }
         },
         "required": [
@@ -6864,6 +7031,18 @@
           "total_requests": {
             "title": "Total Requests",
             "type": "integer"
+          },
+          "total_usd": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "`total_credits` in US dollars, as an exact decimal string.",
+            "title": "Total Usd"
           }
         },
         "required": [
@@ -8469,14 +8648,24 @@
             "type": "string"
           },
           "max_cents": {
-            "description": "The largest purchase.",
+            "description": "The largest top-up.",
             "title": "Max Cents",
             "type": "integer"
           },
+          "max_usd": {
+            "description": "`max_cents` in US dollars.",
+            "title": "Max Usd",
+            "type": "string"
+          },
           "min_cents": {
-            "description": "The smallest purchase.",
+            "description": "The smallest top-up ($10).",
             "title": "Min Cents",
             "type": "integer"
+          },
+          "min_usd": {
+            "description": "`min_cents` in US dollars (`\"10.00\"`).",
+            "title": "Min Usd",
+            "type": "string"
           },
           "pricing_version": {
             "title": "Pricing Version",
@@ -8499,6 +8688,8 @@
           "credits_per_usd",
           "min_cents",
           "max_cents",
+          "min_usd",
+          "max_usd",
           "pricing_version",
           "quote"
         ],
@@ -8511,9 +8702,33 @@
             "title": "Amount Cents",
             "type": "integer"
           },
+          "balance_usd": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The balance that amount buys today, in US dollars.",
+            "title": "Balance Usd"
+          },
           "bonus_credits": {
             "title": "Bonus Credits",
             "type": "number"
+          },
+          "bonus_usd": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "`bonus_credits` in US dollars, as an exact decimal string.",
+            "title": "Bonus Usd"
           },
           "credits": {
             "description": "The credits that amount buys today.",
@@ -8634,9 +8849,33 @@
             "title": "Amount Cents",
             "type": "integer"
           },
+          "balance_usd": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The balance the amount buys, in US dollars.",
+            "title": "Balance Usd"
+          },
           "bonus_credits": {
             "title": "Bonus Credits",
             "type": "number"
+          },
+          "bonus_usd": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "`bonus_credits` in US dollars, as an exact decimal string.",
+            "title": "Bonus Usd"
           },
           "checkout_expires_at": {
             "anyOf": [
@@ -8789,9 +9028,9 @@
       "PurchaseIn": {
         "properties": {
           "amount_cents": {
-            "description": "What the buyer pays, in US cents.",
+            "description": "What the buyer pays, in US cents ($10 at least).",
             "maximum": 1000000000.0,
-            "minimum": 1.0,
+            "minimum": 1000.0,
             "title": "Amount Cents",
             "type": "integer"
           }
@@ -8919,6 +9158,18 @@
             "description": "What the workspace can spend now, in credits; `null` when not known.",
             "title": "Available"
           },
+          "available_usd": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "`available` in US dollars, as an exact decimal string.",
+            "title": "Available Usd"
+          },
           "basis": {
             "description": "`page`: these rows of a search; `records`: per record found; `call`: flat, whatever it returns; `run`: an agent run at that effort; `run_up_to`: `auto` holds this much and is charged at the effort it chooses; `values_up_to`: enrichment holds this much (every value asked for) and is charged only for the values newly found.",
             "enum": [
@@ -8956,6 +9207,18 @@
             "description": "The price list this quote is from.",
             "title": "Rate Card",
             "type": "string"
+          },
+          "usd": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What the call would be charged, in US dollars (exact decimal string).",
+            "title": "Usd"
           }
         },
         "required": [
@@ -10321,6 +10584,30 @@
             "title": "As Of",
             "type": "string"
           },
+          "balance_usd": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What the workspace has available after this request, in US dollars (exact decimal string). null when not metered or not known just now.",
+            "title": "Balance Usd"
+          },
+          "charged_usd": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What this request cost, in US dollars (exact decimal string). null when not metered.",
+            "title": "Charged Usd"
+          },
           "credential": {
             "default": "api_key",
             "enum": [
@@ -10470,6 +10757,18 @@
             "title": "Outcome",
             "type": "string"
           },
+          "usd": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "`credits` in US dollars, as an exact decimal string.",
+            "title": "Usd"
+          },
           "values_found": {
             "description": "Values newly found for this row (what `credits` prices): 0 for a miss, a value already known, or a row on the Do-Not-Contact list.",
             "title": "Values Found",
@@ -10496,6 +10795,18 @@
           "actor_type": {
             "title": "Actor Type",
             "type": "string"
+          },
+          "charged_usd": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "`credits_charged` in US dollars, as an exact decimal string.",
+            "title": "Charged Usd"
           },
           "credits_charged": {
             "anyOf": [
@@ -10889,6 +11200,18 @@
       "RunResult": {
         "description": "A run's state and outcome, as the search service last recorded it.",
         "properties": {
+          "charged_usd": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "`credits_charged` in US dollars, as an exact decimal string.",
+            "title": "Charged Usd"
+          },
           "coverage": {
             "anyOf": [
               {
@@ -11130,6 +11453,18 @@
           "actor_type": {
             "title": "Actor Type",
             "type": "string"
+          },
+          "charged_usd": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "`credits_charged` in US dollars, as an exact decimal string.",
+            "title": "Charged Usd"
           },
           "credits_charged": {
             "anyOf": [
@@ -12553,9 +12888,33 @@
             ],
             "title": "Action"
           },
+          "amount_usd": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Signed, in US dollars (exact decimal string): + money in, - spent.",
+            "title": "Amount Usd"
+          },
           "balance_after": {
             "title": "Balance After",
             "type": "number"
+          },
+          "balance_after_usd": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "`balance_after` in US dollars, as an exact decimal string.",
+            "title": "Balance After Usd"
           },
           "created_at": {
             "title": "Created At",
@@ -13498,15 +13857,51 @@
             "title": "Available",
             "type": "number"
           },
+          "available_usd": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "`available` in US dollars, as an exact decimal string.",
+            "title": "Available Usd"
+          },
           "balance": {
             "description": "Credits in this wallet (global's is negative in debt).",
             "title": "Balance",
             "type": "number"
           },
+          "balance_usd": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "`balance` in US dollars, as an exact decimal string.",
+            "title": "Balance Usd"
+          },
           "reserved": {
             "description": "Held from it for work in progress.",
             "title": "Reserved",
             "type": "number"
+          },
+          "reserved_usd": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "`reserved` in US dollars, as an exact decimal string.",
+            "title": "Reserved Usd"
           }
         },
         "required": [
@@ -14616,7 +15011,7 @@
         ]
       },
       "put": {
-        "description": "Below `threshold_credits` available, buy `amount_cents` of credits with the card\nsaved by a paid purchase. Turning it on without one is `409` (`extra.mint_code`\n`auto_topup.no_card`). Owners and billing members only.",
+        "description": "Below `threshold_usd` available, buy `amount_cents` of balance with the card\nsaved by a paid purchase. Turning it on without one is `409` (`extra.mint_code`\n`auto_topup.no_card`). Owners and billing members only.",
         "operationId": "credits_auto_topup_save",
         "requestBody": {
           "content": {

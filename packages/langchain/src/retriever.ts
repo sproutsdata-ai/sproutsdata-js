@@ -1,5 +1,5 @@
 /**
- * `SproutsDataRetriever`: Sprouts search as a LangChain retriever.
+ * `SproutsDataRetriever`: SproutsData search as a LangChain retriever.
  *
  * Lossy by construction: a `page_content` string is a poor fit for a
  * structured record, so each document renders a short per-category line and
@@ -50,7 +50,7 @@ export interface SproutsDataRetrieverFields extends BaseRetrieverInput, Connecti
    * Document categories take no such setting.
    */
   partialMatches?: boolean;
-  /** Filters sent verbatim on every retrieval, full Sprouts filter vocabulary. */
+  /** Filters sent verbatim on every retrieval, full SproutsData filter vocabulary. */
   filters?: DiscoverFilters | Record<string, unknown>;
   /** Restrict results to these domains. */
   includeDomains?: string[];
@@ -70,7 +70,7 @@ export interface SproutsDataRetrieverFields extends BaseRetrieverInput, Connecti
 /** The categories that can return close matches: a document matches its query or does not. */
 const PARTIAL_MATCH_CATEGORIES: ReadonlySet<string> = new Set(['company', 'person', 'auto']);
 /**
- * Sprouts search as a LangChain retriever.
+ * SproutsData search as a LangChain retriever.
  *
  * ```ts
  * const retriever = new SproutsDataRetriever({ k: 10 });

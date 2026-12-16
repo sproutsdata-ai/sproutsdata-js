@@ -1,15 +1,17 @@
 # @sproutsdata.ai/langchain
 
-The Sprouts tools (search, look-alike search and entity lookup) as
-[LangChain](https://js.langchain.com) tools, and Sprouts search as a retriever.
+The SproutsData tools (search, look-alike search and entity lookup) as
+[LangChain](https://js.langchain.com) tools, and SproutsData search as a retriever.
 A thin layer over the [`sproutsdata`](https://github.com/sproutsdata-ai/sproutsdata-js/tree/main/packages/sdk) SDK.
 
 Website: https://sproutsdata.ai/?utm_source=langchain_js&utm_medium=directory&utm_campaign=p0_listings&utm_content=m-017
 
 The tools are `sproutsdata/tools`: the same names (`sprouts_search`,
 `sprouts_similar`, `sprouts_entity_lookup`), input schemas and result shape as
-the Sprouts MCP server, the OpenAI and Anthropic helpers in the SDK, the
-Python `langchain-sproutsdata` package and the AI SDK adapter. This package
+the OpenAI and Anthropic helpers in the SDK, the Python `langchain-sproutsdata`
+package and the AI SDK adapter. The SproutsData MCP server uses the same input
+schemas and result shape, and serves the tools as
+`sproutsdata_search`, `sproutsdata_similar_companies` and `sproutsdata_record_lookup`. This package
 adds only what LangChain needs to call them.
 
 ## Install
@@ -134,7 +136,7 @@ A JSON string, compact and with sorted keys; or, when invoked with a model's
 | --- | --- |
 | Arguments that break the schema, an unknown argument, a tool rule | Returned to the model: `{"error": {"code": "invalid_arguments", ...}}` with every problem listed |
 | 404, 409, 422, 429, 5xx, timeouts | Returned to the model, with the server's code and message |
-| 401, 403, 402 | Thrown: `AuthenticationError`, `PermissionDeniedError`, `InsufficientCreditsError` |
+| 401, 403, 402 | Thrown: `AuthenticationError`, `PermissionDeniedError`, `InsufficientFundsError` |
 | No key, a refused base URL, settings beside a client, an invalid option | Thrown by `sproutsDataTools()` or the retriever's constructor |
 
 LangChain checks a JSON Schema tool's input itself and throws on a mismatch,
@@ -175,7 +177,7 @@ for (const doc of docs) console.log(doc.pageContent, doc.metadata['request_id'])
 
 Each `Document` renders a short line per category as `pageContent` (lossy by
 design) and carries the complete raw row under `metadata.record`. Request-level
-fields (`request_id`, `as_of`, `credential`, `credits_charged`,
+fields (`request_id`, `as_of`, `credential`, `charged_usd`, the deprecated `credits_charged`,
 `total`, `total_exact`, `total_is_estimate`, `degradation`, `attribution` and
 `resolved_search`) are copied onto every document, typed as
 `SproutsDataDocumentMetadata`, because a step deep in a chain sees one
@@ -226,15 +228,15 @@ Generated from `package.json`; `tests/readme.test.ts` fails when they differ.
 | --- | --- |
 | Node.js | >=22.12.0 |
 | `@langchain/core` | ^1.0.0 |
-| `sproutsdata` | >=0.1.0 <0.2.0 |
+| `sproutsdata` | >=0.2.0 <0.3.0 |
 <!-- compat:end -->
 
 ## Cost
 
 Every tool call and every retrieval is billed (each answer's
-`meta.credits_charged` says what it cost), and an agent loop can fire several
+`meta.charged_usd` says what it cost, in US dollars), and an agent loop can fire several
 per user turn. Every key is a live key, so each of those calls is charged to the
-workspace's credits.
+workspace's balance.
 
 ## See also
 
@@ -248,8 +250,8 @@ workspace's credits.
 
 The SDK code is released under the [MIT License](LICENSE).
 
-The licence covers this code only. Use of the Sprouts Data API, and of the data
-it returns, is governed by the Sprouts
+The licence covers this code only. Use of the SproutsData API, and of the data
+it returns, is governed by the SproutsData
 [Terms and Conditions](https://sproutsdata.ai/terms) and
 [Privacy Policy](https://sproutsdata.ai/privacy), or by your agreement with
 Sprouts Inc. if you have one.

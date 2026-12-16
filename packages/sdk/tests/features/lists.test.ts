@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-deprecated -- the deprecated credit names are tested until they are removed */
 /**
  * Saved lists (L1-L7) and exports (X1-X7). An export shows whole records only to a workspace that has
  * bought credits, and charges each one it had not unlocked in the last 90 days; a file says so (X5, X7).
@@ -210,6 +211,17 @@ describe('exports', () => {
     expect(file.csv).toBe('a,b\n');
   });
 
+  it.each([
+    [{ 'x-charged-usd': '0.00595', 'x-credits-charged': '0.595' }, '0.00595', 0.595],
+    [{ 'x-credits-charged': '2.5' }, '0.025', 2.5], // only the old header: read as dollars, a credit a cent
+    [{ 'x-charged-usd': '1e3' }, undefined, undefined],
+    [{ 'x-charged-usd': '-1' }, undefined, undefined],
+    [{}, undefined, undefined],
+  ])('X7: the charge is read in dollars, exactly (%o)', (headers, usd, credits) => {
+    const file = exportFile('a,b\n', headers);
+    expect([file.chargedUsd, file.creditsCharged]).toEqual([usd, credits]);
+  });
+
   it('X6: a missing job and a too large export throw their classes', async () => {
     const missing = rig([respond('exports_retrieve', 404, problem(404, 'export.not_found'))]);
     await expect(new Exports(missing.transport).retrieve('j1')).rejects.toBeInstanceOf(NotFoundError);
@@ -217,3 +229,4 @@ describe('exports', () => {
     await expect(new SearchExport(large.transport).searchExport({ items: [ITEM] })).rejects.toBeInstanceOf(InvalidRequestError);
   });
 });
+/* eslint-enable @typescript-eslint/no-deprecated -- the end of the file */

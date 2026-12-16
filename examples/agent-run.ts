@@ -21,7 +21,7 @@ try {
   for await (const event of client.runs.events(handle.run_id)) console.log(`  ${event.event ?? "message"}: ${event.raw.slice(0, 60)}`);
 
   const run = await client.runs.wait(handle.run_id, { maxWaitMs: 300_000 });
-  console.log(`${run.status}: ${run.summary.slice(0, 120)} (${String(run.credits_charged)} credits)`);
+  console.log(`${run.status}: ${run.summary.slice(0, 120)} ($${String(run.charged_usd)})`);
 
   const rows = await client.runs.results(handle.run_id, { limit: 5 });
   for (const row of rows.results) console.log(`  ${String(row['account_name'] ?? row['id'])}`);

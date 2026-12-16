@@ -4,6 +4,7 @@
  * functions over the answers; each mirrors a method on sproutsdata-py's models.
  */
 
+import { creditsToMilli, usdToMilli } from '../core/money.js';
 import { asRecords, type AnyRecord, type RecordTypes } from '../core/records.js';
 import type * as W from '../generated/wire.js';
 import { isBlank } from '../requests/build.js';
@@ -85,13 +86,36 @@ export function recordsOf(hit: W.EntityHit): AnyRecord[] {
   return asRecords(hit.category, hit.matches);
 }
 
+/** A wallet's (or the balance's) `available_usd` in milli-cents, or its old credit figure when the dollar one is absent. */
+function availableMilli(wallet: { readonly available: number }): bigint {
+  const usd: unknown = Reflect.get(wallet, 'available_usd');
+  return typeof usd === 'string' ? usdToMilli(usd) : creditsToMilli(wallet.available);
+}
+
 /**
- * Whether `credits` can be spent now on `spender`'s work: compared with what the wallets that
- * work may draw on have `available` (their balance, less what is reserved and any debt). The
- * platform's calls (search, lookups, look-alikes, enrichment, org charts, relationships, agent
- * runs) spend free platform credits, then global ones; Tools runs (`'tools'`) free marketplace
- * credits, then global ones. Neither spends the other's free credits, so the total `available`
- * can be more than either may spend. A balance without `wallets` is compared with `available`.
+ * Whether `usd` US dollars (a decimal string such as `'0.05'`, compared exactly, never as a float)
+ * can be spent now on `spender`'s work: compared with what the wallets that work may draw on have
+ * available (their balance, less what is reserved and any debt). The platform's calls (search,
+ * lookups, look-alikes, enrichment, org charts, relationships, agent runs) spend the free platform
+ * balance, then the paid balance (`global`); Tools runs (`'tools'`) the free marketplace balance,
+ * then the paid balance. Neither spends the other's free balance, so the total `available_usd` can
+ * be more than either may spend. A balance without `wallets` is compared with `available_usd`.
+ *
+ * @throws {ClientValidationError} `usd` is not a decimal string with at most five decimal places.
+ */
+export function canAffordUsd(balance: W.CreditsOut, usd: string, spender: 'platform' | 'tools' = 'platform'): boolean {
+  const wanted = usdToMilli(usd);
+  // Typed as always there, but an answer from before the wallets has none.
+  const given: unknown = Reflect.get(balance, 'wallets');
+  if (typeof given !== 'object' || given === null) return availableMilli(balance) >= wanted;
+  const { wallets } = balance;
+  const free = spender === 'tools' ? wallets.free_marketplace : wallets.free_platform;
+  return availableMilli(free) + availableMilli(wallets.global) >= wanted;
+}
+
+/**
+ * @deprecated Use `canAffordUsd` (one old credit is one cent). Whether `credits` can be spent now on
+ * `spender`'s work, compared with the old credit figures.
  */
 export function canAfford(balance: W.CreditsOut, credits: number, spender: 'platform' | 'tools' = 'platform'): boolean {
   // Typed as always there, but an answer from before the wallets has none.

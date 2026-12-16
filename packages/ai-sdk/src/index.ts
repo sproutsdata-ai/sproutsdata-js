@@ -1,5 +1,5 @@
 /**
- * `@sproutsdata.ai/ai-sdk`: the Sprouts tools for the Vercel AI SDK.
+ * `@sproutsdata.ai/ai-sdk`: the SproutsData tools for the Vercel AI SDK.
  *
  * ```ts
  * import { generateText, stepCountIs } from 'ai';
@@ -14,8 +14,9 @@
  * ```
  *
  * A thin layer over `sproutsdata/tools`: `sprouts_search`, `sprouts_similar`
- * and `sprouts_entity_lookup`, with the Sprouts MCP server's names, input
- * schemas and result shape. Transport, retries, validation, result shaping
+ * and `sprouts_entity_lookup`, with the SproutsData MCP server's input schemas and
+ * result shape (it serves them as `sproutsdata_search`, `sproutsdata_similar_companies`
+ * and `sproutsdata_record_lookup`). Transport, retries, validation, result shaping
  * and the error policy all live in the `sproutsdata` SDK.
  */
 

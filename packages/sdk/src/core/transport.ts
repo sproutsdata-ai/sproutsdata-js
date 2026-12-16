@@ -231,8 +231,8 @@ function failure(err: unknown, attempt: Attempt, timeoutMs: number, caller: Abor
   }
   if (attempt.timedOut) return new APITimeoutError(`The request timed out after ${String(timeoutMs)}ms.`, { timeoutMs, cause: err });
   const reason = err instanceof Error ? err.message : String(err);
-  if (provablyNotSent(err)) return new APIConnectionError(`Could not connect to the Sprouts Data API: ${reason}`, { cause: err, reachedServer: false });
-  return new APIConnectionError(`The request to the Sprouts Data API failed: ${reason}`, { cause: err, reachedServer: true });
+  if (provablyNotSent(err)) return new APIConnectionError(`Could not connect to the SproutsData API: ${reason}`, { cause: err, reachedServer: false });
+  return new APIConnectionError(`The request to the SproutsData API failed: ${reason}`, { cause: err, reachedServer: true });
 }
 
 /** undici reports `redirect: 'error'` as a `TypeError` whose cause says "unexpected redirect". */

@@ -3,8 +3,8 @@
 //
 // A version's notes are written under `## 0.1.0 — Unreleased` while it is built, and the release
 // pull request dates them: `## 0.1.0 — 2026-12-01`. A release whose heading is not dated would
-// publish notes that say it has not happened, so the release workflow runs this on the tag's
-// version first. sproutsdata-py's `scripts/check_changelog.py` checks its changelogs the same way.
+// publish notes that say it has not happened, so the release workflow runs this on every version
+// it releases. sproutsdata-py's `scripts/check_changelog.py` checks its changelogs the same way.
 //
 //   node scripts/check-changelog.mjs 0.1.0 packages/sdk/CHANGELOG.md
 //
@@ -12,6 +12,8 @@
 // an unreadable file.
 
 import { readFileSync } from 'node:fs';
+
+import { isCalendarDate, versionHeading } from './lib/changelog.mjs';
 
 const [version, changelog] = process.argv.slice(2);
 
@@ -27,17 +29,13 @@ function main() {
     console.error(`error: ${err instanceof Error ? err.message : String(err)}`);
     return 2;
   }
-  const escaped = version.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const heading = new RegExp(`^## \\[?${escaped}\\]? — (.+)$`, 'm').exec(text);
+  const heading = versionHeading(text, version);
   if (heading === null) {
     console.error(`${changelog}: no \`## ${version} — <date>\` heading`);
     return 1;
   }
-  const when = heading[1].trim();
-  // A real calendar day: 2026-02-30 parses, as 2026-03-02, and is refused.
-  const valid = /^\d{4}-\d{2}-\d{2}$/.test(when) && new Date(`${when}T00:00:00Z`).toISOString().startsWith(when);
-  if (!valid) {
-    console.error(`${changelog}: the ${version} heading says '${when}', not a date (YYYY-MM-DD)`);
+  if (!isCalendarDate(heading.when)) {
+    console.error(`${changelog}: the ${version} heading says '${heading.when}', not a date (YYYY-MM-DD)`);
     return 1;
   }
   console.log(`${changelog}: ${version} is dated`);

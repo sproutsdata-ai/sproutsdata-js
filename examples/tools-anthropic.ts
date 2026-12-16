@@ -1,5 +1,5 @@
 /**
- * Give Claude the Sprouts tools and answer its tool calls until it is done.
+ * Give Claude the SproutsData tools and answer its tool calls until it is done.
  *
  * `sproutsdata/tools` imports no provider SDK: `tools.anthropic()` builds the Messages API tool
  * definitions, and `tools.handleAnthropicToolUse(message)` runs every `tool_use` block and returns

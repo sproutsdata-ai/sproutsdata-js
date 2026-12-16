@@ -26,7 +26,7 @@ const ENRICHMENT_FIELDS: readonly string[] = [...new Set([...FIELDS.contacts, ..
  * A quote body: `effort` with an agent run and only with one (an earlier tier name sent as its
  * new one), `fields` with enrichment and only with it, and a page's rows, a lookup's records and
  * a job's rows capped as the server caps them. Whether an enrichment quote is over the 30,000
- * credits a job may hold depends on the price list, so the server alone says so.
+ * amount a job may hold depends on the price list, so the server alone says so.
  */
 export function quoteBody(what: string, params: W.QuoteIn): W.QuoteIn {
   const named = params.effort === undefined || params.effort === null ? params : { ...params, effort: currentEffort(params.effort) };

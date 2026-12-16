@@ -24,7 +24,7 @@ export interface Defaults {
   /** Set by the client on each call; a default header may add others, never these. */
   readonly ownedHeaders: readonly string[];
   /** The headers a CSV answered at once says what it cost and holds in. */
-  readonly exportHeaders: { readonly creditsCharged: string; readonly fieldTier: string; readonly rows: string; readonly skipped: string };
+  readonly exportHeaders: { readonly chargedUsd: string; readonly creditsCharged: string; readonly fieldTier: string; readonly rows: string; readonly skipped: string };
   readonly env: { readonly apiKey: string; readonly baseUrl: string };
   readonly deprecatedEnv: { readonly apiKey: string; readonly baseUrl: string };
   readonly timeoutMs: number;
@@ -46,7 +46,7 @@ export const DEFAULTS: Defaults = {
   idempotencyKeyPattern: /^[A-Za-z0-9._:-]{1,120}$/,
   forbiddenHeaders: ["origin","referer"],
   ownedHeaders: ["x-api-key","idempotency-key","x-request-id","user-agent","accept","content-type","last-event-id"],
-  exportHeaders: { creditsCharged: "x-credits-charged", fieldTier: "x-export-field-tier", rows: "x-export-row-count", skipped: "x-export-skipped" },
+  exportHeaders: { chargedUsd: "x-charged-usd", creditsCharged: "x-credits-charged", fieldTier: "x-export-field-tier", rows: "x-export-row-count", skipped: "x-export-skipped" },
   env: { apiKey: "SPROUTS_API_KEY", baseUrl: "SPROUTS_BASE_URL" },
   deprecatedEnv: { apiKey: "SPROUTSDATA_API_KEY", baseUrl: "SPROUTSDATA_BASE_URL" },
   timeoutMs: 120000,

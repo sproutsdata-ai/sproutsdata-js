@@ -28,7 +28,7 @@ const tools = (toolset.openai({ api: 'responses' }) as OpenAIResponsesTool[]).ma
     parameters: definition.parameters as unknown as StrictSchema,
     strict: true,
     execute: async (input) => toJson(await toolset.run(definition.name, input as Record<string, unknown>)),
-    errorFunction: null, // a rejected key, a missing scope or no credits stops the run
+    errorFunction: null, // a rejected key, a missing scope or no funds stops the run
   }),
 );
 
@@ -46,9 +46,9 @@ back to the model as an `{"error": {...}}` result it can correct, and so do
 `errorFunction: null` matters. By default the Agents SDK turns anything a tool
 throws into a message for the model, and the toolset throws only what the model
 cannot fix. With `null`, a rejected key (401), a missing scope (403) or too few
-credits (402) stop the run: `run()` rejects with a `ToolCallError` whose
+funds (402) stop the run: `run()` rejects with a `ToolCallError` whose
 `error` is the SDK's `AuthenticationError`, `PermissionDeniedError` or
-`InsufficientCreditsError`.
+`InsufficientFundsError`.
 
 The toolset's settings (`include`, `fixed`, `defaults`, `maxResults` and
 `baselineFilters`) are described in

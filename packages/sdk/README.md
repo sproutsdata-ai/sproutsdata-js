@@ -1,9 +1,9 @@
 # sproutsdata
 
-The official JavaScript and TypeScript SDK for the **Sprouts Data API**: search
+The official JavaScript and TypeScript SDK for the **SproutsData API**: search
 and look up companies, people, patents, news, funding rounds, job openings and
 market research; map who knows whom; count a company's people; start agent
-runs; keep saved lists and export them; and read credits, history and feedback.
+runs; keep saved lists and export them; and read the balance, history and feedback.
 
 No runtime dependencies. Node.js 22.12.0 or newer, or Deno, Bun or an edge
 runtime, on a server: the client refuses to run in a browser. ESM and CommonJS,
@@ -19,9 +19,9 @@ npm install sproutsdata
 export SPROUTS_API_KEY=sk_dsp_live_<your-key>
 ```
 
-Keys are created in the Sprouts Data dashboard. Every key is a live key: each
-billed call is charged to the workspace's credits, and a new workspace starts
-with sign-up credits for evaluation.
+Keys are created in the SproutsData dashboard. Every key is a live key: each
+billed call is charged to the workspace's balance in US dollars, and a new
+workspace starts with a free allowance for evaluation.
 
 ## Quick start
 
@@ -33,7 +33,7 @@ import { SproutsData, entityHit, lookupRef, recordsOf } from 'sproutsdata';
 const client = new SproutsData(); // reads SPROUTS_API_KEY
 
 const page = await client.search({ query: 'fintech companies in Germany', mode: 'auto', limit: 10 });
-console.log(`${page.total}${page.total_is_estimate ? '+' : ''} matches, ${page.meta.credits_charged ?? 0} credits`);
+console.log(`${page.total}${page.total_is_estimate ? '+' : ''} matches, $${page.meta.charged_usd ?? '0.00'}`);
 for (const hit of page.results) console.log(hit['account_name'], hit['domain'], hit.score);
 
 const first = page.results[0];
@@ -64,8 +64,8 @@ else its LinkedIn page; a person by their LinkedIn URL; a document by its
 | `runs.*` | Agents: start an agent run, follow it, read it | [Agent runs](https://github.com/sproutsdata-ai/sproutsdata-js/blob/main/docs/runs.md) |
 | `tools.*`, `tools.runs.*` | Ready-made data tools run by id; a run is charged only if it succeeds | [The Tools API](https://github.com/sproutsdata-ai/sproutsdata-js/blob/main/docs/tools-api.md) |
 | `lists.*`, `searchExport`, `exports.*` | Saved lists, and CSV export as a file or a job; whole records are paid for once | [Saved lists](https://github.com/sproutsdata-ai/sproutsdata-js/blob/main/docs/lists.md) |
-| `credits.retrieve`, `credits.transactions` | The balance and the ledger; free | [Credits and usage](https://github.com/sproutsdata-ai/sproutsdata-js/blob/main/docs/usage.md) |
-| `history.list`, `retrieve`, `metrics` | The workspace's calls and daily totals; free | [Credits and usage](https://github.com/sproutsdata-ai/sproutsdata-js/blob/main/docs/usage.md) |
+| `balance.retrieve`, `balance.transactions` | The balance in US dollars and the ledger; free | [Balance and usage](https://github.com/sproutsdata-ai/sproutsdata-js/blob/main/docs/usage.md) |
+| `history.list`, `retrieve`, `metrics` | The workspace's calls and daily totals; free | [Balance and usage](https://github.com/sproutsdata-ai/sproutsdata-js/blob/main/docs/usage.md) |
 | `feedback.create`, `list`, `tags`, `votes.*` | Reports and votes on answers; free | [Feedback](https://github.com/sproutsdata-ai/sproutsdata-js/blob/main/docs/feedback.md) |
 
 ## Search
@@ -99,7 +99,7 @@ console.log(page.resolved_search?.filters);
 Billing is per search session: page 1 costs the price list's base, which covers
 its first rows; a later page costs only the rows it adds beyond those; a page
 already paid for is free; asking for page 1 again opens a new session.
-`meta.credits_charged` is what a page cost. A cursor expires after 24 hours and
+`meta.charged_usd` is what a page cost, in US dollars. A cursor expires after 24 hours and
 must be sent with the same arguments.
 
 ```ts
@@ -123,23 +123,32 @@ if (first !== undefined) {
 }
 ```
 
-## Credits
+## Balance
+
+Prices and balances are US dollars, sent as exact decimal strings (`"0.00595"`):
+a price can be a fraction of a cent. `usdToMilli`, `milliToUsd` and `formatUsd`
+read, write and show them without floating point. Funds are added in the
+dashboard ($10 at the least).
 
 ```ts
-import { canAfford } from 'sproutsdata';
+import { canAffordUsd } from 'sproutsdata';
 
-const credits = await client.credits.retrieve();
-console.log(credits.balance, credits.reserved, credits.available, credits.debt, credits.status);
-if (!canAfford(credits, 10)) console.warn('Low on credits');
+const balance = await client.balance.retrieve();
+console.log(balance.balance_usd, balance.reserved_usd, balance.available_usd, balance.debt_usd, balance.status);
+if (!canAffordUsd(balance, '1.00')) console.warn('Less than $1 left');
 
-for await (const row of client.credits.iterTransactions({ maxResults: 20 })) console.log(row.kind, row.credits, row.action);
+for await (const row of client.balance.iterTransactions({ maxResults: 20 })) console.log(row.kind, row.amount_usd, row.action);
 ```
+
+`client.credits`, `canAfford` and the `credits` figures still work, deprecated:
+see [MIGRATION.md](MIGRATION.md#credits--usd).
 
 ## Tools for models
 
 `sproutsdata/tools` gives a model three tools, `sprouts_search`,
 `sprouts_similar` and `sprouts_entity_lookup`, with the same names, schemas and
-results as the Sprouts MCP server and the Python SDK. It builds the definitions
+results as the Python SDK, and the same schemas and results as the SproutsData MCP
+server (which serves them as `sproutsdata_search`, `sproutsdata_similar_companies` and `sproutsdata_record_lookup`). It builds the definitions
 and runs the calls for OpenAI or Anthropic, without importing either SDK:
 
 ```ts
@@ -153,15 +162,15 @@ console.log(result);
 ```
 
 Errors a model can act on come back as `{ error: {...} }`; a rejected key, a
-missing scope or too few credits is thrown. See
+missing scope or too little balance is thrown. See
 [Tools for models](https://github.com/sproutsdata-ai/sproutsdata-js/blob/main/docs/tools.md).
 
 ## Adapters
 
 | Package | What it is |
 | --- | --- |
-| [`@sproutsdata.ai/ai-sdk`](https://github.com/sproutsdata-ai/sproutsdata-js/tree/main/packages/ai-sdk) | The Sprouts tools for the Vercel AI SDK |
-| [`@sproutsdata.ai/langchain`](https://github.com/sproutsdata-ai/sproutsdata-js/tree/main/packages/langchain) | The Sprouts tools as LangChain tools, and search as a retriever |
+| [`@sproutsdata.ai/ai-sdk`](https://github.com/sproutsdata-ai/sproutsdata-js/tree/main/packages/ai-sdk) | The SproutsData tools for the Vercel AI SDK |
+| [`@sproutsdata.ai/langchain`](https://github.com/sproutsdata-ai/sproutsdata-js/tree/main/packages/langchain) | The SproutsData tools as LangChain tools, and search as a retriever |
 
 Both are thin layers over `sproutsdata/tools`, with `sproutsdata` as a peer
 dependency. A client given to an adapter is used as it is. See
@@ -170,13 +179,13 @@ dependency. A client given to an adapter is used as it is. See
 ## Errors
 
 ```ts
-import { APIError, InsufficientCreditsError, RateLimitError } from 'sproutsdata';
+import { APIError, InsufficientFundsError, RateLimitError } from 'sproutsdata';
 
 try {
   await client.search({ query: 'fintech' });
 } catch (err) {
-  if (err instanceof InsufficientCreditsError) {
-    console.error(`need ${err.requiredCredits ?? '?'}, have ${err.availableCredits ?? '?'}`); // waiting does not help
+  if (err instanceof InsufficientFundsError) {
+    console.error(`need $${err.requiredUsd ?? '?'}, have $${err.availableUsd ?? '?'}`); // waiting does not help
   } else if (err instanceof RateLimitError) {
     console.error(`rate limited; retry after ${err.retryAfter ?? '?'} s`); // already retried within maxRetries
   } else if (err instanceof APIError) {
@@ -245,8 +254,8 @@ SDK never sends `Origin` or `Referer` and refuses them in `defaultHeaders`, and
 
 The SDK code is released under the [MIT License](LICENSE).
 
-The licence covers this code only. Use of the Sprouts Data API, and of the data
-it returns, is governed by the Sprouts
+The licence covers this code only. Use of the SproutsData API, and of the data
+it returns, is governed by the SproutsData
 [Terms and Conditions](https://sproutsdata.ai/terms) and
 [Privacy Policy](https://sproutsdata.ai/privacy), or by your agreement with
 Sprouts Inc. if you have one.

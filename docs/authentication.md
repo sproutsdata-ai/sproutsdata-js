@@ -19,7 +19,7 @@ The SDK sends the key in `X-API-Key` and nowhere else.
 sk_dsp_live_<secret>
 ```
 
-Keys are created in the Sprouts Data dashboard. The client checks the shape of
+Keys are created in the SproutsData dashboard. The client checks the shape of
 the key before it sends anything: `sk_dsp_live_`, then the secret, at most 200
 characters. A key with a trailing newline (a common
 copy-paste accident) is refused with a `ClientValidationError`. The secret may
@@ -28,8 +28,8 @@ underscores only.
 
 ## Every key is charged
 
-Every key spends the workspace's credits; a new workspace starts with sign-up
-credits for evaluation. Test keys (`sk_dsp_test_…`) were retired, and the server
+Every key spends the workspace's balance, in US dollars; a new workspace starts
+with a free allowance for evaluation. Test keys (`sk_dsp_test_…`) were retired, and the server
 no longer accepts them. The client refuses one when it is constructed, with a
 `ClientValidationError` that says so, rather than letting the call fail with a
 bare `401`.
@@ -39,7 +39,7 @@ affecting production. Every response says what it cost:
 
 ```ts
 const page = await client.search({ query: 'fintech' });
-console.log(page.meta.credits_charged);
+console.log(page.meta.charged_usd);
 ```
 
 The key does not decide which deployment answers. The SDK talks to
@@ -56,7 +56,7 @@ that capability.
 |---|---|
 | `dsp.search.read` | `search`, `similar` (and their `iter*` forms), `filterValues`, `documentFilterValues`, `sorts`, `coverage`, `relationships.*`, `orgChart.*` |
 | `dsp.entities.read` | `entities.*` |
-| `dsp.usage.read` | `credits.*`, `history.*` |
+| `dsp.usage.read` | `balance.*` (and `credits.*`), `history.*` |
 | `dsp.agents.write` | `runs.create`, `runs.cancel` |
 | `dsp.agents.read` or `dsp.agents.write` | `runs.retrieve`, `runs.wait`, `runs.list`, `runs.results`, `runs.events` |
 | `dsp.enrichment.write` | `enrichment.create`, `enrichment.cancel`, `enrichment.lookup` |
@@ -72,7 +72,7 @@ that capability.
 A key made with the default scopes has `dsp.search.read`, `dsp.entities.read`,
 `dsp.lists.read`, `dsp.lists.write`, `dsp.usage.read` and `dsp.tools.read`; keys made before the list
 scopes existed were granted both. Whole records (in a lookup, a saved list or an
-export) need `dsp.entities.read` and a workspace that has bought credits: any other
+export) need `dsp.entities.read` and a workspace that has added funds: any other
 key or workspace sees the fields a search row has.
 
 A key made with the default scopes has no `dsp.agents.*`, `dsp.enrichment.*` or
@@ -106,7 +106,7 @@ Quote `err.requestId` to support for the reason.
 import { AuthenticationError, PermissionDeniedError } from 'sproutsdata';
 
 try {
-  await client.credits.retrieve();
+  await client.balance.retrieve();
 } catch (err) {
   if (err instanceof AuthenticationError) console.error('Check SPROUTS_API_KEY', err.requestId);
   else if (err instanceof PermissionDeniedError) console.error('This key lacks dsp.usage.read', err.requestId);
@@ -116,7 +116,7 @@ try {
 
 ## Keys are server-side credentials
 
-A key spends the workspace's credits, and a key shipped in frontend code is
+A key spends the workspace's balance, and a key shipped in frontend code is
 readable by every visitor. A key is therefore never sent from a browser:
 
 - **The API** refuses any key sent with an `Origin` header, with a plain 401
@@ -129,7 +129,7 @@ For a web application, your server holds the key and calls the API; the browser
 calls your server:
 
 ```
-browser  --(your auth)-->  your server  --(X-API-Key)-->  Sprouts Data API
+browser  --(your auth)-->  your server  --(X-API-Key)-->  SproutsData API
 ```
 
 If a server-side call fails with 401 although the key is valid, check whether
@@ -181,7 +181,7 @@ are still read when the new names are unset, with a deprecation warning; they
 stop being read at 1.0.
 
 The constructor sends nothing. It throws `ClientValidationError` when the key
-is missing or not a Sprouts Data key, when `baseUrl` is not an absolute
+is missing or not a SproutsData key, when `baseUrl` is not an absolute
 `https://` URL (plain `http://` only for `localhost` and `127.0.0.1`), when
 `timeoutMs` is not a positive number, when `maxRetries` is negative or not a
 whole number, when `defaultHeaders` sets `Origin`, `Referer` or a header the

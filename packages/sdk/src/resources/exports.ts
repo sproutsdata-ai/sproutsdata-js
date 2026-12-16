@@ -25,10 +25,10 @@ export class Exports extends Resource {
   /**
    * A finished job's file, as CSV text (the byte-order mark removed). With `{ asFile: true }`,
    * the file as an `ExportFile` instead, with what the answer says about it: `rows`, `skipped`,
-   * `fieldTier` and `creditsCharged`, from the export headers (`X-Export-Row-Count`,
-   * `X-Export-Skipped`, `X-Export-Field-Tier`, `X-Credits-Charged`). A header the answer leaves out
+   * `fieldTier` and `chargedUsd`, from the export headers (`X-Export-Row-Count`,
+   * `X-Export-Skipped`, `X-Export-Field-Tier`, `X-Charged-USD`). A header the answer leaves out
    * or that cannot be read is `undefined`, never an error. The job was charged when its file was
-   * made, so the download itself sends no charge: `creditsCharged` is then `undefined`.
+   * made, so the download itself sends no charge: `chargedUsd` is then `undefined`.
    *
    * @throws {NotFoundError} No such job, or its file has expired (`export.not_found`).
    */
@@ -69,10 +69,10 @@ export class SearchExport extends Resource {
    * Export search rows (up to 50,000), each `{ category, id }`, with the
    * `request_id` of the search they came from: `{ kind: 'file', csv }` at once, or
    * `{ kind: 'job', job }` for a larger export. Charged once per record shown whole and not yet
-   * unlocked; a file says what it cost (`creditsCharged`). It reads no `Idempotency-Key`, so it is
+   * unlocked; a file says what it cost (`chargedUsd`). It reads no `Idempotency-Key`, so it is
    * thrown, not repeated, when its work may have run.
    *
-   * @throws {InsufficientCreditsError} Too few credits for the records it would show whole.
+   * @throws {InsufficientFundsError} Too little balance for the records it would show whole.
    * @throws {InvalidRequestError} Too many rows for one export (`export.too_large`).
    */
   async searchExport(params: SearchExportParams, options?: RequestOptions): Promise<ExportResult> {

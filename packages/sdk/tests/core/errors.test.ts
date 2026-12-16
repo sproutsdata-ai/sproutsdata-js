@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-deprecated -- the deprecated credit names are tested until they are removed */
 import { describe, expect, it } from 'vitest';
 
 import {
@@ -10,6 +11,7 @@ import {
   ConflictError,
   CreditsRefusedError,
   InsufficientCreditsError,
+  InsufficientFundsError,
   InvalidRequestError,
   NotFoundError,
   OrgChartCompanyAmbiguousError,
@@ -89,6 +91,10 @@ describe('errors', () => {
     const credits = new InsufficientCreditsError(answer(402, { extra: { available_credits: 0, required_credits: 1.5 } }));
     expect([credits.availableCredits, credits.requiredCredits]).toEqual([0, 1.5]);
     expect(new InsufficientCreditsError(answer(402, { extra: { available_credits: '1' } })).availableCredits).toBeUndefined();
+    const funds = new InsufficientFundsError(answer(402, { extra: { available_usd: '0.00595', required_usd: '1.50', available_credits: 0.595 } }));
+    expect([funds.availableUsd, funds.requiredUsd, funds.availableCredits]).toEqual(['0.00595', '1.50', 0.595]);
+    expect(new InsufficientFundsError(answer(402, { extra: { available_usd: 1.5 } })).availableUsd).toBeUndefined();
+    expect(funds.name).toBe('InsufficientFundsError');
     const limited = new RateLimitError(answer(429, { extra: { limit: 10, window: 'minute', operation: 'POST /v1/search', scope: 'workspace' } }));
     expect([limited.limit, limited.window, limited.operation, limited.scope]).toEqual([10, 'minute', 'POST /v1/search', 'workspace']);
     expect(new RateLimitError(answer(429, {})).window).toBeUndefined();
@@ -150,3 +156,4 @@ describe('problem documents', () => {
     expect(unknown.retryAfter).toBe(2);
   });
 });
+/* eslint-enable @typescript-eslint/no-deprecated -- the end of the file */

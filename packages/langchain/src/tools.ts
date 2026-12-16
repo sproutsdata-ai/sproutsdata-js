@@ -1,10 +1,10 @@
 /**
- * The three Sprouts tools as LangChain `StructuredTool`s, over
+ * The three SproutsData tools as LangChain `StructuredTool`s, over
  * `sproutsdata/tools`.
  *
  * Each class is framework glue and nothing else. The name, the description
  * and the JSON Schema come from a `Toolset`'s `definitions()`, so a LangChain
- * agent sees exactly the contract the Sprouts MCP server and every other
+ * agent sees exactly the contract the SproutsData MCP server and every other
  * surface use. A call goes to `Toolset.run`, and the model
  * gets the toolset's canonical JSON back.
  *
@@ -12,7 +12,7 @@
  * back to the model as an `{"error": {...}}` result it can correct, never as
  * an exception that ends the run. API failures the model can act on (404,
  * 409, 422, 429, 5xx, timeouts) come back the same way. What only the
- * application can fix (a rejected key, a missing scope, no credits) is thrown.
+ * application can fix (a rejected key, a missing scope, no funds) is thrown.
  */
 
 import { ToolMessage } from '@langchain/core/messages';
@@ -44,11 +44,11 @@ function isToolCall(value: unknown): value is ToolCall {
 }
 
 /**
- * A Sprouts tool for LangChain, run by a `sproutsdata/tools` toolset.
+ * A SproutsData tool for LangChain, run by a `sproutsdata/tools` toolset.
  *
  * Returns the toolset's canonical JSON string. Throws
  * `AuthenticationError`, `PermissionDeniedError` and
- * `InsufficientCreditsError`; every other failure is returned as data.
+ * `InsufficientFundsError`; every other failure is returned as data.
  */
 export abstract class SproutsDataTool extends StructuredTool<JSONSchema, Args, Args, string> {
   name: string;

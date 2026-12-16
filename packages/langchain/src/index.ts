@@ -1,5 +1,5 @@
 /**
- * `@sproutsdata.ai/langchain`: the Sprouts tools and search as LangChain
+ * `@sproutsdata.ai/langchain`: the SproutsData tools and search as LangChain
  * tools and a retriever.
  *
  * ```ts
@@ -10,7 +10,9 @@
  *
  * A thin layer over the `sproutsdata` SDK. The tools (`sprouts_search`,
  * `sprouts_similar`, `sprouts_entity_lookup`) are `sproutsdata/tools`, with
- * the Sprouts MCP server's names, input schemas and result shape; this
+ * the SproutsData MCP server's input schemas and result shape (it serves them as
+ * `sproutsdata_search`, `sproutsdata_similar_companies` and
+ * `sproutsdata_record_lookup`); this
  * package adds only what LangChain needs to call them. Transport, retries,
  * validation, result shaping and the error policy all live in the SDK.
  */

@@ -1,5 +1,5 @@
 /**
- * Give an OpenAI model the Sprouts tools and answer its tool calls until it is done.
+ * Give an OpenAI model the SproutsData tools and answer its tool calls until it is done.
  *
  * `sproutsdata/tools` imports no provider SDK: `tools.openai()` builds the plain Chat Completions
  * tool definitions (strict mode), and `tools.handleOpenAIToolCalls(message)` runs every call in an

@@ -52,7 +52,7 @@ export class Relationships extends Resource {
   /**
    * A relationship question in words; the server picks the route that answers it (`route`). A
    * `relationships` or `reach` answer pages: send its `next_cursor` back here with the same
-   * `query`. What the answer cost is `meta.credits_charged`.
+   * `query`. What the answer cost is `meta.charged_usd`.
    */
   async ask(params: W.AskRequest, options?: RequestOptions): Promise<W.AskEnvelope> {
     return this.json('relationshipsAsk', { body: askBody(params) }, options);

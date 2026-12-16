@@ -6,8 +6,10 @@ Anthropic, or any framework that takes a JSON Schema. It builds the tool
 definitions, runs the calls a model makes, and shapes each answer into compact
 JSON the model can read.
 
-The tools have the same names, input schemas and result shape as the Sprouts
-MCP server and the Python SDK's `sproutsdata.tools`, all from the shared spec.
+The tools have the same names, input schemas and result shape as the Python
+SDK's `sproutsdata.tools`, all from the shared spec. The SproutsData MCP server
+uses the same input schemas and result shape, and serves the tools as
+`sproutsdata_search`, `sproutsdata_similar_companies` and `sproutsdata_record_lookup`.
 No provider SDK is imported: the helpers build and read plain objects. A
 `Toolset` calls the API through the client you give it, using its public
 methods only.
@@ -91,7 +93,7 @@ not valid JSON: a provider refuses the next request if any call is left
 unanswered.
 
 If the model also has tools of your own, route by name and give only the
-Sprouts calls to the toolset:
+SproutsData calls to the toolset:
 
 ```ts
 import { SproutsData } from 'sproutsdata';
@@ -218,7 +220,7 @@ API does.
 | Arguments that break the schema, an unknown argument, a tool rule | Returned: `{ error: { code: 'invalid_arguments', ... } }`, every problem in `field_errors` |
 | An unknown tool name | Returned: `unknown_tool` |
 | 404, 409, 422, 429, 5xx, timeouts, connection failures | Returned, with the server's code and message |
-| 401, 403, 402 | Thrown: `AuthenticationError`, `PermissionDeniedError`, `InsufficientCreditsError` |
+| 401, 403, 402 | Thrown: `AuthenticationError`, `PermissionDeniedError`, `InsufficientFundsError` |
 
 Every returned error has the same six keys: `code`, `message`, `retryable`,
 `retry_after` (seconds), `field_errors` and `request_id`. `retryable` answers
@@ -232,7 +234,7 @@ spent. A rate limit or an unavailable service, answered before any work began, i
 retryable.
 
 What is thrown is what only the application can fix: a key, a scope, or
-credits. `isApplicationError(err)` tells those three apart, whichever copy of
+funds. `isApplicationError(err)` tells those three apart, whichever copy of
 the SDK threw them.
 
 ## Settings the model cannot change

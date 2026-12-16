@@ -5,7 +5,7 @@
  *   node examples/quickstart.ts
  */
 
-import { entityHit, InsufficientCreditsError, lookupRef, recordsOf, SproutsData } from 'sproutsdata';
+import { entityHit, InsufficientFundsError, lookupRef, recordsOf, SproutsData } from 'sproutsdata';
 
 const client = new SproutsData(); // reads SPROUTS_API_KEY
 
@@ -14,7 +14,7 @@ try {
 
   // `total` may be a floor rather than a count: say "at least" when it is.
   const estimate = page.total_is_estimate ? 'at least ' : '';
-  console.log(`${estimate}${String(page.total)} matches; this page cost ${String(page.meta.credits_charged)}\n`);
+  console.log(`${estimate}${String(page.total)} matches; this page cost $${String(page.meta.charged_usd)}\n`);
 
   for (const hit of page.results) {
     // `id`, `category` and `score` are fields; everything else the record holds is read by key.
@@ -37,6 +37,6 @@ try {
   }
   console.log(`\nrequest_id=${page.meta.request_id}`);
 } catch (error) {
-  if (!(error instanceof InsufficientCreditsError)) throw error;
-  console.log(`need ${String(error.requiredCredits)} credits, ${String(error.availableCredits)} available`);
+  if (!(error instanceof InsufficientFundsError)) throw error;
+  console.log(`need $${String(error.requiredUsd)}, $${String(error.availableUsd)} available`);
 }

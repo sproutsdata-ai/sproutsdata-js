@@ -1,13 +1,14 @@
 # @sproutsdata.ai/ai-sdk
 
-The Sprouts tools (search, look-alike search and entity lookup) for the
+The SproutsData tools (search, look-alike search and entity lookup) for the
 [Vercel AI SDK](https://ai-sdk.dev). A thin layer over the
 [`sproutsdata`](https://github.com/sproutsdata-ai/sproutsdata-js/tree/main/packages/sdk) SDK.
 
 The tools are `sproutsdata/tools`: the same names (`sprouts_search`,
 `sprouts_similar`, `sprouts_entity_lookup`), input schemas and result shape as
-the Sprouts MCP server, the OpenAI and Anthropic helpers in the SDK, and the
-LangChain adapter. This package adds only what the AI SDK needs to call them.
+the OpenAI and Anthropic helpers in the SDK and the LangChain adapter. The
+SproutsData MCP server uses the same input schemas and result shape, and serves
+the tools as `sproutsdata_search`, `sproutsdata_similar_companies` and `sproutsdata_record_lookup`. This package adds only what the AI SDK needs to call them.
 
 ## Install
 
@@ -122,7 +123,7 @@ The toolset's result object; the model receives it as JSON.
 | --- | --- |
 | Arguments that break the schema, an unknown argument, a tool rule | Returned to the model: `{ error: { code: 'invalid_arguments', ... } }` with every problem listed |
 | 404, 409, 422, 429, 5xx, timeouts | Returned to the model, with the server's code and message |
-| 401, 403, 402 | Thrown: `AuthenticationError`, `PermissionDeniedError`, `InsufficientCreditsError` |
+| 401, 403, 402 | Thrown: `AuthenticationError`, `PermissionDeniedError`, `InsufficientFundsError` |
 | No key, a refused base URL, settings beside a client, an invalid option | Thrown by `sproutsDataTools()` |
 
 The AI SDK does no validation of its own here: each tool's input schema is the
@@ -146,16 +147,16 @@ Generated from `package.json`; `tests/readme.test.ts` fails when they differ.
 | --- | --- |
 | Node.js | >=22.12.0 |
 | `ai` | ^7.0.0 |
-| `sproutsdata` | >=0.1.0 <0.2.0 |
+| `sproutsdata` | >=0.2.0 <0.3.0 |
 <!-- compat:end -->
 
 ## Cost
 
 Every tool call is billed, and an agent loop can make several per user turn.
-Each result's `meta.credits_charged` says what that call cost. Bound the loop
+Each result's `meta.charged_usd` says what that call cost, in US dollars. Bound the loop
 (`stopWhen: stepCountIs(n)`), and prefer `fixed` and `maxResults` over trusting
 the prompt. Every key is a live key, so each of those calls is charged to the
-workspace's credits.
+workspace's balance.
 
 ## See also
 
@@ -169,8 +170,8 @@ workspace's credits.
 
 The SDK code is released under the [MIT License](LICENSE).
 
-The licence covers this code only. Use of the Sprouts Data API, and of the data
-it returns, is governed by the Sprouts
+The licence covers this code only. Use of the SproutsData API, and of the data
+it returns, is governed by the SproutsData
 [Terms and Conditions](https://sproutsdata.ai/terms) and
 [Privacy Policy](https://sproutsdata.ai/privacy), or by your agreement with
 Sprouts Inc. if you have one.

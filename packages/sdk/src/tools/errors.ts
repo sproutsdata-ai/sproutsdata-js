@@ -6,7 +6,7 @@
  * - Returned, as `{ error: {...} }`: invalid model input, 404, 409, 422, 429, 5xx, timeouts and
  *   connection failures. The model can correct its arguments, wait, or tell the user.
  * - Thrown: 401, 403 and 402 ({@link APPLICATION_ERRORS}), a redirect (the base URL is not the
- *   API's), and every error that is not the SDK's own. A model cannot fix a key, buy credits or
+ *   API's), and every error that is not the SDK's own. A model cannot fix a key, add funds or
  *   point the client elsewhere.
  *
  * Every returned error has the same six keys. `retryable` answers "would calling again,

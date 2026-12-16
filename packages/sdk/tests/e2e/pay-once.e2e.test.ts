@@ -26,7 +26,7 @@ describe.skipIf(STACK === undefined)('whole records are paid for once, live', ()
     const key = setting('SPROUTSDATA_E2E_PAID_KEY');
     const sdk = client({ key });
     const records = companies(60, 3);
-    const price = (await sdk.credits.quote({ operation: 'lookup', rows: 1 })).credits;
+    const price = (await sdk.balance.quote({ operation: 'lookup', rows: 1 })).credits;
     const listId = await newList(key);
     const added = await sdk.lists.addItems(listId, { items: records });
     const again = await sdk.lists.addItems(listId, { items: records.slice(0, 1) });
@@ -57,7 +57,7 @@ describe.skipIf(STACK === undefined)('whole records are paid for once, live', ()
     const key = setting('SPROUTSDATA_E2E_PAID_KEY');
     const sdk = client({ key });
     const records = companies(65, 2);
-    const price = (await sdk.credits.quote({ operation: 'lookup', rows: 1 })).credits;
+    const price = (await sdk.balance.quote({ operation: 'lookup', rows: 1 })).credits;
     const listId = await newList(key);
     await arm(`/v1/lists/${listId}/items`, 504, 1, { forward: true });
     const behindTheGateway = client({ key, baseUrl: setting('SPROUTSDATA_E2E_FAULT_URL') });
@@ -67,7 +67,7 @@ describe.skipIf(STACK === undefined)('whole records are paid for once, live', ()
     // The add ran behind the gateway: the records are in the list, charged once (the ledger's
     // newest charge; the balance itself is cached briefly), and adding them again is free.
     const page = await sdk.lists.items(listId);
-    const ledger = await sdk.credits.transactions({ limit: 1 });
+    const ledger = await sdk.balance.transactions({ limit: 1 });
     const again = await sdk.lists.addItems(listId, { items: records });
     expect(new Set(page.results.map((item) => item.id))).toEqual(new Set(records.map((r) => r.id)));
     expect([ledger.results[0]?.kind, ledger.results[0]?.credits]).toEqual(['charge', -2 * price]);
@@ -84,7 +84,7 @@ describe.skipIf(STACK === undefined)('whole records are paid for once, live', ()
     const key = setting('SPROUTSDATA_E2E_PAID_KEY');
     const sdk = client({ key });
     const records = companies(from, 2);
-    const price = (await sdk.credits.quote({ operation: 'lookup', rows: 1 })).credits;
+    const price = (await sdk.balance.quote({ operation: 'lookup', rows: 1 })).credits;
     const listId = await newList(key);
     await arm(`/v1/lists/${listId}/items`, status, 1, { forward: true, problem });
     const behindTheProxy = client({ key, baseUrl: setting('SPROUTSDATA_E2E_FAULT_URL') });
@@ -92,7 +92,7 @@ describe.skipIf(STACK === undefined)('whole records are paid for once, live', ()
     expect(error).toBeInstanceOf(raised);
     expect((error as Error).message).toContain('may have been charged');
     expect((error as InternalServerError).idempotencyKey).toBeUndefined(); // the route reads no key
-    const ledger = await sdk.credits.transactions({ limit: 1 });
+    const ledger = await sdk.balance.transactions({ limit: 1 });
     const again = await sdk.lists.addItems(listId, { items: records });
     expect([ledger.results[0]?.kind, ledger.results[0]?.credits]).toEqual(['charge', -2 * price]);
     expect([again.already_present, again.credits_charged]).toEqual([2, 0]);
@@ -103,7 +103,7 @@ describe.skipIf(STACK === undefined)('whole records are paid for once, live', ()
     const key = setting('SPROUTSDATA_E2E_PAID_KEY');
     const sdk = client({ key });
     const query = `robotics companies js ${crypto.randomUUID().slice(0, 6)}`;
-    const newest = (await sdk.credits.transactions({ limit: 1 })).results[0]?.id;
+    const newest = (await sdk.balance.transactions({ limit: 1 })).results[0]?.id;
     await arm('/v1/search', 502, 3, { forward: true }); // every attempt runs; every answer is lost
     const behindTheGateway = client({ key, baseUrl: setting('SPROUTSDATA_E2E_FAULT_URL') });
     const lost = await behindTheGateway.search({ query, mode: 'fast', limit: 1 }).catch((err: unknown) => err);
@@ -112,7 +112,7 @@ describe.skipIf(STACK === undefined)('whole records are paid for once, live', ()
     const sent = (lost as GatewayError).idempotencyKey;
     if (sent === undefined) throw new Error('the error carries no key');
     const page = await sdk.search({ query, mode: 'fast', limit: 1 }, { idempotencyKey: sent });
-    const ledger = (await sdk.credits.transactions({ limit: 10 })).results;
+    const ledger = (await sdk.balance.transactions({ limit: 10 })).results;
     const end = ledger.findIndex((row) => row.id === newest);
     expect(end).toBeGreaterThanOrEqual(0);
     const fresh = ledger.slice(0, end);

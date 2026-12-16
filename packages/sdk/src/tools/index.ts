@@ -1,5 +1,5 @@
 /**
- * The Sprouts Data API as tools a language model can call: `sproutsdata/tools`.
+ * The SproutsData API as tools a language model can call: `sproutsdata/tools`.
  *
  * ```ts
  * import { SproutsData } from 'sproutsdata';
@@ -12,8 +12,10 @@
  * ```
  *
  * Three tools, `sprouts_search`, `sprouts_similar` and `sprouts_entity_lookup`, with the same
- * names, input schemas and result shape as the Sprouts MCP server and the Python SDK's
- * `sproutsdata.tools`, all from `spec/tools/`. Built on the public client only, so an adapter
+ * names, input schemas and result shape as the Python SDK's `sproutsdata.tools`, all from
+ * `spec/tools/`. The SproutsData MCP server uses the same input schemas and result shape,
+ * and serves them as `sproutsdata_search`, `sproutsdata_similar_companies` and
+ * `sproutsdata_record_lookup`. Built on the public client only, so an adapter
  * (LangChain, the AI SDK) needs nothing else. The provider helpers build plain objects and
  * import no provider SDK.
  *

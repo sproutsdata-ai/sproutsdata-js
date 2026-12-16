@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs';
 
 import { describe, expect, it } from 'vitest';
 
-import { APIError, AuthenticationError, InsufficientCreditsError, PermissionDeniedError, RedirectRefusedError, SproutsData } from '../../src/index.js';
+import { APIError, AuthenticationError, InsufficientFundsError, PermissionDeniedError, RedirectRefusedError, SproutsData } from '../../src/index.js';
 import { Toolset } from '../../src/tools/index.js';
 import { BASE_URL, FIXTURE_KEY } from '../support/fakes.js';
 import type { ToolError, ToolResult } from '../../src/tools/index.js';
@@ -109,7 +109,7 @@ describe('failures', () => {
   it.each([
     [401, 'auth.invalid_key', AuthenticationError],
     [403, 'auth.insufficient_scope', PermissionDeniedError],
-    [402, 'credits.insufficient', InsufficientCreditsError],
+    [402, 'credits.insufficient', InsufficientFundsError],
   ])('a %i is thrown: only the application can fix it', async (status, code, thrown) => {
     const { tools } = toolset([problem(code, status)]);
     await expect(tools.run('sprouts_search', { query: 'acme' })).rejects.toBeInstanceOf(thrown);

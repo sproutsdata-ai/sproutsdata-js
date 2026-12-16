@@ -1,6 +1,6 @@
 # API contract changelog
 
-What changed in the Sprouts Data API contract that both SDKs are built against, newest
+What changed in the SproutsData API contract that both SDKs are built against, newest
 first. Each SDK's own changelog says what it did about it.
 
 The contract is the files in this directory: `openapi.json` (the published `/v1/*` API),
@@ -9,6 +9,58 @@ and how it pages), `error-codes.json`, `retry-policy.json`, `defaults.json`, the
 in `tools/` and the behavioural cases in `conformance/`.
 
 ---
+
+## 2026-12-09 — US dollars beside every credit figure; a $10 minimum top-up
+
+The product moves from credits to US dollars. One credit was one cent, so nothing stored
+changes; every amount the API states gets a dollar twin, an exact decimal string with up to
+five decimal places (`"0.00595"`: a price can be a fraction of a cent). The credit fields
+stay, unchanged, and are deprecated for 90 days. Codes (`credits.*`), scopes and routes
+(`/v1/credits*`) keep their names.
+
+- **openapi.json**: optional `*_usd` twins on `CreditsOut` and each wallet
+  (`balance_usd`, `reserved_usd`, `available_usd`, `debt_usd`), `ResponseMeta`
+  (`charged_usd`, `balance_usd`), `QuoteOut` (`usd`, `available_usd`), `TransactionOut`
+  (`amount_usd`, `balance_after_usd`), agent runs and history rows (`charged_usd`), lists
+  (`charged_usd`), relationships (`charged_usd`), enrichment (`charged_usd`, `used_usd`, a
+  row's `usd`), usage metrics (`usd`, `total_usd`), top-ups (`balance_usd`, `bonus_usd`) and
+  auto top-up (`threshold_usd`, which a request may send instead of `threshold_credits`).
+  `CreditPricing` gains required `min_usd` and `max_usd`. A top-up (`CreditPurchaseRequest`,
+  `CreditAutoTopupRequest.amount_cents`) is $10 at least (`amount_cents` >= 1000).
+- **tools-api.json**: the Tools price (`usd`, `max_usd`), a quote (`max_usd`), a run's
+  `cost` (`charged_usd`, `price_usd`) and a group's cheapest tool (`min_usd`).
+- **error-codes.json** (version 11): `credits.insufficient` carries `available_usd` and
+  `required_usd`, and `credits.free_daily_cap` `daily_cap_usd` and `used_usd`, beside the
+  deprecated credit figures. Wording in dollars; no code, status or retry changed.
+- **defaults.json** (version 11): `export_headers.charged_usd` (`X-Charged-USD`), what a CSV
+  answered at once cost, in dollars; `X-Credits-Charged` is the deprecated figure.
+- **surface-map.json** (version 4): the balance group is `balance.*`, and `credits.*` the
+  same resource under its deprecated name.
+- **tools/messages.json** (version 12): `errors.free_daily_cap` speaks of the free balance and
+  adding funds. No key changed.
+
+## 2026-12-09 — the company's name and links in the contract's own text
+
+- **public-text.json** (version 3): a `brand misspelling` pattern. Public text writes the
+  company's name as SproutsData, or Sprouts Inc. for the legal entity, and links to
+  `sproutsdata.ai`; the two support and security mailboxes keep their addresses. Both SDKs'
+  public-text checks read the pattern, so both refuse a misspelling from now on.
+- **tools/README.md**: the three tools have the SproutsData MCP server's input schemas and
+  result shape; the server serves them as `sproutsdata_search`,
+  `sproutsdata_similar_companies` and `sproutsdata_record_lookup`, and the SDKs keep the
+  `sprouts_` names.
+- **tools/fixtures/**: the two error fixtures' problem `type` URIs follow `docs_base`
+  (`https://dashboard.sproutsdata.ai/errors/`).
+- **tools-api.json**: the document's title says SproutsData.
+
+No operation, schema, code, message or tool changed.
+
+## 2026-12-08 — the last brand strings say SproutsData
+
+- **error-codes.json** (version 10): `tools.impersonation_not_allowed` says "SproutsData
+  staff". No code, status or retry changed.
+- **tools/messages.json** (version 11): `errors.connection_unsent` says "Could not reach the
+  SproutsData API". No key changed.
 
 ## 2026-12-05 — three wallets, a daily cap on free credits, whether a tool can run
 
@@ -281,7 +333,7 @@ in `tools/` and the behavioural cases in `conformance/`.
   routes. What is due is checked first: too few credits is a `402` and nothing is added,
   shown or exported. Card fields stay free.
 - **openapi.json**: `re_enrich` says which repeats are free: a value already found for the
-  same LinkedIn profile or Sprouts record. A row sent with only a name and company is
+  same LinkedIn profile or SproutsData record. A row sent with only a name and company is
   looked up, and charged, each time.
 - Not in the document, but part of the contract: reading saved lists and their exports
   needs the `dsp.lists.read` scope, and changing them `dsp.lists.write`. Keys made without

@@ -4,7 +4,7 @@ The affiliation graph: who is connected to whom through shared employers and
 schools. Four calls under `client.relationships`, all billed and all needing a
 key with `dsp.search.read`. `find`, `reach` and `ask` are billed by session, as
 a search is; `institutions` per call. Each answer's cost is
-`meta.credits_charged`.
+`meta.charged_usd`.
 
 | Call | Question |
 |---|---|
@@ -37,7 +37,7 @@ for (const person of page.results) {
   console.log(person.full_name, person.title, person.match_type[0]);
   for (const via of person.via) console.log('  via', via.name, via.kind, via.started, via.ended);
 }
-console.log(page.institutions.length, 'shared institutions;', page.meta.credits_charged, 'credits');
+console.log(page.institutions.length, 'shared institutions;', '$' + String(page.meta.charged_usd));
 ```
 
 ```ts
@@ -152,7 +152,7 @@ reports the choice as `route`. Exactly one of `relationships`, `reach`,
 ```ts
 const answer = await client.relationships.ask({ query: 'who at Adyen do we know from Stripe', limit: 10 });
 
-console.log(answer.route, answer.reading.span, answer.reading.warnings, answer.meta.credits_charged);
+console.log(answer.route, answer.reading.span, answer.reading.warnings, answer.meta.charged_usd);
 
 if (answer.route === 'relationships' && answer.relationships !== null) {
   for (const row of answer.relationships.results) console.log(row.full_name, row.match_type[0]);
@@ -168,7 +168,7 @@ if (answer.route === 'relationships' && answer.relationships !== null) {
   a well-formed answer, so check `reading.span` and `reading.warnings`.
 - `compare.stronger` is the index of the stronger side, or `null` when the two
   cannot be ranked.
-- What the answer cost is `meta.credits_charged`.
+- What the answer cost is `meta.charged_usd`.
 
 **Paging.** A `relationships` or `reach` answer can page: send its
 `next_cursor` back to `ask` with the same `query`.

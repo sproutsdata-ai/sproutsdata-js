@@ -1,6 +1,6 @@
 {
-  "$comment": "The public surface both SDKs expose: each group, the endpoints it wraps as `METHOD path` exactly as openapi.json (or, for the Tools API, tools-api.json) spells them, and the client attribute paths that reach them in each language. Page-iteration helpers (`auto_paginate`, `*Pages`, `iter_*`) are left out: each language keeps its own idiom there. Case follows the language; the shape does not. Every endpoint in routes.json appears in exactly one group. `absent` lists attribute paths that must not exist on a client: `usage` (it collided with credits), and the surface removed with the old backend (`members`, `credits.usage`: the new backend has neither route yet).",
-  "version": 3,
+  "$comment": "The public surface both SDKs expose: each group, the endpoints it wraps as `METHOD path` exactly as openapi.json (or, for the Tools API, tools-api.json) spells them, and the client attribute paths that reach them in each language. Page-iteration helpers (`auto_paginate`, `*Pages`, `iter_*`) are left out: each language keeps its own idiom there. Case follows the language; the shape does not. Every endpoint in routes.json appears in exactly one group. `absent` lists attribute paths that must not exist on a client: `usage` (it collided with credits), and the surface removed with the old backend (`members`, `credits.usage`: the new backend has neither route yet). The balance group is reached as `balance` and, deprecated until the credit names are retired, as `credits` (the same resource).",
+  "version": 4,
   "groups": [
     {
       "group": "search",
@@ -252,11 +252,17 @@
         "POST /v1/credits/quote"
       ],
       "python": [
+        "balance.retrieve",
+        "balance.transactions",
+        "balance.quote",
         "credits.retrieve",
         "credits.transactions",
         "credits.quote"
       ],
       "js": [
+        "balance.retrieve",
+        "balance.transactions",
+        "balance.quote",
         "credits.retrieve",
         "credits.transactions",
         "credits.quote"

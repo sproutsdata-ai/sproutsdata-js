@@ -41,7 +41,7 @@
     "error": {
       "code": "credits.free_daily_cap",
       "field_errors": [],
-      "message": "This workspace has used up its free credits for this kind of call today. The free daily allowance resets at 00:00 UTC, the next day; buying credits removes the limit. Tell the user; a call before then is refused the same way.",
+      "message": "This workspace has used up its free balance for this kind of call today. The free daily allowance resets at 00:00 UTC, the next day; adding funds removes the limit. Tell the user; a call before then is refused the same way.",
       "request_id": "req_7f0c2d9e11",
       "retry_after": null,
       "retryable": false

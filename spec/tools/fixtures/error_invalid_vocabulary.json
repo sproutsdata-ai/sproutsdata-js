@@ -19,7 +19,7 @@
       "X-Request-Id": "req_5d1e0a77c2"
     },
     "body": {
-      "type": "https://docs.sprouts.ai/errors/request-invalid",
+      "type": "https://dashboard.sproutsdata.ai/errors/request-invalid",
       "title": "Invalid request",
       "status": 422,
       "code": "request.invalid",

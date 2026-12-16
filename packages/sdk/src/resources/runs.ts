@@ -15,7 +15,7 @@ const PACE = DEFAULTS.runWait;
 export class Runs extends Resource {
   /**
    * Start a run. Answers at once with its id; the work goes on server-side. The run holds its
-   * tier while it goes and is billed when it settles (`credits_charged` on the result). A cancel
+   * tier while it goes and is billed when it settles (`charged_usd` on the result). A cancel
    * before any of its rows were read is not charged; once rows were read while it ran
    * (`results` with `partial` true), a cancel is charged its tier, as if it had completed.
    *
@@ -59,7 +59,7 @@ export class Runs extends Resource {
   /**
    * Stop a run. A run that had already finished stays finished (and charged). Free while none of
    * its rows were read; once rows were read while it ran, it is charged its tier, as if it had
-   * completed (`credits_charged` on the answer).
+   * completed (`charged_usd` on the answer).
    */
   async cancel(runId: string, options?: RequestOptions): Promise<W.RunResult> {
     return this.json('runsCancel', { path: { run_id: runId } }, options);

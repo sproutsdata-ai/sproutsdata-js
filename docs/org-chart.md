@@ -32,7 +32,7 @@ profile or a school page has no org chart).
 
 ```ts
 const chart = await client.orgChart.retrieve({ domain: 'stripe.com' });
-console.log(chart.company.name, chart.total, chart.meta.credits_charged);
+console.log(chart.company.name, chart.total, chart.meta.charged_usd);
 ```
 
 ## `retrieve`: the grid

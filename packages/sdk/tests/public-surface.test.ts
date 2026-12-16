@@ -13,7 +13,7 @@ import { BASE_URL, recordingFetch, FIXTURE_KEY } from './support/fakes.js';
 const ERRORS = [
   'SproutsDataError', 'ClientValidationError', 'WaitTimeoutError', 'ExportFailedError', 'APIConnectionError', 'APITimeoutError',
   'RedirectRefusedError', 'APIUserAbortError', 'APIResponseValidationError', 'APIError', 'AuthenticationError', 'PermissionDeniedError',
-  'WorkspaceRequiredError', 'InsufficientCreditsError', 'WalletFrozenError', 'InvalidRequestError', 'OrgChartCompanyAmbiguousError',
+  'WorkspaceRequiredError', 'InsufficientFundsError', 'InsufficientCreditsError', 'WalletFrozenError', 'InvalidRequestError', 'OrgChartCompanyAmbiguousError',
   'CursorInvalidError', 'CursorExpiredError', 'PaginationDepthExceededError', 'NotFoundError', 'ConflictError', 'ListNameTakenError',
   'RateLimitError', 'FeatureNotAvailableError', 'ServiceUnavailableError', 'UpstreamTimeoutError', 'InternalServerError',
   'ResultsExpiredError', 'ConcurrencyLimitError', 'CreditsRefusedError',
@@ -42,7 +42,7 @@ describe('the public surface', () => {
   it('Z4: the package exports the client, every error class and the helpers', () => {
     for (const name of ERRORS) expect(typeof sdk[name]).toBe('function');
     expect(typeof sdk.SproutsData).toBe('function');
-    for (const helper of ['lookupRef', 'totalFor', 'entityHit', 'missingValues', 'recordsOf', 'canAfford'] as const) expect(typeof sdk[helper]).toBe('function');
+    for (const helper of ['lookupRef', 'totalFor', 'entityHit', 'missingValues', 'recordsOf', 'canAfford', 'canAffordUsd', 'usdToMilli', 'milliToUsd', 'formatUsd'] as const) expect(typeof sdk[helper]).toBe('function');
   });
 
   it('Z6: onResponse sees every answer, at the client and per call', async () => {
@@ -64,7 +64,7 @@ describe('the edge smoke', () => {
     const smoke = readFileSync(new URL('../../../scripts/smoke-edge.mjs', import.meta.url), 'utf8');
     const client = new SproutsData({ apiKey: FIXTURE_KEY, baseUrl: BASE_URL });
     const resources = Object.entries(Object.getOwnPropertyDescriptors(SproutsData.prototype)).filter(([, d]) => d.get !== undefined).map(([name]) => name);
-    expect(resources).toHaveLength(11);
+    expect(resources).toHaveLength(12); // `credits` is `balance` under its deprecated name
     for (const name of resources) expect(smoke).toContain(`client.${name}.`);
     for (const method of ['search', 'filterValues', 'coverage']) expect(smoke).toContain(`client.${method}(`);
     expect(typeof client.runs).toBe('object');

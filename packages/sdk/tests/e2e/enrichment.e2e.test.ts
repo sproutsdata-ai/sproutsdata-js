@@ -91,10 +91,10 @@ describe.skipIf(STACK === undefined)('enrichment, live', () => {
 
   it('a quote holds every value asked for at its price, up to a job\'s most', async () => {
     const fields = ['EMAIL', 'PHONE'] as const;
-    const quote = await client().credits.quote({ operation: 'enrichment', rows: 4, fields });
+    const quote = await client().balance.quote({ operation: 'enrichment', rows: 4, fields });
     expect(quote.basis).toBe('values_up_to');
     expect(quote.credits).toBe(40);
-    const over = client().credits.quote({ operation: 'enrichment', rows: 10_000, fields });
+    const over = client().balance.quote({ operation: 'enrichment', rows: 10_000, fields });
     await expect(over).rejects.toThrow(InvalidRequestError);
     await expect(over).rejects.toThrow(/holds at most 30,000/);
   });

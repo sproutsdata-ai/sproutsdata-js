@@ -10,7 +10,7 @@ import { createRequire } from 'node:module';
 import { inspect } from 'node:util';
 
 import { asSchema, generateText, stepCountIs } from 'ai';
-import { AuthenticationError, ClientValidationError, InsufficientCreditsError, PermissionDeniedError } from 'sproutsdata';
+import { AuthenticationError, ClientValidationError, InsufficientFundsError, PermissionDeniedError } from 'sproutsdata';
 import type * as SproutsDataModule from 'sproutsdata';
 import { TOOL_NAMES, definitions } from 'sproutsdata/tools';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -189,7 +189,7 @@ describe('generateText with the ai mock model', () => {
   it.each([
     [401, 'auth.invalid_key', AuthenticationError],
     [403, 'auth.insufficient_scope', PermissionDeniedError],
-    [402, 'credits.insufficient', InsufficientCreditsError],
+    [402, 'credits.insufficient', InsufficientFundsError],
   ] as const)('rejects the call on a %i with raiseSproutsDataErrors, before the model sees it', async (status, code, ErrorClass) => {
     const fetchMock = fetchQueue(problemResponse(status, { code }));
     const { model, result } = run(sproutsDataTools({ client: client(fetchMock) }), 'sprouts_search', {

@@ -16,7 +16,7 @@ const JOBS = { tool: 'linkedin/job-find-by-keyword', input: { keyword: 'product 
 const NO_MATCH = { tool: 'amazon/product', input: { asin: 'B000000000' } };
 const UNPRICED = { tool: 'linkedin/company', input: { url: 'https://www.linkedin.com/company/sprouts-ai' } };
 
-const available = async (sdk: SproutsData): Promise<number> => (await sdk.credits.retrieve()).available;
+const available = async (sdk: SproutsData): Promise<number> => (await sdk.balance.retrieve()).available;
 const key = (name: string): string => `e2e-js-${name}-${Math.random().toString(16).slice(2, 10)}`;
 
 describe.skipIf(STACK === undefined)('the Tools API on the stack', () => {

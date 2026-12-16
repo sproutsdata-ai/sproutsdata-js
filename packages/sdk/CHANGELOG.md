@@ -1,8 +1,56 @@
 # Changelog
 
+## 0.2.0 — 2026-12-15
+
+Everything is priced in US dollars (one credit was one cent, so no amount changes). Nothing
+breaks: every credit name still works, deprecated. [MIGRATION.md](MIGRATION.md#credits--usd)
+maps each old name to its new one.
+
+### Added
+
+- Every model carries its amounts in US dollars as exact decimal strings beside the credit
+  figures: `balance_usd`, `available_usd`, `reserved_usd`, `debt_usd` on the balance and each
+  wallet; `meta.charged_usd` and `meta.balance_usd`; `charged_usd` on runs, history rows,
+  lists, enrichment and Tools runs; a quote's `usd`; a ledger row's `amount_usd` and
+  `balance_after_usd`; a Tools price's `usd` and `max_usd`; `history.metrics()` `total_usd`.
+- `client.balance` (the `Balance` resource), `InsufficientFundsError` with `availableUsd` and
+  `requiredUsd`, and `canAffordUsd(balance, usd, spender?)`, which compares exactly.
+- `usdToMilli`, `milliToUsd` and `formatUsd`: read, write and show dollar strings as `bigint`
+  thousandths of a cent, without floating point.
+- `ExportFile.chargedUsd`, read from `X-Charged-USD` (or from `X-Credits-Charged`, a credit a
+  cent, when only that is sent).
+- The `BalanceOut` type.
+
+### Deprecated
+
+- `client.credits` and `Credits` (use `client.balance`, `Balance`), `InsufficientCreditsError`
+  (the same class as `InsufficientFundsError`), `availableCredits` and `requiredCredits`,
+  `canAfford`, and `ExportFile.creditsCharged`. They will be removed in a later release.
+
+### Changed
+
+- Docs, examples and messages speak of dollars and a balance, and say funds are added in the
+  dashboard, $10 at the least. The spec is synced from sproutsdata-py.
+
+## 0.1.1 — 2026-12-09
+
+Wording only: no call, type or behaviour changed.
+
+- Every message, doc comment and page writes the company's name as SproutsData
+  (Sprouts Inc. for the legal entity): the key and connection errors, the README,
+  the guides and the package metadata (`description`, and a new `author`,
+  `SproutsData`).
+- The tools docs say what the SproutsData MCP server shares with
+  `sproutsdata/tools`: the input schemas and result shape. It serves the tools as
+  `sproutsdata_search`, `sproutsdata_similar_companies` and
+  `sproutsdata_record_lookup`; the SDK keeps the `sprouts_` names.
+- The spec is re-vendored from sproutsdata-py (spec 2026-12-08 and 2026-12-09): the
+  `connection_unsent` tool message says "the SproutsData API", and
+  `npm run check:public-text` refuses a misspelling of the company's name.
+
 ## 0.1.0 — 2026-12-05
 
-The SDK realigned to the new Sprouts Data Platform API. **Breaking** for
+The SDK realigned to the new SproutsData API. **Breaking** for
 code written against the published `0.0.1`: [MIGRATION.md](MIGRATION.md) shows
 every changed call with its replacement.
 
@@ -239,7 +287,7 @@ The API changed these after the rest of this release was written; the SDK follow
 - **Lists have their own scopes**: `dsp.lists.read` to read, `dsp.lists.write` to
   change. Keys made without choosing scopes get both.
 - `re_enrich` says which repeats are free: a value already found for the same
-  LinkedIn profile or Sprouts record. A row sent with only a name and a company is
+  LinkedIn profile or SproutsData record. A row sent with only a name and a company is
   looked up, and charged, each time.
 
 ### Fixed
@@ -356,7 +404,7 @@ The API changed these after the rest of this release was written; the SDK follow
 ## 0.0.1 — 2026-10-14
 
 The first public release of `sproutsdata`, the official JavaScript / TypeScript
-SDK for the Sprouts Data API. Until 1.0, a minor version may include breaking
+SDK for the SproutsData API. Until 1.0, a minor version may include breaking
 changes; each one will be listed here.
 
 ### Included
@@ -387,7 +435,7 @@ changes; each one will be listed here.
   deployment offers it.
 - **Tools for models**: `sproutsdata/tools` exposes `sprouts_search`,
   `sprouts_similar` and `sprouts_entity_lookup`, with the same names, schemas
-  and results as the Sprouts MCP server, for OpenAI, Anthropic and any model
+  and results as the SproutsData MCP server, for OpenAI, Anthropic and any model
   that calls functions.
 - **Errors and retries**: a typed error class per API error code, with
   `request_id` on every response and error. Retries follow each route's cost,

@@ -37,7 +37,7 @@ limited time after it finishes; read after that, `results` throws `ResultsExpire
 
 `create` answers at once with the run's id; the work goes on server-side. The
 run holds its tier while it goes and is billed when it settles
-(`credits_charged` on the result). A run cancelled before any of its rows were
+(`charged_usd` on the result). A run cancelled before any of its rows were
 read is not billed; once rows were read while it ran (see
 [The rows](#the-rows)), a cancel is charged its tier, as if the run had
 completed. A failed run is not billed.
@@ -101,7 +101,7 @@ person run's carry no preview.
 
 ```ts
 const run = await client.runs.wait('<run-id>', { pollIntervalMs: 3_000, maxWaitMs: 900_000 });
-console.log(run.status, run.stop_reason, run.credits_charged, run.effort_ran);
+console.log(run.status, run.stop_reason, run.charged_usd, run.effort_ran);
 console.log(run.summary, run.coverage?.universe_exhausted, run.insights);
 ```
 
@@ -189,7 +189,7 @@ yet throws `FeatureNotAvailableError` (501).
 
 `runs.cancel(runId)` stops a run. It is free while none of the run's rows were
 read; once rows were read while it ran, it is charged its tier, as if the run
-had completed (`credits_charged` on the answer). A run that had already
+had completed (`charged_usd` on the answer). A run that had already
 finished stays finished, and charged.
 
 An unknown run id throws `NotFoundError` (`agents.run_not_found`).

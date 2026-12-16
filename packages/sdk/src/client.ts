@@ -7,7 +7,7 @@
 import { resolveOptions, type ClientOptions } from './core/options.js';
 import { Transport } from './core/transport.js';
 import { Coverage } from './resources/coverage.js';
-import { Credits } from './resources/credits.js';
+import { Balance } from './resources/credits.js';
 import { Enrichment } from './resources/enrichment.js';
 import { Entities } from './resources/entities.js';
 import { Exports, SearchExport } from './resources/exports.js';
@@ -56,7 +56,7 @@ export class SproutsData {
   #exports: Exports | undefined;
   #history: History | undefined;
   #feedback: Feedback | undefined;
-  #credits: Credits | undefined;
+  #balance: Balance | undefined;
 
   /**
    * Make a client. Nothing is sent until the first call. `apiKey` defaults to
@@ -138,9 +138,14 @@ export class SproutsData {
     return (this.#feedback ??= new Feedback(this.#transport));
   }
 
-  /** The workspace's balance and ledger. */
-  get credits(): Credits {
-    return (this.#credits ??= new Credits(this.#transport));
+  /** The workspace's balance and ledger, in US dollars. */
+  get balance(): Balance {
+    return (this.#balance ??= new Balance(this.#transport));
+  }
+
+  /** @deprecated Renamed `balance`; this is the same resource. */
+  get credits(): Balance {
+    return this.balance;
   }
 
   /** What `JSON.stringify` shows: the configuration, with the key redacted. */

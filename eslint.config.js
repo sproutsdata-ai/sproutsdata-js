@@ -43,7 +43,7 @@ export default tseslint.config(
   {
     // The repo's own Node scripts (spec sync, generators, smoke checks).
     files: ['scripts/**/*.mjs'],
-    languageOptions: { globals: { process: 'readonly', console: 'readonly', URL: 'readonly' } },
+    languageOptions: { globals: { process: 'readonly', console: 'readonly', URL: 'readonly', fetch: 'readonly' } },
   },
 
   // ---------------------------------------------------------------- packages/sdk

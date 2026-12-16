@@ -4,7 +4,7 @@
  * providers' own `snake_case` keys.
  */
 
-/** The three tools, named as the Sprouts MCP server names them. */
+/** The three tools, by the names both SDKs give them (the SproutsData MCP server serves them as `sproutsdata_*`). */
 export type ToolName = 'sprouts_search' | 'sprouts_similar' | 'sprouts_entity_lookup';
 
 /** Any JSON value. */

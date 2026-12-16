@@ -65,7 +65,7 @@ export class Tools extends Resource {
 
   /**
    * What a run of `tool` with `input` would cost, before it runs. Free; nothing runs.
-   * `max_credits` is what the run would hold, and the most it can be charged; `runnable` false
+   * `max_usd` is what the run would hold, and the most it can be charged; `runnable` false
    * means the tool cannot run, and `not_runnable_reason` says why (`not_priced`, or
    * `unavailable`: retired, paused or switched off).
    *
@@ -84,7 +84,7 @@ export class ToolRuns extends Resource {
    * Run `tool` once with `input`; the answer is the run, ended or still going. The API waits up
    * to `wait_seconds` (its default 10, at most 20) for the run to end: one that ends within it
    * answers ended (`succeeded`, `no_match` and so on), otherwise `queued` or `running`: follow it
-   * with `wait`. The run holds credits for the most it can cost while it goes, and is charged only
+   * with `wait`. The run holds funds for the most it can cost while it goes, and is charged only
    * if it succeeds.
    *
    * The start carries an `Idempotency-Key` (one is made unless `options.idempotencyKey` gives
@@ -93,7 +93,7 @@ export class ToolRuns extends Resource {
    *
    * @throws {ClientValidationError} `tool` is not an id or `wait_seconds` is negative; nothing was sent.
    * @throws {InvalidRequestError} `input` does not match the tool's `input_schema`.
-   * @throws {InsufficientCreditsError} Not enough credits to hold the run.
+   * @throws {InsufficientFundsError} Not enough balance to hold the run.
    * @throws {FeatureNotAvailableError} The tool cannot run (`tools.not_priced`, `tools.tool_disabled`). Never retried.
    * @throws {PermissionDeniedError} The key lacks `dsp.tools.write`.
    */
@@ -103,7 +103,7 @@ export class ToolRuns extends Resource {
 
   /**
    * A run as it stands, with its `output` once it has succeeded. Free. The first read of a run
-   * that has ended settles it: its `cost` then says what it was charged, and `meta.credits_charged` too.
+   * that has ended settles it: its `cost` then says what it was charged, and `meta.charged_usd` too.
    */
   async retrieve(runId: string, options?: RequestOptions): Promise<W.ToolRunResult> {
     return this.json('toolsRun', { path: { run_id: runId } }, options);

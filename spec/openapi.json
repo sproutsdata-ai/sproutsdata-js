@@ -17283,10 +17283,10 @@
         ]
       }
     },
-    "/v1/entities/persons": {
+    "/v1/entities/people": {
       "post": {
         "description": "People by internal record id, or `by` LinkedIn URL or name (every candidate, up to 10 a name; a\nname may carry its employer). 50 records a page: send the same body with `cursor`.",
-        "operationId": "entities_persons",
+        "operationId": "entities_people",
         "parameters": [
           {
             "description": "Optional. Send the same value when retrying the same request: a retry that returns the same rows is not charged again. 1 to 120 letters, digits or `._:-`.",
@@ -17396,6 +17396,125 @@
           }
         },
         "summary": "Look up people",
+        "tags": [
+          "Entities"
+        ]
+      }
+    },
+    "/v1/entities/persons": {
+      "post": {
+        "deprecated": true,
+        "description": "The same lookup as `POST /v1/entities/people`, under its old path. It keeps working; new code should call `/v1/entities/people`.",
+        "operationId": "entities_persons",
+        "parameters": [
+          {
+            "description": "Optional. Send the same value when retrying the same request: a retry that returns the same rows is not charged again. 1 to 120 letters, digits or `._:-`.",
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Optional. Send the same value when retrying the same request: a retry that returns the same rows is not charged again. 1 to 120 letters, digits or `._:-`.",
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PersonLookup"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EntitiesEnvelope"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "The credential lacks the scope this route needs (`auth.insufficient_scope`), or the signed-in user has not chosen a workspace (`auth.workspace_required`)."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Conflicts with what is there: a list name in use, a size limit reached (`lists.*`), or an `Idempotency-Key` already used today for a different request (`idempotency.conflict`)."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "The request is invalid (`request.invalid`), or its cursor is (`pagination.*`)."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "A service this request needs is unavailable, or this pod is full. See `Retry-After`."
+          },
+          "504": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "The request did not finish within its time budget (`upstream.timeout`)."
+          }
+        },
+        "summary": "Look up people (old path)",
         "tags": [
           "Entities"
         ]

@@ -375,6 +375,18 @@
         }
       }
     },
+    "entities_people": {
+      "body": {
+        "ref": "PersonLookup"
+      },
+      "path_params": [],
+      "query": [],
+      "responses": {
+        "200": {
+          "ref": "EntitiesEnvelope"
+        }
+      }
+    },
     "entities_persons": {
       "body": {
         "ref": "PersonLookup"

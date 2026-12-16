@@ -36,6 +36,15 @@ export class Entities extends Resource {
    * the person's employer, `{ name, company }` (a domain, LinkedIn company page or name), to tell
    * namesakes apart; it needs `by` `name` or `auto`.
    */
+  async people(params: PersonLookupParams, options?: RequestOptions): Promise<W.EntitiesEnvelope> {
+    const answer = await this.json('entitiesPeople', { body: personBody('entities.people', params) }, options);
+    return project(answer, params.fields);
+  }
+
+  /**
+   * `people` under its old name, on the route's old path (`/v1/entities/persons`). It keeps
+   * working, with the same params and answer; new code should call `people`.
+   */
   async persons(params: PersonLookupParams, options?: RequestOptions): Promise<W.EntitiesEnvelope> {
     const answer = await this.json('entitiesPersons', { body: personBody('entities.persons', params) }, options);
     return project(answer, params.fields);

@@ -199,7 +199,7 @@ A search row carries the record's fields as the index holds them.
 | Method | Takes |
 |---|---|
 | `entities.companies` | domains, LinkedIn pages or names (`by`, default `auto`); up to 50, or up to 1,000 ids with `by: 'id'` |
-| `entities.persons` | LinkedIn URLs or names (`by`, default `auto`), a name with its employer as `{ name, company }`; the same limits |
+| `entities.people` (`entities.persons` before, which still works) | LinkedIn URLs or names (`by`, default `auto`), a name with its employer as `{ name, company }`; the same limits |
 | `entities.patents`, `entities.trends`, `entities.academicReports` | ids, up to 100 |
 | `entities.news`, `entities.marketReports`, `entities.fundings`, `entities.jobOpenings` | names (the server's default), up to 50, or ids with `by: 'id'`, up to 100 |
 
@@ -208,7 +208,7 @@ name), which almost always narrows it to one person. It needs `by` `name` or
 `auto`:
 
 ```ts
-const people = await client.entities.persons({
+const people = await client.entities.people({
   ids: [{ name: 'Jane Doe', company: 'stripe.com' }, 'https://www.linkedin.com/in/ada'],
 });
 ```

@@ -10,6 +10,22 @@ in `tools/` and the behavioural cases in `conformance/`.
 
 ---
 
+## 2026-12-17 — People are looked up at `/v1/entities/people`
+
+- **openapi.json**: `POST /v1/entities/people` (`entities_people`) looks up people.
+  `POST /v1/entities/persons` (`entities_persons`) is its old path: unchanged, marked
+  `deprecated`, and the same operation on the server (one rate limit, one usage entry, one
+  `Idempotency-Key` claim, the same price and scope). A person's `lookup_ref.route` in search
+  results is now `/v1/entities/people`.
+- **routes.json** and **surface-map.json**: `entities_people`, wrapped as `entities.people`
+  in both SDKs. `entities.persons` stays.
+- **fixtures/responses/entities_people/**: the `entities_persons` recordings under the new
+  path (the same handler answers both); to be re-recorded on the next e2e run.
+- **tools/fixtures/**: `lookup_person_employers` and `lookup_found_without_record` expect the
+  lookup tool to call `/v1/entities/people`.
+
+---
+
 ## 2026-12-09 — US dollars beside every credit figure; a $10 minimum top-up
 
 The product moves from credits to US dollars. One credit was one cent, so nothing stored

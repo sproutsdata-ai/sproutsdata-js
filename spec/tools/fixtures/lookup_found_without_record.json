@@ -56,7 +56,7 @@
   },
   "expected_request": {
     "method": "POST",
-    "path": "/v1/entities/persons",
+    "path": "/v1/entities/people",
     "body": {
       "ids": [
         "https://www.linkedin.com/in/ada-example"

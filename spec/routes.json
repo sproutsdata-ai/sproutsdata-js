@@ -294,6 +294,21 @@
     },
     {
       "method": "POST",
+      "path": "/v1/entities/people",
+      "operation_id": "entities_people",
+      "name": "entities_people",
+      "class": "keyed",
+      "response": "json",
+      "idempotency": "optional",
+      "paging": {
+        "style": "cursor",
+        "cursor_in": "body",
+        "items": "results",
+        "depth_capped": true
+      }
+    },
+    {
+      "method": "POST",
       "path": "/v1/entities/persons",
       "operation_id": "entities_persons",
       "name": "entities_persons",

@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- `client.entities.people(...)`, which looks people up at `/v1/entities/people`, the route's
+  new name. Same params and answer as `persons`.
+- The AI-framework lookup tool calls `entities.people` for people.
+
+### Changed
+
+- `client.entities.persons(...)` is `people` under its old name. It keeps calling
+  `/v1/entities/persons`, which the API still serves, and keeps working unchanged.
+
 ## 0.2.0 — 2026-12-15
 
 Everything is priced in US dollars (one credit was one cent, so no amount changes). Nothing

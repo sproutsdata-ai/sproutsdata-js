@@ -375,6 +375,18 @@
         }
       }
     },
+    "entities_people": {
+      "body": {
+        "ref": "PersonLookup"
+      },
+      "path_params": [],
+      "query": [],
+      "responses": {
+        "200": {
+          "ref": "EntitiesEnvelope"
+        }
+      }
+    },
     "entities_persons": {
       "body": {
         "ref": "PersonLookup"
@@ -20667,7 +20679,7 @@
           }
         },
         {
-          "description": "Applied filters whose field fewer than 5% of records hold, thinnest first: a small count may reflect missing data rather than a narrow ask. Companies and people only.",
+          "description": "Applied filters with low coverage (few records hold their field), thinnest first: a small count may reflect missing data rather than a narrow ask. Companies and people only.",
           "name": "sparse_filters",
           "required": false,
           "type": {
@@ -23332,7 +23344,7 @@
     },
     "SparseFilter": {
       "additional": false,
-      "description": "An applied filter whose field few records hold.",
+      "description": "An applied filter with low coverage: few records hold its field.",
       "direction": "output",
       "fields": [
         {
@@ -23344,19 +23356,19 @@
           }
         },
         {
-          "description": "Records of that type in the index.",
-          "name": "of",
+          "description": "The filter as a person reads it.",
+          "name": "label",
           "required": true,
           "type": {
-            "prim": "integer"
+            "prim": "string"
           }
         },
         {
-          "description": "Records of that type holding the filter's field.",
-          "name": "populated",
+          "description": "No record of that type holds the field, so the filter empties the search.",
+          "name": "no_data",
           "required": true,
           "type": {
-            "prim": "integer"
+            "prim": "boolean"
           }
         },
         {
@@ -23371,14 +23383,6 @@
                 "literal": "person"
               }
             ]
-          }
-        },
-        {
-          "description": "`populated` / `of`, 0 to 1: the most this search can reach.",
-          "name": "share",
-          "required": true,
-          "type": {
-            "prim": "number"
           }
         }
       ],

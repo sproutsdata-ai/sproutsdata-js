@@ -53,6 +53,7 @@ export interface Operations {
   readonly entitiesMarketReports: { readonly method: 'POST'; readonly path: '/v1/entities/market-reports'; readonly routeClass: 'keyed'; readonly response: 'json'; readonly idempotency: 'optional'; readonly paging: { readonly style: 'cursor'; readonly items: 'results'; readonly cursorIn: 'body'; readonly depthCapped: true } };
   readonly entitiesNews: { readonly method: 'POST'; readonly path: '/v1/entities/news'; readonly routeClass: 'keyed'; readonly response: 'json'; readonly idempotency: 'optional'; readonly paging: { readonly style: 'cursor'; readonly items: 'results'; readonly cursorIn: 'body'; readonly depthCapped: true } };
   readonly entitiesPatents: { readonly method: 'POST'; readonly path: '/v1/entities/patents'; readonly routeClass: 'keyed'; readonly response: 'json'; readonly idempotency: 'optional'; readonly paging: { readonly style: 'cursor'; readonly items: 'results'; readonly cursorIn: 'body'; readonly depthCapped: true } };
+  readonly entitiesPeople: { readonly method: 'POST'; readonly path: '/v1/entities/people'; readonly routeClass: 'keyed'; readonly response: 'json'; readonly idempotency: 'optional'; readonly paging: { readonly style: 'cursor'; readonly items: 'results'; readonly cursorIn: 'body'; readonly depthCapped: true } };
   readonly entitiesPersons: { readonly method: 'POST'; readonly path: '/v1/entities/persons'; readonly routeClass: 'keyed'; readonly response: 'json'; readonly idempotency: 'optional'; readonly paging: { readonly style: 'cursor'; readonly items: 'results'; readonly cursorIn: 'body'; readonly depthCapped: true } };
   readonly entitiesTrends: { readonly method: 'POST'; readonly path: '/v1/entities/trends'; readonly routeClass: 'keyed'; readonly response: 'json'; readonly idempotency: 'optional'; readonly paging: { readonly style: 'cursor'; readonly items: 'results'; readonly cursorIn: 'body'; readonly depthCapped: true } };
   readonly exportsDownload: { readonly method: 'GET'; readonly path: '/v1/exports/{job_id}/file'; readonly routeClass: 'safe'; readonly response: 'csv'; readonly idempotency: 'none' };
@@ -125,6 +126,7 @@ export const OPERATIONS: Operations = {
   entitiesMarketReports: { method: 'POST', path: '/v1/entities/market-reports', routeClass: 'keyed', response: 'json', idempotency: 'optional', paging: { style: 'cursor', items: 'results', cursorIn: 'body', depthCapped: true } },
   entitiesNews: { method: 'POST', path: '/v1/entities/news', routeClass: 'keyed', response: 'json', idempotency: 'optional', paging: { style: 'cursor', items: 'results', cursorIn: 'body', depthCapped: true } },
   entitiesPatents: { method: 'POST', path: '/v1/entities/patents', routeClass: 'keyed', response: 'json', idempotency: 'optional', paging: { style: 'cursor', items: 'results', cursorIn: 'body', depthCapped: true } },
+  entitiesPeople: { method: 'POST', path: '/v1/entities/people', routeClass: 'keyed', response: 'json', idempotency: 'optional', paging: { style: 'cursor', items: 'results', cursorIn: 'body', depthCapped: true } },
   entitiesPersons: { method: 'POST', path: '/v1/entities/persons', routeClass: 'keyed', response: 'json', idempotency: 'optional', paging: { style: 'cursor', items: 'results', cursorIn: 'body', depthCapped: true } },
   entitiesTrends: { method: 'POST', path: '/v1/entities/trends', routeClass: 'keyed', response: 'json', idempotency: 'optional', paging: { style: 'cursor', items: 'results', cursorIn: 'body', depthCapped: true } },
   exportsDownload: { method: 'GET', path: '/v1/exports/{job_id}/file', routeClass: 'safe', response: 'csv', idempotency: 'none' },
@@ -287,6 +289,12 @@ export interface OperationMap {
     path: Readonly<Record<string, never>>;
     query: Readonly<Record<string, never>>;
     body: W.DocumentLookup;
+    responses: { 200: W.EntitiesEnvelope };
+  };
+  entitiesPeople: {
+    path: Readonly<Record<string, never>>;
+    query: Readonly<Record<string, never>>;
+    body: W.PersonLookup;
     responses: { 200: W.EntitiesEnvelope };
   };
   entitiesPersons: {

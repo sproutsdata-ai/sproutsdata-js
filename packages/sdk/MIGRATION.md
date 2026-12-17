@@ -9,6 +9,19 @@ A quick way to find what needs changing is to upgrade and run the TypeScript com
 every change below is a type error. The few that are not (a default that changed, a value that
 is now a string) are marked **Behaviour change**.
 
+## SPROUTSDATA_API_KEY
+
+**Next release.** The key is read from `SPROUTSDATA_API_KEY` and the base URL from
+`SPROUTSDATA_BASE_URL`, the product's name. `SPROUTS_API_KEY` and `SPROUTS_BASE_URL`, which 0.1
+and 0.2 read, still work when the new names are unset, with a deprecation warning, until 1.0:
+
+```bash
+# 0.2
+export SPROUTS_API_KEY=sk_dsp_live_<your-key>
+# Now
+export SPROUTSDATA_API_KEY=sk_dsp_live_<your-key>
+```
+
 ## Credits → USD
 
 **0.2.0.** The API now prices everything in US dollars, and so does the SDK. One credit was one
@@ -121,17 +134,17 @@ const client = new SproutsData({ apiKey, dangerouslyAllowBrowser: true });
 // Now: on your server only.
 import { SproutsData } from 'sproutsdata';
 
-const client = new SproutsData(); // reads SPROUTS_API_KEY
+const client = new SproutsData(); // reads SPROUTSDATA_API_KEY
 ```
 
 `defaultHeaders` still refuses `Origin` and `Referer`, for the same reason.
 
 ### Environment variables
 
-The key is read from `SPROUTS_API_KEY` and the base URL from `SPROUTS_BASE_URL`, the names the
-docs and the dashboard's code samples use. `SPROUTSDATA_API_KEY` and `SPROUTSDATA_BASE_URL`,
-which 0.0.1 read, still work when the new names are unset, with a deprecation warning, until
-1.0. `DSP_API_KEY` and `DSP_BASE_URL` are no longer read: rename them.
+The key is read from `SPROUTSDATA_API_KEY` and the base URL from `SPROUTSDATA_BASE_URL`, the
+names 0.0.1 read, so nothing changes for you here. (0.1 and 0.2 read `SPROUTS_API_KEY` and
+`SPROUTS_BASE_URL`; see "SPROUTSDATA_API_KEY" above.) `DSP_API_KEY` and `DSP_BASE_URL` are no
+longer read: rename them.
 
 ### No `integration` option
 

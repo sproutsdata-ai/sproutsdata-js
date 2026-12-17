@@ -100,7 +100,7 @@ npm run e2e:examples   # every example in examples/ against the local stack
 npm run smoke:live     # scripts/smoke-live.mjs: the checks in spec/smoke/checks.json
 ```
 
-`smoke:live` reads `SPROUTS_API_KEY` (and `SPROUTS_BASE_URL`, if set).
+`smoke:live` reads `SPROUTSDATA_API_KEY` (and `SPROUTSDATA_BASE_URL`, if set).
 Several checks are billed, and every key is charged, so the script ends by
 printing the credits the run spent.
 

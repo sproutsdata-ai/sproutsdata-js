@@ -6,7 +6,7 @@
  * fewest records first (the smallest change to the ask). `topic` there means the query's topic. A
  * search that finds nothing is free.
  *
- *   export SPROUTS_API_KEY=sk_dsp_live_<your-key>
+ *   export SPROUTSDATA_API_KEY=sk_dsp_live_<your-key>
  *   node examples/relax-search.ts
  */
 

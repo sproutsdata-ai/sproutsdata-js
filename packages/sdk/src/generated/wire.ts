@@ -3679,9 +3679,9 @@ export interface ResolvedSearch {
   readonly semantic_scope: "company" | "person" | (string & {}) | null;
   readonly sort: readonly Readonly<Record<string, string>>[];
   /**
-   * Applied filters whose field fewer than 5% of records hold, thinnest first:
-   * a small count may reflect missing data rather than a narrow ask. Companies
-   * and people only.
+   * Applied filters with low coverage (few records hold their field), thinnest
+   * first: a small count may reflect missing data rather than a narrow ask.
+   * Companies and people only.
    */
   readonly sparse_filters: readonly SparseFilter[];
 }
@@ -4393,7 +4393,7 @@ export type SourceCorpus =
   | (string & {});
 
 /**
- * An applied filter whose field few records hold.
+ * An applied filter with low coverage: few records hold its field.
  */
 export interface SparseFilter {
   /**
@@ -4401,18 +4401,14 @@ export interface SparseFilter {
    */
   readonly filter: string;
   /**
-   * Records of that type in the index.
+   * The filter as a person reads it.
    */
-  readonly of: number;
+  readonly label: string;
   /**
-   * Records of that type holding the filter's field.
+   * No record of that type holds the field, so the filter empties the search.
    */
-  readonly populated: number;
+  readonly no_data: boolean;
   readonly record_type: "company" | "person" | (string & {});
-  /**
-   * `populated` / `of`, 0 to 1: the most this search can reach.
-   */
-  readonly share: number;
 }
 
 export interface SubdepartmentCount {

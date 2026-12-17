@@ -1,5 +1,35 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- The API key is read from `SPROUTSDATA_API_KEY`, and the base URL from
+  `SPROUTSDATA_BASE_URL`, the product's name. The README, the guides and the examples say so.
+
+### Deprecated
+
+- `SPROUTS_API_KEY` and `SPROUTS_BASE_URL`: still read when the new names are unset, with a
+  deprecation warning, until 1.0. Rename them `SPROUTSDATA_API_KEY` and `SPROUTSDATA_BASE_URL`.
+
+### Fixed
+
+- `SparseFilter` and the tools' `SparseFilterNote` (each `resolved_search.sparse_filters` row)
+  are typed as the API sends them, `{filter, label, record_type, no_data}`. They were typed
+  with `populated`, `of` and `share`, which the API no longer sends (always `undefined`), and
+  without `label` and `no_data`.
+
+### Added
+
+- `client.entities.people(...)`, which looks people up at `/v1/entities/people`, the route's
+  new name. Same params and answer as `persons`.
+- The AI-framework lookup tool calls `entities.people` for people.
+
+### Changed
+
+- `client.entities.persons(...)` is `people` under its old name. It keeps calling
+  `/v1/entities/persons`, which the API still serves, and keeps working unchanged.
+
 ## 0.2.0 — 2026-12-15
 
 Everything is priced in US dollars (one credit was one cent, so no amount changes). Nothing

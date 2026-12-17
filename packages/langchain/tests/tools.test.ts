@@ -256,8 +256,8 @@ describe('a client from a second copy of sproutsdata', () => {
 
 describe('construction', () => {
   it('throws on a missing key where the tools are made, not in the run', () => {
-    vi.stubEnv('SPROUTS_API_KEY', '');
     vi.stubEnv('SPROUTSDATA_API_KEY', '');
+    vi.stubEnv('SPROUTS_API_KEY', '');
     expect(() => sproutsDataTools()).toThrow(ClientValidationError);
   });
 

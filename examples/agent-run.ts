@@ -6,7 +6,7 @@
  * `WaitTimeoutError` (holding the last state) if it takes too long. Runs need a key with the
  * `dsp.agents.*` scopes, which a key does not have by default.
  *
- *   export SPROUTS_API_KEY=sk_dsp_live_<your-key>
+ *   export SPROUTSDATA_API_KEY=sk_dsp_live_<your-key>
  *   node examples/agent-run.ts
  */
 

@@ -37,7 +37,7 @@ type Lookup = (entities: SproutsData['entities'], plan: LookupPlan, extra: Extra
 /** Each category's `client.entities` method: a `Record` over the category union, so none is missing. */
 const LOOKUPS: Readonly<Record<LookupCategory, Lookup>> = {
   company: (entities, { ids, by }, extra) => entities.companies({ ids, ...byOf(by, COMPANY_BY), ...extra }),
-  person: (entities, { ids, by, employers }, extra) => entities.persons({ ids: withEmployers(ids, employers), ...byOf(by, PERSON_BY), ...extra }),
+  person: (entities, { ids, by, employers }, extra) => entities.people({ ids: withEmployers(ids, employers), ...byOf(by, PERSON_BY), ...extra }),
   patent: (entities, { ids }, extra) => entities.patents({ ids, ...extra }),
   trend: (entities, { ids }, extra) => entities.trends({ ids, ...extra }),
   academic_report: (entities, { ids }, extra) => entities.academicReports({ ids, ...extra }),

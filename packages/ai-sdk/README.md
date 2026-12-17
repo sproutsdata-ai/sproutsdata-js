@@ -27,7 +27,7 @@ import { raiseSproutsDataErrors, sproutsDataTools } from '@sproutsdata.ai/ai-sdk
 
 const { text } = await generateText({
   model: 'anthropic/claude-sonnet-5-5',
-  tools: sproutsDataTools(), // reads SPROUTS_API_KEY (and SPROUTS_BASE_URL, if set)
+  tools: sproutsDataTools(), // reads SPROUTSDATA_API_KEY (and SPROUTSDATA_BASE_URL, if set)
   stopWhen: [stepCountIs(5), raiseSproutsDataErrors],
   prompt: 'Find VPs of Marketing at fintech companies in Germany.',
 });
@@ -55,7 +55,7 @@ import { SproutsData } from 'sproutsdata';
 import { sproutsDataTools } from '@sproutsdata.ai/ai-sdk';
 
 const withClient = sproutsDataTools({ client: new SproutsData({ timeoutMs: 30_000 }) });
-const withSettings = sproutsDataTools({ apiKey: process.env.SPROUTS_API_KEY, maxRetries: 3 });
+const withSettings = sproutsDataTools({ apiKey: process.env.SPROUTSDATA_API_KEY, maxRetries: 3 });
 console.log(Object.keys(withClient), Object.keys(withSettings));
 ```
 

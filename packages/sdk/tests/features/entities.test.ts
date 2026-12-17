@@ -106,6 +106,17 @@ describe('entities', () => {
     expect(recordsOf(hit)).toHaveLength(hit.matches.length);
   });
 
+  it('people looks up at /v1/entities/people, and persons still at the old path', async () => {
+    const r = rig([recorded('entities_people', 'by_li_url'), recorded('entities_persons', 'by_li_url')]);
+    const entities = new Entities(r.transport);
+    const people = await entities.people({ ids: ['https://www.linkedin.com/in/x'], by: 'li_url' });
+    const persons = await entities.persons({ ids: ['https://www.linkedin.com/in/x'], by: 'li_url' });
+    expect(r.sent.map((s) => s.url.pathname.split('/v1')[1])).toEqual(['/entities/people', '/entities/persons']);
+    expect(r.body(0)).toEqual(r.body(1));
+    assertValidRequest('entities_people', r.body(0));
+    expect(people).toEqual(persons);
+  });
+
   it('N8: a person name carries its employer', async () => {
     const r = rig([recorded('entities_persons', 'by_name_with_employer')]);
     const answer = await new Entities(r.transport).persons({ ids: [{ name: 'Alex Example', company: 'example-1.de' }], by: 'name' });

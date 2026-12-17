@@ -83,6 +83,7 @@
       "endpoints": [
         "POST /v1/entities/companies",
         "POST /v1/entities/persons",
+        "POST /v1/entities/people",
         "POST /v1/entities/patents",
         "POST /v1/entities/news",
         "POST /v1/entities/trends",
@@ -94,6 +95,7 @@
       "python": [
         "entities.companies",
         "entities.persons",
+        "entities.people",
         "entities.patents",
         "entities.news",
         "entities.trends",
@@ -105,6 +107,7 @@
       "js": [
         "entities.companies",
         "entities.persons",
+        "entities.people",
         "entities.patents",
         "entities.news",
         "entities.trends",

@@ -43,7 +43,7 @@ console.log(page.meta.charged_usd);
 ```
 
 The key does not decide which deployment answers. The SDK talks to
-`https://api.sproutsdata.ai`; to point it elsewhere, set `SPROUTS_BASE_URL`
+`https://api.sproutsdata.ai`; to point it elsewhere, set `SPROUTSDATA_BASE_URL`
 or `baseUrl`.
 
 ## Scopes
@@ -85,7 +85,7 @@ A call that needs a workspace throws `WorkspaceRequiredError`, a subclass of
 ## Lifecycle
 
 - The secret is shown once, when the key is created. Store it in a secrets
-  manager and inject it as `SPROUTS_API_KEY`. Never commit it.
+  manager and inject it as `SPROUTSDATA_API_KEY`. Never commit it.
 - A revoked or rotated key stops working everywhere within seconds.
 - Keys can be rotated. Rotating a key issues a new key with the same name,
   scopes, environment and lifetime, and revokes the old one at the same
@@ -108,7 +108,7 @@ import { AuthenticationError, PermissionDeniedError } from 'sproutsdata';
 try {
   await client.balance.retrieve();
 } catch (err) {
-  if (err instanceof AuthenticationError) console.error('Check SPROUTS_API_KEY', err.requestId);
+  if (err instanceof AuthenticationError) console.error('Check SPROUTSDATA_API_KEY', err.requestId);
   else if (err instanceof PermissionDeniedError) console.error('This key lacks dsp.usage.read', err.requestId);
   else throw err;
 }
@@ -156,8 +156,8 @@ What the SDK does to keep the key safe:
 import { SproutsData } from 'sproutsdata';
 
 const client = new SproutsData({
-  apiKey: 'sk_dsp_live_<your-key>', // default: SPROUTS_API_KEY
-  baseUrl: 'https://api.sproutsdata.ai', // default: SPROUTS_BASE_URL, then this
+  apiKey: 'sk_dsp_live_<your-key>', // default: SPROUTSDATA_API_KEY
+  baseUrl: 'https://api.sproutsdata.ai', // default: SPROUTSDATA_BASE_URL, then this
   timeoutMs: 60_000, // per attempt
   maxRetries: 2, // see Errors and retries
   defaultHeaders: { 'X-Team': 'growth' }, // added to every request
@@ -168,15 +168,15 @@ const client = new SproutsData({
 
 | Option | Environment variable | Default |
 |---|---|---|
-| `apiKey` | `SPROUTS_API_KEY` | none: required |
-| `baseUrl` | `SPROUTS_BASE_URL` | `https://api.sproutsdata.ai` |
+| `apiKey` | `SPROUTSDATA_API_KEY` | none: required |
+| `baseUrl` | `SPROUTSDATA_BASE_URL` | `https://api.sproutsdata.ai` |
 | `timeoutMs` | | `120000` |
 | `maxRetries` | | `2` |
 | `defaultHeaders` | | none |
 | `fetch` | | the global `fetch` |
 | `onResponse` | | none |
 
-An option wins over the environment. The older `SPROUTSDATA_API_KEY` and `SPROUTSDATA_BASE_URL`
+An option wins over the environment. The older `SPROUTS_API_KEY` and `SPROUTS_BASE_URL`
 are still read when the new names are unset, with a deprecation warning; they
 stop being read at 1.0.
 

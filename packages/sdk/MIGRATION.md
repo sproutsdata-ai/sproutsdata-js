@@ -11,7 +11,7 @@ is now a string) are marked **Behaviour change**.
 
 ## SPROUTSDATA_API_KEY
 
-**Next release.** The key is read from `SPROUTSDATA_API_KEY` and the base URL from
+**0.3.0.** The key is read from `SPROUTSDATA_API_KEY` and the base URL from
 `SPROUTSDATA_BASE_URL`, the product's name. `SPROUTS_API_KEY` and `SPROUTS_BASE_URL`, which 0.1
 and 0.2 read, still work when the new names are unset, with a deprecation warning, until 1.0:
 
@@ -84,6 +84,7 @@ the endpoints their paths (`/v1/credits`).
 
 ## Contents
 
+- [SPROUTSDATA_API_KEY](#sproutsdata_api_key) (0.3.0)
 - [Credits → USD](#credits--usd) (0.2.0)
 - [Requirements](#requirements)
 - [The client](#the-client)

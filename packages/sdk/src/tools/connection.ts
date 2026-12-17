@@ -14,9 +14,9 @@ import { ClientValidationError, SproutsData } from '../index.js';
 export interface ConnectionOptions {
   /** The client to call through, used as it is. The settings below then must be unset. */
   readonly client?: SproutsData | undefined;
-  /** Defaults to the `SPROUTS_API_KEY` environment variable. */
+  /** Defaults to the `SPROUTSDATA_API_KEY` environment variable. */
   readonly apiKey?: string | undefined;
-  /** Defaults to `SPROUTS_BASE_URL`, then production. */
+  /** Defaults to `SPROUTSDATA_BASE_URL`, then production. */
   readonly baseUrl?: string | undefined;
   /** Time budget per attempt, in milliseconds. */
   readonly timeoutMs?: number | undefined;

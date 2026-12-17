@@ -5,7 +5,7 @@
  * ```ts
  * import { sproutsDataTools } from '@sproutsdata.ai/langchain';
  *
- * const tools = sproutsDataTools(); // reads SPROUTS_API_KEY
+ * const tools = sproutsDataTools(); // reads SPROUTSDATA_API_KEY
  * ```
  *
  * A thin layer over the `sproutsdata` SDK. The tools (`sprouts_search`,

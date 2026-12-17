@@ -307,14 +307,14 @@ are on `err.headers`.
 
 ## Troubleshooting
 
-**"No API key" at construction.** `SPROUTS_API_KEY` is not set in the
+**"No API key" at construction.** `SPROUTSDATA_API_KEY` is not set in the
 process that runs (a common miss in containers and CI). Pass `apiKey`
 explicitly to confirm, then fix the environment.
 
 **401 on every call, and the key looks right.** `auth.invalid_key` means the key
 was read but is not valid: it may be revoked, rotated or expired (a revocation applies
 within seconds). `auth.unauthorized` means no key reached the API: check that
-`SPROUTS_API_KEY` is set where the code runs.
+`SPROUTSDATA_API_KEY` is set where the code runs.
 
 **403 on `balance.retrieve()` while `search()` works.** The key lacks
 `dsp.usage.read`. See the [scope table](authentication.md#scopes).

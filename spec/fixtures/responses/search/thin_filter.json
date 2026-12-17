@@ -12,7 +12,7 @@
     "columns": null,
     "degradation": [
       {
-        "detail": "`revenue` is held by only 2.0% of companies (246 of 12,345), so this search can reach at most that share. A small answer may reflect missing data rather than a narrow ask.",
+        "detail": "Revenue has low coverage: few companies have it on record, so this search may find fewer than exist.",
         "impact": "recall",
         "reason": "sparse_filter",
         "source_corpus": "gtm_index"
@@ -52,10 +52,9 @@
       "sparse_filters": [
         {
           "filter": "revenue",
-          "of": 12345,
-          "populated": 246,
-          "record_type": "company",
-          "share": 0.0199
+          "label": "Revenue",
+          "no_data": false,
+          "record_type": "company"
         }
       ]
     },

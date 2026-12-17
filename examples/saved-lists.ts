@@ -7,7 +7,7 @@
  * free; adding records, reading them and exporting them charge a paid workspace the lookup price
  * once for each record it sees whole (a free workspace sees the card fields, free).
  *
- *   export SPROUTS_API_KEY=sk_dsp_live_<your-key>
+ *   export SPROUTSDATA_API_KEY=sk_dsp_live_<your-key>
  *   node examples/saved-lists.ts
  */
 

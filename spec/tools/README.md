@@ -160,8 +160,8 @@ Search and look-alike:
   in `shaping.json` → `resolved_filters_skipped`, are left out of `filters`),
   and `{"filters": {}, "source": "none", "conflicts": []}` when the response had
   none. It is never dropped. When `resolved_search.sparse_filters` is non-empty,
-  it is added as is under `sparse_filters` (`{filter, record_type, populated,
-  of, share}`, thinnest first); otherwise the key is absent. Likewise, when
+  it is added as is under `sparse_filters` (`{filter, label, record_type,
+  no_data}`, thinnest first); otherwise the key is absent. Likewise, when
   `resolved_search.anchor_matches` is non-empty (a look-alike's company names, each with
   the company it became and whether that is `exact`), it is added as is under
   `anchor_matches`.

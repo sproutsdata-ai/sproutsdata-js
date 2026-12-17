@@ -19,7 +19,7 @@ the [migration guide](packages/sdk/MIGRATION.md).
 
 ```sh
 npm install sproutsdata
-export SPROUTS_API_KEY=sk_dsp_live_<your-key>
+export SPROUTSDATA_API_KEY=sk_dsp_live_<your-key>
 ```
 
 Node.js 22.12.0 or newer (or Deno, Bun or an edge runtime); no runtime
@@ -34,7 +34,7 @@ Search, then fetch the full record behind the first row:
 ```ts
 import { SproutsData, entityHit, lookupRef, recordsOf } from 'sproutsdata';
 
-const client = new SproutsData(); // reads SPROUTS_API_KEY
+const client = new SproutsData(); // reads SPROUTSDATA_API_KEY
 
 const page = await client.search({ query: 'fintech companies in Germany', mode: 'auto', limit: 10 });
 console.log(page.total, page.total_is_estimate ? 'matches (at least)' : 'matches');
@@ -119,7 +119,7 @@ Redirects are never followed. See [Errors and retries](docs/errors.md).
 
 ## Configuration
 
-`apiKey` / `SPROUTS_API_KEY`, `baseUrl` / `SPROUTS_BASE_URL` (default
+`apiKey` / `SPROUTSDATA_API_KEY`, `baseUrl` / `SPROUTSDATA_BASE_URL` (default
 `https://api.sproutsdata.ai`, `https://` only), `timeoutMs` (default 120
 seconds), `maxRetries`, `defaultHeaders`, `fetch` and `onResponse`. See
 [Authentication](docs/authentication.md#configuration).

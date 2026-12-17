@@ -77,7 +77,7 @@ describe.skipIf(STACK === undefined)('phase 5, live', () => {
     const offTopic = await sdk.search({ query: 'quantum sensing', filters: { industry: { include: ['Mining'] } }, limit: 1 });
     expect(thin.degradation.map((d) => d.reason)).toEqual(['sparse_filter']);
     expect(thin.resolved_search?.sparse_filters[0]?.filter).toBe('revenue');
-    expect(thin.resolved_search?.sparse_filters[0]?.share).toBeLessThan(0.05);
+    expect(thin.resolved_search?.sparse_filters[0]?.no_data).toBe(false);
     expect(offTopic.degradation.map((d) => d.reason)).toEqual(['topic_not_required']);
     expect(thin.meta.credits_balance).not.toBeNull();
   });

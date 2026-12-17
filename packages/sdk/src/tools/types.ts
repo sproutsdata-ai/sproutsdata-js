@@ -171,16 +171,14 @@ export interface InterpretedAs {
   readonly anchor_matches?: readonly unknown[];
 }
 
-/** One thin filter, as `resolved_search.sparse_filters` reports it. */
+/** One thin filter, as `resolved_search.sparse_filters` reports it: named, never measured. */
 export interface SparseFilterNote {
   readonly filter: string;
+  /** The filter as a person reads it (`Revenue`). */
+  readonly label: string;
   readonly record_type: string;
-  /** Records of that type holding the filter's field. */
-  readonly populated: number;
-  /** Records of that type in the index. */
-  readonly of: number;
-  /** `populated` / `of`, 0 to 1. */
-  readonly share: number;
+  /** No record of that type holds the field, so the filter empties the search. */
+  readonly no_data: boolean;
 }
 
 /** A `sprouts_search` or `sprouts_similar` result. */

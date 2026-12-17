@@ -11,7 +11,7 @@ first — revocation is effective immediately — then report.
 
 ## How these packages handle your API key
 
-- The key is read from the `apiKey` option or the `SPROUTS_API_KEY`
+- The key is read from the `apiKey` option or the `SPROUTSDATA_API_KEY`
   environment variable, and is sent only in the `X-API-Key` request header.
   Neither `defaultHeaders` nor per-call `headers` can override that header, in
   any casing.

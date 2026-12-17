@@ -3,8 +3,8 @@
 // scripts/smoke.py. The checks are named in spec/smoke/checks.json (vendored from sproutsdata-py),
 // and the script refuses to run if its checks and that file differ, so both report one list.
 //
-//   export SPROUTS_API_KEY=sk_dsp_live_<your-key>
-//   export SPROUTS_BASE_URL=<origin>     # optional; production otherwise
+//   export SPROUTSDATA_API_KEY=sk_dsp_live_<your-key>
+//   export SPROUTSDATA_BASE_URL=<origin>     # optional; production otherwise
 //   npm run build && node scripts/smoke-live.mjs
 //
 // Several checks are billed, and every key is charged (test keys were retired), so the run ends by

@@ -123,8 +123,8 @@ describe('the key', () => {
   });
 
   it('missing, throws where the retriever is built', () => {
-    vi.stubEnv('SPROUTS_API_KEY', '');
     vi.stubEnv('SPROUTSDATA_API_KEY', '');
+    vi.stubEnv('SPROUTS_API_KEY', '');
     expect(() => new SproutsDataRetriever()).toThrow(/No API key/);
   });
 

@@ -44,13 +44,13 @@ The package ships ESM and CommonJS builds, with types for both.
 ## Configure
 
 ```sh
-export SPROUTS_API_KEY=sk_dsp_live_<your-key>
+export SPROUTSDATA_API_KEY=sk_dsp_live_<your-key>
 ```
 
 ```ts
 import { SproutsData } from 'sproutsdata';
 
-const client = new SproutsData(); // reads SPROUTS_API_KEY
+const client = new SproutsData(); // reads SPROUTSDATA_API_KEY
 ```
 
 Every option, the environment variables and what the constructor refuses are

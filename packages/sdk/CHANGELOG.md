@@ -2,6 +2,23 @@
 
 ## Unreleased
 
+### Changed
+
+- The API key is read from `SPROUTSDATA_API_KEY`, and the base URL from
+  `SPROUTSDATA_BASE_URL`, the product's name. The README, the guides and the examples say so.
+
+### Deprecated
+
+- `SPROUTS_API_KEY` and `SPROUTS_BASE_URL`: still read when the new names are unset, with a
+  deprecation warning, until 1.0. Rename them `SPROUTSDATA_API_KEY` and `SPROUTSDATA_BASE_URL`.
+
+### Fixed
+
+- `SparseFilter` and the tools' `SparseFilterNote` (each `resolved_search.sparse_filters` row)
+  are typed as the API sends them, `{filter, label, record_type, no_data}`. They were typed
+  with `populated`, `of` and `share`, which the API no longer sends (always `undefined`), and
+  without `label` and `no_data`.
+
 ### Added
 
 - `client.entities.people(...)`, which looks people up at `/v1/entities/people`, the route's

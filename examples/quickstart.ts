@@ -1,13 +1,13 @@
 /**
  * Search, then fetch the full record behind the first result: the smallest useful program.
  *
- *   export SPROUTS_API_KEY=sk_dsp_live_<your-key>
+ *   export SPROUTSDATA_API_KEY=sk_dsp_live_<your-key>
  *   node examples/quickstart.ts
  */
 
 import { entityHit, InsufficientFundsError, lookupRef, recordsOf, SproutsData } from 'sproutsdata';
 
-const client = new SproutsData(); // reads SPROUTS_API_KEY
+const client = new SproutsData(); // reads SPROUTSDATA_API_KEY
 
 try {
   const page = await client.search({ query: 'fintech companies in Germany', limit: 10 });

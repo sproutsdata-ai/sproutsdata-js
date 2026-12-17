@@ -32,7 +32,7 @@ import { sproutsDataTools } from '@sproutsdata.ai/langchain';
 
 declare const chatModel: BaseChatModel; // any chat model that supports tool calling
 
-// Reads SPROUTS_API_KEY (and SPROUTS_BASE_URL, if set).
+// Reads SPROUTSDATA_API_KEY (and SPROUTSDATA_BASE_URL, if set).
 const tools = sproutsDataTools();
 const byName = new Map(tools.map((tool) => [tool.name, tool]));
 const model = chatModel.bindTools?.(tools);
@@ -69,7 +69,7 @@ const client = new SproutsData({ timeoutMs: 30_000 });
 const tools = sproutsDataTools({ client });
 const retriever = new SproutsDataRetriever({ client, k: 5 });
 
-const fromSettings = sproutsDataTools({ apiKey: process.env.SPROUTS_API_KEY, maxRetries: 3 });
+const fromSettings = sproutsDataTools({ apiKey: process.env.SPROUTSDATA_API_KEY, maxRetries: 3 });
 console.log(tools.length, fromSettings.length, retriever.k);
 ```
 

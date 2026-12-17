@@ -274,7 +274,7 @@ is. A framework that builds its own client from settings uses `resolveClient`:
 import { SproutsData } from 'sproutsdata';
 import { resolveClient, type ConnectionOptions } from 'sproutsdata/tools';
 
-const fromSettings: ConnectionOptions = { apiKey: process.env.SPROUTS_API_KEY, timeoutMs: 30_000 };
+const fromSettings: ConnectionOptions = { apiKey: process.env.SPROUTSDATA_API_KEY, timeoutMs: 30_000 };
 const built = resolveClient(fromSettings); // a new client from the settings
 
 const given = resolveClient({ client: new SproutsData() }); // the same client, as it is

@@ -1,5 +1,5 @@
 {
-  "description": "A company search with a filter few records hold. The API names it in a `sparse_filter` degradation (a caveat) and puts its numbers in `resolved_search.sparse_filters`, which `interpreted_as` carries as `sparse_filters`; an answer without thin filters has no such key.",
+  "description": "A company search with a filter few records hold. The API names it in a `sparse_filter` degradation (a caveat) and in `resolved_search.sparse_filters`, which `interpreted_as` carries as `sparse_filters`; an answer without thin filters has no such key.",
   "tool": "sprouts_search",
   "options": {},
   "arguments": {
@@ -29,7 +29,7 @@
       "columns": null,
       "degradation": [
         {
-          "detail": "`last_funding_date` is held by only 2.0% of companies (246 of 12,345), so this search can reach at most that share. A small answer may reflect missing data rather than a narrow ask.",
+          "detail": "Last funding date has low coverage: few companies have it on record, so this search may find fewer than exist.",
           "impact": "recall",
           "reason": "sparse_filter",
           "source_corpus": "gtm_index"
@@ -65,10 +65,9 @@
         "sparse_filters": [
           {
             "filter": "last_funding_date",
-            "of": 12345,
-            "populated": 246,
+            "label": "Last funding date",
             "record_type": "company",
-            "share": 0.0199
+            "no_data": false
           }
         ]
       },
@@ -136,15 +135,14 @@
       "sparse_filters": [
         {
           "filter": "last_funding_date",
-          "of": 12345,
-          "populated": 246,
+          "label": "Last funding date",
           "record_type": "company",
-          "share": 0.0199
+          "no_data": false
         }
       ]
     },
     "caveats": [
-      "sparse_filter: `last_funding_date` is held by only 2.0% of companies (246 of 12,345), so this search can reach at most that share. A small answer may reflect missing data rather than a narrow ask. (impact: recall)"
+      "sparse_filter: Last funding date has low coverage: few companies have it on record, so this search may find fewer than exist. (impact: recall)"
     ],
     "suggestion": null,
     "request_id": "1eba56061d814472b4e5e056d4baa4b8"

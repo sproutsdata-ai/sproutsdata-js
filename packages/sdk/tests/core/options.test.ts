@@ -16,15 +16,15 @@ describe('options', () => {
   it('resolve from the options first, then the environment', () => {
     const resolved = resolveOptions({ apiKey: FIXTURE_KEY, baseUrl: 'https://api.example.com/', timeoutMs: 5, maxRetries: 0 });
     expect([resolved.baseUrl, resolved.timeoutMs, resolved.maxRetries]).toEqual(['https://api.example.com', 5, 0]);
-    vi.stubEnv('SPROUTS_API_KEY', FIXTURE_KEY);
-    vi.stubEnv('SPROUTS_BASE_URL', 'http://localhost:8001');
+    vi.stubEnv('SPROUTSDATA_API_KEY', FIXTURE_KEY);
+    vi.stubEnv('SPROUTSDATA_BASE_URL', 'http://localhost:8001');
     expect(resolveOptions().baseUrl).toBe('http://localhost:8001');
     expect(typeof resolveOptions().fetch).toBe('function');
   });
 
   it('read a deprecated variable with one warning', () => {
     const warn = vi.spyOn(process, 'emitWarning').mockImplementation(() => undefined);
-    vi.stubEnv('SPROUTSDATA_API_KEY', FIXTURE_KEY);
+    vi.stubEnv('SPROUTS_API_KEY', FIXTURE_KEY);
     expect(resolveOptions().apiKey).toBe(FIXTURE_KEY);
     expect(resolveOptions().apiKey).toBe(FIXTURE_KEY);
     expect(warn).toHaveBeenCalledTimes(1);
@@ -33,7 +33,7 @@ describe('options', () => {
   it.each([undefined, '', 'sk_other_live_abc', 'sk_dsp_prod_abc', `sk_dsp_live_${'x'.repeat(200)}`])(
     'refuse a key the API could not have issued: %s',
     (apiKey) => {
-      vi.stubEnv('SPROUTS_API_KEY', '');
+      vi.stubEnv('SPROUTSDATA_API_KEY', '');
       expect(() => resolveOptions(apiKey === undefined ? {} : { apiKey })).toThrow(ClientValidationError);
     },
   );

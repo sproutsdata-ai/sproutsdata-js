@@ -22,13 +22,13 @@ in `tools/` and the behavioural cases in `conformance/`.
 ## 2026-12-17 — A thin filter is named, not measured
 
 - **openapi.json**: `SparseFilter` (each row of `resolved_search.sparse_filters`) is
-  `{filter, label, record_type, no_data}`, as dsp-backend sends it since a935c67:
+  `{filter, label, record_type, no_data}`, as the API sends it since 14 December:
   `populated`, `of` and `share` are gone; `label` is the filter as a person reads it and
   `no_data` says no record holds the field (the filter empties the search). The
   `sparse_filter` degradation's `detail` names the filter instead of measuring it.
 - **fixtures/responses/search/thin_filter** and **tools/fixtures/search_thin_filter**: the
   same answers in the new shape, converted by hand from the earlier recordings (the
-  backend's own wording and labels); to be re-recorded on the next e2e run.
+  API's own wording and labels); to be re-recorded on the next e2e run.
 
 ---
 

@@ -1,8 +1,8 @@
 {
   "source": "sproutsdata-py/spec",
-  "source_commit": "e07dd3712e65290993f2c78d082fd84a20170ce4",
+  "source_commit": "f64661bb75d9bfa065b138ba9039fe7736470247",
   "files": {
-    "CHANGELOG.md": "6a12a803fe4dbccd72bce34e125e8941ea19a4b972cad4fb124f7b9a9b13bb46",
+    "CHANGELOG.md": "5baa54e2eaaf1492dcb5e754c6d4c5e73528b6128b1c3753d6a4a6574e2d5ffb",
     "conformance/README.md": "ea37eb4d56cf38b7c954b1ece34d28d643d1f67e494fe7bd1ddec0ac1811c092",
     "conformance/cases/envelope/api-key-header.json": "fbac53a796f451f6ca5aba3f2ed6fbbae85e1c9e5f2441293a8c1ac2fc524b8f",
     "conformance/cases/envelope/export-202-is-a-job.json": "78c8730857c698285445c8c97321c8e311ffac59e60b535f7cd03a052c24c12d",

@@ -1,11 +1,19 @@
 # Changelog
 
-## Unreleased
+## 0.3.0 — 2026-12-17
+
+### Added
+
+- `client.entities.people(...)`, which looks people up at `/v1/entities/people`, the route's
+  new name. Same params and answer as `persons`.
+- The AI-framework lookup tool calls `entities.people` for people.
 
 ### Changed
 
 - The API key is read from `SPROUTSDATA_API_KEY`, and the base URL from
   `SPROUTSDATA_BASE_URL`, the product's name. The README, the guides and the examples say so.
+- `client.entities.persons(...)` is `people` under its old name. It keeps calling
+  `/v1/entities/persons`, which the API still serves, and keeps working unchanged.
 
 ### Deprecated
 
@@ -17,18 +25,7 @@
 - `SparseFilter` and the tools' `SparseFilterNote` (each `resolved_search.sparse_filters` row)
   are typed as the API sends them, `{filter, label, record_type, no_data}`. They were typed
   with `populated`, `of` and `share`, which the API no longer sends (always `undefined`), and
-  without `label` and `no_data`.
-
-### Added
-
-- `client.entities.people(...)`, which looks people up at `/v1/entities/people`, the route's
-  new name. Same params and answer as `persons`.
-- The AI-framework lookup tool calls `entities.people` for people.
-
-### Changed
-
-- `client.entities.persons(...)` is `people` under its old name. It keeps calling
-  `/v1/entities/persons`, which the API still serves, and keeps working unchanged.
+  without `label` and `no_data`. Code that reads those three fields no longer compiles.
 
 ## 0.2.0 — 2026-12-15
 

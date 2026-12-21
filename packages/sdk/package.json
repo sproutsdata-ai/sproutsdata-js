@@ -3,7 +3,7 @@
   "version": "0.3.0",
   "description": "Official JavaScript/TypeScript SDK for the SproutsData API: search, look-alike, entity lookups, relationships, org charts, agent runs, saved lists and exports, credits, usage history and feedback.",
   "license": "MIT",
-  "author": "SproutsData <support@sprouts.ai>",
+  "author": "SproutsData <support@sproutsdata.ai>",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/sproutsdata-ai/sproutsdata-js.git",

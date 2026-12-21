@@ -2,7 +2,7 @@
 
 ## Reporting a vulnerability
 
-Email **security@sprouts.ai** with a description, reproduction steps, and the
+Email **security@sproutsdata.ai** with a description, reproduction steps, and the
 `request_id` of any relevant API call. Do not open a public issue.
 
 Never paste an API key into an issue, a pull request, a discussion, or a log

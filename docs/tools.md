@@ -100,10 +100,10 @@ import { SproutsData } from 'sproutsdata';
 import { Toolset, toJson } from 'sproutsdata/tools';
 
 const tools = new Toolset(new SproutsData());
-const sprouts: readonly string[] = tools.toolNames;
+const sproutsdataTools: readonly string[] = tools.toolNames;
 
 async function answer(call: { readonly name: string; readonly arguments: string }): Promise<string> {
-  if (sprouts.includes(call.name)) return toJson(await tools.run(call.name, call.arguments));
+  if (sproutsdataTools.includes(call.name)) return toJson(await tools.run(call.name, call.arguments));
   return JSON.stringify({ error: `no tool named ${call.name}` });
 }
 console.log(await answer({ name: 'sprouts_search', arguments: '{"query":"payments companies in Germany"}' }));

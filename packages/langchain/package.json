@@ -3,7 +3,7 @@
   "version": "0.3.0",
   "description": "The SproutsData tools (search, look-alike and entity lookup) and search retriever for LangChain.",
   "license": "MIT",
-  "author": "SproutsData <support@sprouts.ai>",
+  "author": "SproutsData <support@sproutsdata.ai>",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/sproutsdata-ai/sproutsdata-js.git",

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.1 — 2026-12-24
+
+### Changed
+
+- The package metadata's contact address is `support@sproutsdata.ai`, off the old domain. The
+  code is unchanged.
+
 ## 0.3.0 — 2026-12-17
 
 ### Added

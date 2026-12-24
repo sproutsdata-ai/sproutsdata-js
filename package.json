@@ -46,7 +46,7 @@
     "ajv-formats": "3.0.1",
     "dependency-cruiser": "^18.7.2",
     "eslint": "^10.14.0",
-    "miniflare": "^4.20260730.0",
+    "miniflare": "^5.20261210.1",
     "publint": "^0.3.25",
     "semver": "^7.8.6",
     "size-limit": "^14.3.0",

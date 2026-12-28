@@ -92,36 +92,46 @@ function availableMilli(wallet: { readonly available: number }): bigint {
   return typeof usd === 'string' ? usdToMilli(usd) : creditsToMilli(wallet.available);
 }
 
+/** Whose work is paid for: the platform's calls, a Tools run, or enrichment (lookups and jobs). */
+type Spender = 'platform' | 'tools' | 'enrichment';
+
+/**
+ * The free wallet `spender`'s work may spend, before the paid one: Tools runs and, since
+ * 28 Dec 2026, enrichment spend the free marketplace balance; every other call the free platform one.
+ */
+function freeWallet<T>(wallets: { readonly free_platform: T; readonly free_marketplace: T }, spender: Spender): T {
+  return spender === 'tools' || spender === 'enrichment' ? wallets.free_marketplace : wallets.free_platform;
+}
+
 /**
  * Whether `usd` US dollars (a decimal string such as `'0.05'`, compared exactly, never as a float)
  * can be spent now on `spender`'s work: compared with what the wallets that work may draw on have
  * available (their balance, less what is reserved and any debt). The platform's calls (search,
- * lookups, look-alikes, enrichment, org charts, relationships, agent runs) spend the free platform
- * balance, then the paid balance (`global`); Tools runs (`'tools'`) the free marketplace balance,
- * then the paid balance. Neither spends the other's free balance, so the total `available_usd` can
- * be more than either may spend. A balance without `wallets` is compared with `available_usd`.
+ * lookups, look-alikes, org charts, relationships, agent runs) spend the free platform balance, then
+ * the paid balance (`global`); Tools runs (`'tools'`) and enrichment (`'enrichment'`) the free
+ * marketplace balance, then the paid balance. Neither spends the other's free balance, so the total
+ * `available_usd` can be more than either may spend. A balance without `wallets` is compared with
+ * `available_usd`.
  *
  * @throws {ClientValidationError} `usd` is not a decimal string with at most five decimal places.
  */
-export function canAffordUsd(balance: W.CreditsOut, usd: string, spender: 'platform' | 'tools' = 'platform'): boolean {
+export function canAffordUsd(balance: W.CreditsOut, usd: string, spender: Spender = 'platform'): boolean {
   const wanted = usdToMilli(usd);
   // Typed as always there, but an answer from before the wallets has none.
   const given: unknown = Reflect.get(balance, 'wallets');
   if (typeof given !== 'object' || given === null) return availableMilli(balance) >= wanted;
   const { wallets } = balance;
-  const free = spender === 'tools' ? wallets.free_marketplace : wallets.free_platform;
-  return availableMilli(free) + availableMilli(wallets.global) >= wanted;
+  return availableMilli(freeWallet(wallets, spender)) + availableMilli(wallets.global) >= wanted;
 }
 
 /**
  * @deprecated Use `canAffordUsd` (one old credit is one cent). Whether `credits` can be spent now on
  * `spender`'s work, compared with the old credit figures.
  */
-export function canAfford(balance: W.CreditsOut, credits: number, spender: 'platform' | 'tools' = 'platform'): boolean {
+export function canAfford(balance: W.CreditsOut, credits: number, spender: Spender = 'platform'): boolean {
   // Typed as always there, but an answer from before the wallets has none.
   const given: unknown = Reflect.get(balance, 'wallets');
   if (typeof given !== 'object' || given === null) return balance.available >= credits;
   const { wallets } = balance;
-  const free = spender === 'tools' ? wallets.free_marketplace : wallets.free_platform;
-  return free.available + wallets.global.available >= credits;
+  return freeWallet(wallets, spender).available + wallets.global.available >= credits;
 }

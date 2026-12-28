@@ -2,7 +2,7 @@
   "body": {
     "code": "tools.not_priced",
     "instance": "/tools/v1/runs",
-    "next_step": "Choose another tool, or contact Sprouts support to enable this one.",
+    "next_step": "Choose another tool, or contact SproutsData support to enable this one.",
     "request_id": "8c09e0294a31400dab105e1a8a17895c",
     "status": 503,
     "title": "Tool not available",

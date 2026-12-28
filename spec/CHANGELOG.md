@@ -10,6 +10,30 @@ in `tools/` and the behavioural cases in `conformance/`.
 
 ---
 
+## 2026-12-29 — Enrichment spends the free marketplace balance
+
+- **Behaviour, no file changed:** enrichment (lookups and jobs) spends the free marketplace
+  balance first, then the paid balance, as Tools runs do. It no longer spends the free
+  platform balance, so a workspace holding only free platform balance gets `402
+  credits.insufficient` on enrichment, though its total is above zero. `POST
+  /v1/credits/quote` with `operation: "enrichment"` counts the free marketplace and paid
+  balances in `available` and `covered`. Routes, fields, wallet names and prices are
+  unchanged.
+- **openapi.json** keeps its earlier export: the API's `WalletsOut` description now says
+  this, and the next export brings it.
+
+---
+
+## 2026-12-21 — The old domain is gone, mailboxes included
+
+- **public-text.json** (version 4): `brand misspelling` now matches every use of the old
+  domain. Its two mailboxes were the last allowed uses; security reports and support now go
+  to `security@sproutsdata.ai` and `support@sproutsdata.ai`.
+- **fixtures/responses/tools_start_run/not_priced**: `next_step` reads "contact SproutsData
+  support", as the API says it now.
+
+---
+
 ## 2026-12-17 — The key is `SPROUTSDATA_API_KEY`
 
 - **defaults.json**: `env.api_key` is `SPROUTSDATA_API_KEY` and `env.base_url`

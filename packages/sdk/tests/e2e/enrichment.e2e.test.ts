@@ -12,7 +12,9 @@ import { randomUUID } from 'node:crypto';
 
 import { describe, expect, it } from 'vitest';
 
-import { ClientValidationError, ConflictError, InvalidRequestError, NotFoundError, PermissionDeniedError, ResultsExpiredError } from '../../src/core/errors.js';
+import { ClientValidationError, ConflictError, InsufficientFundsError, InvalidRequestError, NotFoundError, PermissionDeniedError, ResultsExpiredError } from '../../src/core/errors.js';
+import { usdToMilli } from '../../src/core/money.js';
+import { canAffordUsd } from '../../src/resources/helpers.js';
 import { collect } from '../support/rig.js';
 import { client, raw, setting, STACK } from './stack.js';
 
@@ -82,6 +84,39 @@ describe.skipIf(STACK === undefined)('enrichment, live', () => {
     await expect(sdk.enrichment.lookup(wrong)).rejects.toThrow(ClientValidationError);
     await expect(sdk.enrichment.lookup(wrong)).rejects.toThrow('accounts are enriched for');
     expect((await raw('POST', '/v1/enrichment/lookups', wrong)).status).toBe(422);
+  });
+
+  it('enrichment spends the free marketplace and paid balances, never the free platform one', async () => {
+    // The free workspace holds its sign-up credits only, split by the ledger's default: 80% free
+    // platform, 20% free marketplace. Since 28 Dec 2026 enrichment spends free marketplace, then
+    // paid; search spends free platform, then paid.
+    const sdk = client();
+    const balance = await sdk.balance.retrieve(); // also what the backend last knew
+    const wallets = balance.wallets;
+    const available = (wallet: { readonly available_usd?: string | null }) => usdToMilli(wallet.available_usd ?? '0');
+    const mayEnrich = available(wallets.free_marketplace) + available(wallets.global);
+    const maySearch = available(wallets.free_platform) + available(wallets.global);
+    expect(maySearch > mayEnrich && mayEnrich > 0n).toBe(true);
+
+    // An email and a phone number are $0.10 a row: one row more than enrichment may pay for.
+    const fields = ['EMAIL', 'PHONE'] as const;
+    const rows = Number(mayEnrich / usdToMilli('0.10')) + 1;
+    const quote = await sdk.balance.quote({ operation: 'enrichment', rows, fields });
+    if (quote.usd === null) throw new Error('the quote has no price in dollars');
+    const price = usdToMilli(quote.usd);
+    expect(mayEnrich < price && price <= maySearch).toBe(true);
+    expect(quote.covered).toBe(false);
+    expect(usdToMilli(quote.available_usd ?? '')).toBe(mayEnrich);
+    expect(canAffordUsd(balance, quote.usd, 'enrichment')).toBe(false);
+    expect(canAffordUsd(balance, quote.usd)).toBe(true); // what search may spend would cover it
+
+    const items = Array.from({ length: rows }, (_, i) => ({ full_name: `Ada Example ${String(i)}`, company_domain: `example-${String(i)}.de` }));
+    const refused = await sdk.enrichment.create({ items, fields, name: 'e2e' }).catch((err: unknown) => err);
+    expect(refused).toBeInstanceOf(InsufficientFundsError);
+    const { requiredUsd, availableUsd } = refused as InsufficientFundsError;
+    expect([usdToMilli(requiredUsd ?? ''), usdToMilli(availableUsd ?? '')]).toEqual([price, mayEnrich]);
+    const after = await sdk.balance.retrieve();
+    expect(after.available_usd).toBe(balance.available_usd); // refused before anything was held
   });
 
   it('a key with the default scopes cannot enrich', async () => {

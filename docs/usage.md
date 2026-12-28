@@ -43,13 +43,14 @@ if (balance.available_usd !== null) console.log(formatUsd(usdToMilli(balance.ava
 deprecated credits (one credit is one cent).
 
 `wallets` breaks the totals down: `global` (funds added), `free_platform` and
-`free_marketplace` (free allowances). Search, lookups, look-alikes, enrichment,
-org charts, relationships and agent runs spend the free platform allowance
-first, then global funds; Tools runs spend the free marketplace allowance first,
-then global funds. `canAffordUsd(balance, usd)` compares a dollar amount with
-what the platform's calls may spend (`free_platform` and `global`);
-`canAffordUsd(balance, usd, 'tools')` with what a Tools run may
-(`free_marketplace` and `global`). It compares exactly, and throws
+`free_marketplace` (free allowances). Search, lookups, look-alikes, org charts,
+relationships and agent runs spend the free platform allowance first, then
+global funds; Tools runs and, since 28 Dec 2026, enrichment spend the free
+marketplace allowance first, then global funds, never the free platform one.
+`canAffordUsd(balance, usd)` compares a dollar amount with what the platform's
+calls may spend (`free_platform` and `global`); `canAffordUsd(balance, usd,
+'tools')` and `canAffordUsd(balance, usd, 'enrichment')` with what a Tools run
+or enrichment may (`free_marketplace` and `global`). It compares exactly, and throws
 `ClientValidationError` for an amount that is not a dollar string with at most
 five decimal places. Funds are added in the dashboard, $10 at the least, and
 have no fixed expiry.

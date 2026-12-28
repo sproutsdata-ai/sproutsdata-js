@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.2 — 2026-12-29
+
+### Fixed
+
+- `canAffordUsd` and `canAfford` answer for enrichment. Since 28 Dec 2026 enrichment spends
+  the free marketplace balance, then the paid balance, and never the free platform one: pass
+  `'enrichment'` as the spender (`canAffordUsd(balance, quote.usd, 'enrichment')`). Without
+  it the helpers still count the free platform balance, which enrichment can no longer spend.
+  `'platform'` (the default) and `'tools'` are unchanged.
+
 ## 0.3.1 — 2026-12-24
 
 ### Changed

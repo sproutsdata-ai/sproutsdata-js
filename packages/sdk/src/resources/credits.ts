@@ -15,10 +15,11 @@ export class Balance extends Resource {
    * totals add up: `global` (the paid balance), `free_platform` and `free_marketplace`.
    * `canAffordUsd(balance, '0.05')` compares an amount with what the platform's calls may spend
    * (the free platform and paid balances; `canAffordUsd(balance, '0.05', 'tools')` for a Tools
-   * run: the free marketplace and paid balances). A `frozen` wallet spends nothing until
-   * SproutsData unfreezes it; a billed call then throws `WalletFrozenError`. `stale` says the
-   * balance was read from a cache while the ledger was unreachable. The credit figures (`balance`,
-   * `available`, ...; one credit is one cent) are still sent, and are deprecated.
+   * run and `'enrichment'` for enrichment: the free marketplace and paid balances). A `frozen`
+   * wallet spends nothing until SproutsData unfreezes it; a billed call then throws
+   * `WalletFrozenError`. `stale` says the balance was read from a cache while the ledger was
+   * unreachable. The credit figures (`balance`, `available`, ...; one credit is one cent) are
+   * still sent, and are deprecated.
    */
   async retrieve(options?: RequestOptions): Promise<W.CreditsOut> {
     return this.json('creditsRetrieve', {}, options);

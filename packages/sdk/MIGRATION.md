@@ -420,7 +420,7 @@ The credits answer has a new shape, and `credits.usage()` is gone.
 | 0.0.1 | Now |
 |---|---|
 | `credits.retrieve()` returning `platform`, `scope`, `allocated`, `shared`, `spendable`, `as_of` | `balance.retrieve()` returning `balance_usd`, `reserved_usd`, `available_usd`, `debt_usd`, `status`, `has_paid`, `rate_card`, `stale` |
-| `spendable` | `available_usd` (the balance, less what is reserved and any debt), the total of the three `wallets`; `canAffordUsd(balance, usd)` compares with what the platform's calls may spend (`free_platform` and `global`), `canAffordUsd(balance, usd, 'tools')` with what a Tools run may (`free_marketplace` and `global`) |
+| `spendable` | `available_usd` (the balance, less what is reserved and any debt), the total of the three `wallets`; `canAffordUsd(balance, usd)` compares with what the platform's calls may spend (`free_platform` and `global`), `canAffordUsd(balance, usd, 'tools')` or `'enrichment'` with what a Tools run or enrichment may (`free_marketplace` and `global`) |
 | `allocated.expires_at` | No equivalent: funds have no fixed expiry |
 | `credits.usage({ granularity, from, to })` (this key's spend) | `balance.transactions()` / `iterTransactions()` for the ledger; `history.list()` and `history.metrics()` for calls and daily totals |
 

@@ -159,14 +159,27 @@ describe('credits', () => {
   it('K1: canAfford counts only the wallets the work may spend', () => {
     const wallet = (available: number) => ({ balance: available, reserved: 0, available, balance_usd: null, reserved_usd: null, available_usd: null });
     const base = recordedBody<CreditsOut>('credits_retrieve', 'balance');
-    // 10 bought, 5 free for the platform's calls, 100 free for Tools runs only.
+    // 10 bought, 5 free for the platform's calls, 100 free for Tools runs and enrichment only.
     const balance: CreditsOut = { ...base, balance: 115, reserved: 0, available: 115, wallets: { global: wallet(10), free_platform: wallet(5), free_marketplace: wallet(100) } };
     expect(canAfford(balance, 15)).toBe(true);
     expect(canAfford(balance, 16)).toBe(false); // the marketplace's free credits do not pay for a search
     expect(canAfford(balance, 110, 'tools')).toBe(true);
     expect(canAfford(balance, 111, 'tools')).toBe(false);
+    expect(canAfford(balance, 110, 'enrichment')).toBe(true);
+    expect(canAfford(balance, 111, 'enrichment')).toBe(false);
     const { wallets: _wallets, ...before } = balance; // an answer from before the wallets
     expect(canAfford(before as CreditsOut, 115)).toBe(true);
+  });
+
+  it('K1: enrichment never counts the free platform balance', () => {
+    // Since 28 Dec 2026 enrichment spends free marketplace, then paid: a workspace holding only
+    // free platform credits cannot enrich, however large its total.
+    const wallet = (usd: string, credits: number) => ({ balance: credits, reserved: 0, available: credits, balance_usd: usd, reserved_usd: '0', available_usd: usd });
+    const base = recordedBody<CreditsOut>('credits_retrieve', 'balance');
+    const balance: CreditsOut = { ...base, balance: 100, reserved: 0, available: 100, wallets: { global: wallet('0', 0), free_platform: wallet('1.00', 100), free_marketplace: wallet('0', 0) } };
+    expect(canAffordUsd(balance, '1.00')).toBe(true);
+    expect(canAffordUsd(balance, '0.01', 'enrichment')).toBe(false);
+    expect(canAfford(balance, 1, 'enrichment')).toBe(false);
   });
 
   it('K4: a quote sends what was set and reads the price', async () => {
@@ -242,6 +255,8 @@ describe('credits', () => {
     // The free marketplace wallet has no dollar twin here: its 1 credit is read as $0.01.
     expect(canAffordUsd(balance, '8.84', 'tools')).toBe(true);
     expect(canAffordUsd(balance, '8.84001', 'tools')).toBe(false);
+    expect(canAffordUsd(balance, '8.84', 'enrichment')).toBe(true); // free marketplace and paid, as Tools
+    expect(canAffordUsd(balance, '8.84001', 'enrichment')).toBe(false);
     expect(() => canAffordUsd(balance, '0.000001')).toThrow(ClientValidationError);
     expect(() => canAffordUsd(balance, 'ten')).toThrow(ClientValidationError);
     const { wallets: _wallets, ...before } = balance; // an answer from before the wallets

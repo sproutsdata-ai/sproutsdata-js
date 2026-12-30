@@ -90,7 +90,9 @@ console.log(page.resolved_search?.filters);
   how) and a `match_score` under 1; `total_exact` counts the exact rows and
   `total` counts both. `partial_matches: false` asks for exact matches only.
 - `category: 'auto'` lets the question pick the category; it takes only
-  `query`, `mode`, `partial_matches`, `fields`, `limit` and `cursor`.
+  `query`, `mode`, `partial_matches`, `marketplace`, `fields`, `limit` and `cursor`.
+  `marketplace: true` lets it answer a question no category holds with live public
+  data, charged at the source's price.
 - Company and person searches take the typed `DiscoverFilters`; each document
   category takes its own filter type and refuses `DiscoverFilters`.
 - The SDK checks every request against the server's models before sending it,

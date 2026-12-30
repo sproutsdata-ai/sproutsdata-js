@@ -143,6 +143,7 @@ try {
 | `ConflictError` | 409 `idempotency.conflict` | The `idempotencyKey` was used today for a different request; nothing was charged | Send the new request under a new key |
 | `RateLimitError` | 429 `quota.burst_exceeded` | Over a per-minute limit. `limit`, `window`, `operation`, `scope` | Wait `retryAfter` seconds (the SDK already did, within the cap) |
 | `RateLimitError` | 429 `credits.free_daily_cap` | A workspace that has never bought credits has spent its daily free credits for this action. Nothing was charged. `err.extra` holds `action`, `daily_cap_credits`, `used_credits` and `resets_at`; `retryAfter` is the seconds to the next UTC midnight. Thrown at once, never retried | Wait for `resets_at`, or buy credits (no daily limit) |
+| `RateLimitError` | 429 `credits.free_paused` | Free balance is paused for the day for new workspaces that have never added funds. Nothing was charged. `err.extra.resets_at` says when it works again. Thrown at once, never retried | Wait for `resets_at`, or add funds |
 | `ConcurrencyLimitError` | 429 `quota.concurrency_exceeded` | The key already has as many agent runs going as it may (two), the workspace as many as it may across its keys (four), or the engine is full; `err.extra.scope` says which. A `RateLimitError`, thrown at once | Follow or cancel a run, then start again |
 | `InternalServerError` | 500 `internal` | An unexpected server error, after the work began | Retried where a repeat is free or carries its key; otherwise the message says it may have been charged. Quote `requestId` if it persists |
 | `FeatureNotAvailableError` | 501 `not_implemented` | The server cannot do this yet (today: listing runs) | Not transient |
@@ -173,13 +174,13 @@ belongs to one class:
 | Class | Operations | Repeating it |
 |---|---|---|
 | `safe` | every read but `lists.items`, `runs.cancel`, `enrichment.cancel`, `balance.quote`, `feedback.votes.cast`, `lists.rename`, `lists.removeItems`, `exports.download` | costs nothing and changes nothing the first call did not |
-| `billed` | `lists.addItems`, `lists.items`, `lists.export`, `searchExport`, `runs.create` | may charge again, and reads no key: the record calls charge for the records they show **before** unlocking them, and every `runs.create` starts a new run |
+| `billed` | `lists.addItems`, `lists.items`, `lists.export`, `searchExport`, `runs.create`, `search` with `marketplace: true` | may charge again: the record calls charge for the records they show **before** unlocking them, every `runs.create` starts a new run, and a live source is charged by its own run, which a search's key does not name |
 | `keyed` | `search`, `similar`, `entities.*`, `relationships.find` / `reach` / `institutions` / `ask`, `orgChart.retrieve` / `departments` / `locations` / `people`, `enrichment.create`, `enrichment.lookup`, `feedback.create` | is recognised by its `Idempotency-Key`: a billed call is charged once |
 | `once` | `lists.create`, `lists.delete` | makes a second list (409), or answers 404 for the list the first call deleted |
 
 | Failure | `safe` | `billed` | `keyed` | `once` |
 |---|---|---|---|---|
-| 429 `quota.concurrency_exceeded`, 503 `credits.refused` | raise | raise | raise | raise |
+| 429 `quota.concurrency_exceeded`, `credits.free_daily_cap` or `credits.free_paused`, 503 `credits.refused` | raise | raise | raise | raise |
 | 504 `upstream.timeout` | retry | **raise** | retry | **raise** |
 | Never sent: connection refused, DNS failure, connect timeout | retry | retry | retry | retry |
 | Sent, no answer: a timeout, a dropped connection, a gateway's 408, 502 or 504 | retry | **raise** | retry | **raise** |

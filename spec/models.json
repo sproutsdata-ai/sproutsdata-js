@@ -2858,6 +2858,15 @@
           }
         },
         {
+          "default": false,
+          "description": "Off unless you send `true`. When none of SproutsData's own data answers the question (a product's price, reviews, a share price, a public register), answer it with live public data from the Tools marketplace: `results` hold the records and `marketplace` names the source. **Charged only then**: $0.001 for picking the source and its Tools price for up to 10 records; a source that fails or finds nothing is free, and another is tried. A question our data answers is an ordinary search. An API key also needs the `dsp.tools.write` scope: without it `true` is refused.",
+          "name": "marketplace",
+          "required": false,
+          "type": {
+            "prim": "boolean"
+          }
+        },
+        {
           "default": "auto",
           "name": "mode",
           "required": false,
@@ -5948,6 +5957,7 @@
         "no_match",
         "topic_not_required",
         "sparse_filter",
+        "still_running",
         "anchor_not_exact"
       ]
     },
@@ -6267,6 +6277,20 @@
             "union": [
               {
                 "ref": "TermsFilter"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "current_role_started",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "ref": "DateBound"
               },
               {
                 "prim": "null"
@@ -9986,6 +10010,7 @@
         "tenure",
         "years_worked",
         "last_job_changed",
+        "current_role_started",
         "linkedin_connections"
       ]
     },
@@ -13576,6 +13601,170 @@
       "values": [
         "published_date",
         "obtained_at"
+      ]
+    },
+    "MarketplaceAnswer": {
+      "additional": false,
+      "description": "Where a marketplace answer came from, and what the source was charged.",
+      "direction": "output",
+      "fields": [
+        {
+          "description": "What the source's data cost. `meta` has what picking the source cost.",
+          "name": "charged_usd",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        },
+        {
+          "description": "The tool's run: `GET /tools/v1/runs/{run_id}`.",
+          "name": "run_id",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        },
+        {
+          "description": "The site or register that answered.",
+          "name": "source",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "status",
+          "required": true,
+          "type": {
+            "ref": "MarketplaceStatus"
+          }
+        },
+        {
+          "name": "tool_id",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        },
+        {
+          "description": "Every source tried, in order.",
+          "name": "tried",
+          "required": false,
+          "type": {
+            "array": {
+              "ref": "SourceTried"
+            }
+          }
+        },
+        {
+          "description": "The page it was read on, when it has one.",
+          "name": "url",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        }
+      ],
+      "kind": "object",
+      "origin": "api",
+      "schema": "MarketplaceAnswer"
+    },
+    "MarketplaceSource": {
+      "additional": false,
+      "description": "One live source a run used.",
+      "direction": "output",
+      "fields": [
+        {
+          "default": 0.0,
+          "description": "What its runs were charged, in dollars.",
+          "name": "charged_usd",
+          "required": false,
+          "type": {
+            "prim": "number"
+          }
+        },
+        {
+          "default": 0,
+          "name": "records",
+          "required": false,
+          "type": {
+            "prim": "integer"
+          }
+        },
+        {
+          "default": 0,
+          "name": "runs",
+          "required": false,
+          "type": {
+            "prim": "integer"
+          }
+        },
+        {
+          "description": "The site or register the data came from.",
+          "name": "source",
+          "required": true,
+          "type": {
+            "prim": "string"
+          }
+        },
+        {
+          "description": "The tool, as the Tools catalog names it.",
+          "name": "tool_id",
+          "required": true,
+          "type": {
+            "prim": "string"
+          }
+        }
+      ],
+      "kind": "object",
+      "origin": "api",
+      "schema": "MarketplaceSource"
+    },
+    "MarketplaceStatus": {
+      "direction": "output",
+      "kind": "enum",
+      "origin": "api",
+      "schema": "MarketplaceStatus",
+      "values": [
+        "answered",
+        "nothing_found",
+        "running",
+        "no_source"
       ]
     },
     "MatchAllEntityFilter": {
@@ -18644,6 +18833,15 @@
           }
         },
         {
+          "default": false,
+          "description": "`agent_run` only: the run may use live sources (`marketplace: true` on the run). The quote then adds `marketplace_budget`, and `covered` counts it.",
+          "name": "marketplace",
+          "required": false,
+          "type": {
+            "prim": "boolean"
+          }
+        },
+        {
           "name": "operation",
           "required": true,
           "type": {
@@ -18743,7 +18941,7 @@
           }
         },
         {
-          "description": "Whether `available` covers this quote; `null` when not known.",
+          "description": "Whether the balance covers this quote, `marketplace_budget` included; `null` when not known.",
           "name": "covered",
           "required": false,
           "type": {
@@ -18763,6 +18961,36 @@
           "required": true,
           "type": {
             "prim": "number"
+          }
+        },
+        {
+          "description": "The most the run's live sources may cost on top of `credits`, in credits: held when the run starts, and what they do not use is released when it ends. `null` unless `marketplace` was asked for.",
+          "name": "marketplace_budget",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "number"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        },
+        {
+          "description": "`marketplace_budget` in US dollars, as an exact decimal string.",
+          "name": "marketplace_budget_usd",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
           }
         },
         {
@@ -20816,7 +21044,8 @@
         "market_report",
         "trend",
         "funding_round",
-        "job_opening"
+        "job_opening",
+        "marketplace"
       ]
     },
     "ResultCategoryInput": {
@@ -20834,7 +21063,8 @@
         "market_report",
         "trend",
         "funding_round",
-        "job_opening"
+        "job_opening",
+        "marketplace"
       ]
     },
     "RevenueRange": {
@@ -20971,6 +21201,21 @@
             "union": [
               {
                 "prim": "integer"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        },
+        {
+          "description": "For a search the marketplace answered: its source, as served. Read its rows again, free, with `GET /tools/v1/runs/{run_id}`.",
+          "name": "marketplace",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "ref": "MarketplaceAnswer"
               },
               {
                 "prim": "null"
@@ -21395,6 +21640,15 @@
           }
         },
         {
+          "default": false,
+          "description": "Optional, off unless you turn it on. Lets the run use live public data SproutsData does not hold (app ratings, reviews, company registers, public contracts, share prices) through the Tools marketplace. **Each tool run is charged on top of the run**, at its Tools price for up to 10 records, from a budget locked when it starts: quick $0.18, basic $0.36, standard and auto $0.69, detailed $1.95, maximum $4.74. What is not used is released when it ends, and a run that needs no tool pays for none. A balance that does not cover the run and its budget is refused (402). Each value says where it came from (a row's `sources`), and the run lists what it used (`marketplace`). An API key also needs the `dsp.tools.write` scope.",
+          "name": "marketplace",
+          "required": false,
+          "type": {
+            "prim": "boolean"
+          }
+        },
+        {
           "constraints": {
             "maxLength": 4000,
             "minLength": 1
@@ -21524,6 +21778,16 @@
           }
         },
         {
+          "description": "The live sources the run used, when it was started with `marketplace: true`. They are charged as they run and are not part of `credits_charged`, which is the run's own price.",
+          "name": "marketplace",
+          "required": false,
+          "type": {
+            "array": {
+              "ref": "MarketplaceSource"
+            }
+          }
+        },
+        {
           "name": "meta",
           "required": true,
           "type": {
@@ -21602,7 +21866,7 @@
           }
         },
         {
-          "description": "The answer's extra columns in order, when the run adds any: each is `{name, description, source}`, and its value sits on every row under `name`.",
+          "description": "The answer's extra columns in order, when the run adds any: each is `{name, description, source}`, and its value sits on every row under `name`. One the run's effort did not fill also has `empty_reason`, which says what effort fills it.",
           "name": "columns",
           "required": false,
           "type": {
@@ -21690,6 +21954,7 @@
           }
         },
         {
+          "description": "The rows. A row holding anything SproutsData does not itself hold lists it in `sources`: each `{column, kind, name, tool_id, url, as_of}`, where `kind` is `marketplace` or `web`, `name` the site, `url` the page when there is one, `as_of` the day it was read, and `column` the value it gave (`null`: the source named the company itself).",
           "name": "results",
           "required": true,
           "type": {
@@ -22343,6 +22608,21 @@
           }
         },
         {
+          "description": "Set when a search with no `category` was answered with live public data. `results` are then the source's records, each under `record`.",
+          "name": "marketplace",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "ref": "MarketplaceAnswer"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        },
+        {
           "name": "meta",
           "required": true,
           "type": {
@@ -22644,7 +22924,7 @@
     },
     "SearchSuggestion": {
       "additional": false,
-      "description": "Advisory, never an error.\n\n- ``kind: \"search\"``: a different ``category`` would probably answer this better.\n- ``kind: \"relax\"``: the search found nothing, and the same search without one of its filters\n  finds something. ``without`` lists those filters, fewest records first (the smallest change\n  to the ask). Only on an empty first page, when no ``search`` suggestion applies;\n  ``category`` is null.",
+      "description": "Advisory, never an error.\n\n- ``kind: \"search\"``: a different ``category`` would probably answer this better.\n- ``kind: \"agent\"``: no single search answers this, whatever the category: it needs several\n  steps or more than one data source, so an agent run (``POST /v1/agents/runs``) fits;\n  ``category`` is null.\n- ``kind: \"relax\"``: the search found nothing, and the same search without one of its filters\n  finds something. ``without`` lists those filters, fewest records first (the smallest change\n  to the ask). Only on an empty first page, when no ``search`` or ``agent`` suggestion applies;\n  ``category`` is null.",
       "direction": "output",
       "fields": [
         {
@@ -22670,6 +22950,9 @@
             "union": [
               {
                 "literal": "search"
+              },
+              {
+                "literal": "agent"
               },
               {
                 "literal": "relax"
@@ -23341,6 +23624,39 @@
         "fundings",
         "job_openings"
       ]
+    },
+    "SourceTried": {
+      "additional": false,
+      "direction": "output",
+      "fields": [
+        {
+          "description": "`answered`, `nothing_found`, `failed`, `refused` or `running`. Only `answered` is charged.",
+          "name": "outcome",
+          "required": true,
+          "type": {
+            "prim": "string"
+          }
+        },
+        {
+          "description": "The site or register.",
+          "name": "source",
+          "required": true,
+          "type": {
+            "prim": "string"
+          }
+        },
+        {
+          "description": "The tool, as the Tools catalog names it.",
+          "name": "tool_id",
+          "required": true,
+          "type": {
+            "prim": "string"
+          }
+        }
+      ],
+      "kind": "object",
+      "origin": "api",
+      "schema": "SourceTried"
     },
     "SparseFilter": {
       "additional": false,
@@ -24109,6 +24425,22 @@
       "origin": "api",
       "schema": "ToolDetail"
     },
+    "ToolFailureReason": {
+      "description": "Why a `failed` run failed, for the person who started it. Branch on it; the run's error says the same in words. Reasons may be added.",
+      "direction": "output",
+      "kind": "enum",
+      "origin": "api",
+      "schema": "ToolFailureReason",
+      "values": [
+        "source_blocked",
+        "page_not_found",
+        "source_changed",
+        "timed_out",
+        "input_not_supported",
+        "tool_unavailable",
+        "source_error"
+      ]
+    },
     "ToolGroupDetail": {
       "additional": false,
       "direction": "output",
@@ -24385,6 +24717,14 @@
           }
         },
         {
+          "description": "The price in words: `$0.03 per 10 records`. `from $0.03 per 10 records`: the tool has several prices and `usd` is the lowest, so a run may be charged more, never past its quote's `max_usd`. Absent on a tool with no price.",
+          "name": "label",
+          "required": false,
+          "type": {
+            "prim": "string"
+          }
+        },
+        {
           "name": "max_credits",
           "required": true,
           "type": {
@@ -24469,7 +24809,7 @@
         {
           "description": "`max_credits` in US dollars, as an exact decimal string (`\"0.00595\"`).",
           "name": "max_usd",
-          "required": false,
+          "required": true,
           "type": {
             "union": [
               {
@@ -24621,6 +24961,20 @@
           "required": true,
           "type": {
             "prim": "string"
+          }
+        },
+        {
+          "name": "reason",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "ref": "ToolFailureReason"
+              },
+              {
+                "prim": "null"
+              }
+            ]
           }
         }
       ],
@@ -25232,9 +25586,16 @@
     },
     "ToolUsage": {
       "additional": false,
-      "description": "Deprecated: runs and credit figures per tool and UTC day from the Tools service's own records, not what was charged. Tools usage is read at `/v1/usage/*` (`action` `dsp.tools.run`).",
+      "description": "Retired: answers `410 tools.usage_retired`. What Tools runs were charged is read with every other call's, at `/v1/usage/*` (`action` `dsp.tools.run`) and `/v1/credits/transactions`.",
       "direction": "output",
       "fields": [
+        {
+          "name": "charged_usd",
+          "required": true,
+          "type": {
+            "prim": "string"
+          }
+        },
         {
           "name": "credits_charged",
           "required": true,
@@ -25256,6 +25617,13 @@
           "required": true,
           "type": {
             "prim": "number"
+          }
+        },
+        {
+          "name": "price_usd",
+          "required": true,
+          "type": {
+            "prim": "string"
           }
         },
         {
@@ -25298,6 +25666,13 @@
       "direction": "output",
       "fields": [
         {
+          "name": "charged_usd",
+          "required": true,
+          "type": {
+            "prim": "string"
+          }
+        },
+        {
           "name": "credits_charged",
           "required": true,
           "type": {
@@ -25317,6 +25692,13 @@
           "required": true,
           "type": {
             "prim": "number"
+          }
+        },
+        {
+          "name": "price_usd",
+          "required": true,
+          "type": {
+            "prim": "string"
           }
         },
         {
@@ -27213,7 +27595,7 @@
     },
     "WalletsOut": {
       "additional": false,
-      "description": "The workspace's three wallets. Search, lookups, enrichment, org charts, relationships and\nagent runs spend free platform credits first, then global; Tools spend free marketplace\ncredits first, then global. Bought credits are global.",
+      "description": "The workspace's three wallets. Search, lookups, org charts, relationships and agent runs\nspend free platform credits first, then global; Tools and enrichment spend free marketplace\ncredits first, then global. Bought credits are global.",
       "direction": "output",
       "fields": [
         {

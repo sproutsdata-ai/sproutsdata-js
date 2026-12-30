@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.4.0 — 2026-12-30
+
+### Added
+
+- Live public data, off unless you ask. `search({ category: 'auto', query, marketplace: true })`
+  answers a question none of SproutsData's own data does (a product's price, reviews, a share
+  price): the answer's `marketplace` names the source and what it was charged.
+  `runs.create({ query, marketplace: true })` lets an agent run use such sources, and lists them
+  on the run's `marketplace`. `balance.quote({ operation: 'agent_run', effort, marketplace: true })`
+  adds the budget they may spend (`marketplace_budget_usd`). Both calls need the
+  `dsp.tools.write` scope.
+- `DiscoverFilters.current_role_started`: when a person began the job they hold now.
+- A search `suggestion` of kind `agent`; a failed Tools run's `reason`; a tool price's `label`
+  ("from $0.03 per 10 records" when a tool has several prices). `tools.runs.list({ status })`
+  takes several statuses separated by commas.
+- The error codes `credits.free_paused` (`RateLimitError`, never retried) and
+  `tools.usage_retired` (`FeatureNotAvailableError`).
+
+### Changed
+
+- A search sent with `marketplace: true` that may have run is thrown, not repeated: its live
+  source is charged by its own run, so a repeat could be charged again. Every other search is
+  retried with its `Idempotency-Key`, as before.
+
 ## 0.3.2 — 2026-12-29
 
 ### Fixed

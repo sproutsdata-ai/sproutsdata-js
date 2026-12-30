@@ -699,6 +699,12 @@
             "title": "Limit",
             "type": "integer"
           },
+          "marketplace": {
+            "default": false,
+            "description": "Off unless you send `true`. When none of SproutsData's own data answers the question (a product's price, reviews, a share price, a public register), answer it with live public data from the Tools marketplace: `results` hold the records and `marketplace` names the source. **Charged only then**: $0.001 for picking the source and its Tools price for up to 10 records; a source that fails or finds nothing is free, and another is tried. A question our data answers is an ordinary search. An API key also needs the `dsp.tools.write` scope: without it `true` is refused.",
+            "title": "Marketplace",
+            "type": "boolean"
+          },
           "mode": {
             "$ref": "#/components/schemas/SearchMode",
             "default": "auto"
@@ -2116,6 +2122,7 @@
           "no_match",
           "topic_not_required",
           "sparse_filter",
+          "still_running",
           "anchor_not_exact"
         ],
         "title": "DegradationReason",
@@ -2351,6 +2358,16 @@
             "anyOf": [
               {
                 "$ref": "#/components/schemas/TermsFilter"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "current_role_started": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DateBound"
               },
               {
                 "type": "null"
@@ -4336,6 +4353,7 @@
           "tenure",
           "years_worked",
           "last_job_changed",
+          "current_role_started",
           "linkedin_connections"
         ],
         "title": "FilterName",
@@ -6866,6 +6884,133 @@
         "title": "MarketReportSortField",
         "type": "string"
       },
+      "MarketplaceAnswer": {
+        "description": "Where a marketplace answer came from, and what the source was charged.",
+        "properties": {
+          "charged_usd": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What the source's data cost. `meta` has what picking the source cost.",
+            "title": "Charged Usd"
+          },
+          "run_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The tool's run: `GET /tools/v1/runs/{run_id}`.",
+            "title": "Run Id"
+          },
+          "source": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The site or register that answered.",
+            "title": "Source"
+          },
+          "status": {
+            "$ref": "#/components/schemas/MarketplaceStatus"
+          },
+          "tool_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tool Id"
+          },
+          "tried": {
+            "description": "Every source tried, in order.",
+            "items": {
+              "$ref": "#/components/schemas/SourceTried"
+            },
+            "title": "Tried",
+            "type": "array"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The page it was read on, when it has one.",
+            "title": "Url"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "title": "MarketplaceAnswer",
+        "type": "object"
+      },
+      "MarketplaceSource": {
+        "description": "One live source a run used.",
+        "properties": {
+          "charged_usd": {
+            "default": 0.0,
+            "description": "What its runs were charged, in dollars.",
+            "title": "Charged Usd",
+            "type": "number"
+          },
+          "records": {
+            "default": 0,
+            "title": "Records",
+            "type": "integer"
+          },
+          "runs": {
+            "default": 0,
+            "title": "Runs",
+            "type": "integer"
+          },
+          "source": {
+            "description": "The site or register the data came from.",
+            "title": "Source",
+            "type": "string"
+          },
+          "tool_id": {
+            "description": "The tool, as the Tools catalog names it.",
+            "title": "Tool Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "tool_id",
+          "source"
+        ],
+        "title": "MarketplaceSource",
+        "type": "object"
+      },
+      "MarketplaceStatus": {
+        "enum": [
+          "answered",
+          "nothing_found",
+          "running",
+          "no_source"
+        ],
+        "title": "MarketplaceStatus",
+        "type": "string"
+      },
       "MatchAllEntityFilter": {
         "additionalProperties": false,
         "description": "An `EntityFilter` on a field one record holds several entities in (a round's investors),\nwhich can require every included one.",
@@ -9118,6 +9263,12 @@
             "description": "`enrichment` only: the fields asked for each of `rows` records. The quote is then every one of them found, each field at its own price (a phone number costs more than an email).",
             "title": "Fields"
           },
+          "marketplace": {
+            "default": false,
+            "description": "`agent_run` only: the run may use live sources (`marketplace: true` on the run). The quote then adds `marketplace_budget`, and `covered` counts it.",
+            "title": "Marketplace",
+            "type": "boolean"
+          },
           "operation": {
             "$ref": "#/components/schemas/Operation"
           },
@@ -9192,13 +9343,37 @@
                 "type": "null"
               }
             ],
-            "description": "Whether `available` covers this quote; `null` when not known.",
+            "description": "Whether the balance covers this quote, `marketplace_budget` included; `null` when not known.",
             "title": "Covered"
           },
           "credits": {
             "description": "What the call would be charged, in credits.",
             "title": "Credits",
             "type": "number"
+          },
+          "marketplace_budget": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The most the run's live sources may cost on top of `credits`, in credits: held when the run starts, and what they do not use is released when it ends. `null` unless `marketplace` was asked for.",
+            "title": "Marketplace Budget"
+          },
+          "marketplace_budget_usd": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "`marketplace_budget` in US dollars, as an exact decimal string.",
+            "title": "Marketplace Budget Usd"
           },
           "operation": {
             "$ref": "#/components/schemas/Operation"
@@ -10672,7 +10847,8 @@
           "market_report",
           "trend",
           "funding_round",
-          "job_opening"
+          "job_opening",
+          "marketplace"
         ],
         "title": "ResultCategory",
         "type": "string"
@@ -10862,6 +11038,17 @@
               }
             ],
             "title": "Latency Ms"
+          },
+          "marketplace": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MarketplaceAnswer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "For a search the marketplace answered: its source, as served. Read its rows again, free, with `GET /tools/v1/runs/{run_id}`."
           },
           "occurred_at": {
             "format": "date-time",
@@ -11183,6 +11370,12 @@
             "title": "Exclusion",
             "type": "array"
           },
+          "marketplace": {
+            "default": false,
+            "description": "Optional, off unless you turn it on. Lets the run use live public data SproutsData does not hold (app ratings, reviews, company registers, public contracts, share prices) through the Tools marketplace. **Each tool run is charged on top of the run**, at its Tools price for up to 10 records, from a budget locked when it starts: quick $0.18, basic $0.36, standard and auto $0.69, detailed $1.95, maximum $4.74. What is not used is released when it ends, and a run that needs no tool pays for none. A balance that does not cover the run and its budget is refused (402). Each value says where it came from (a row's `sources`), and the run lists what it used (`marketplace`). An API key also needs the `dsp.tools.write` scope.",
+            "title": "Marketplace",
+            "type": "boolean"
+          },
           "query": {
             "description": "The question, in plain words. It is the only field a run needs: the run reads from it whether to find companies or people, the requirements to check on every row and the columns to fill.",
             "maxLength": 4000,
@@ -11283,6 +11476,14 @@
             "title": "Insights",
             "type": "array"
           },
+          "marketplace": {
+            "description": "The live sources the run used, when it was started with `marketplace: true`. They are charged as they run and are not part of `credits_charged`, which is the run's own price.",
+            "items": {
+              "$ref": "#/components/schemas/MarketplaceSource"
+            },
+            "title": "Marketplace",
+            "type": "array"
+          },
           "meta": {
             "$ref": "#/components/schemas/ResponseMeta"
           },
@@ -11351,7 +11552,7 @@
                 "type": "null"
               }
             ],
-            "description": "The answer's extra columns in order, when the run adds any: each is `{name, description, source}`, and its value sits on every row under `name`.",
+            "description": "The answer's extra columns in order, when the run adds any: each is `{name, description, source}`, and its value sits on every row under `name`. One the run's effort did not fill also has `empty_reason`, which says what effort fills it.",
             "title": "Columns"
           },
           "coverage": {
@@ -11400,6 +11601,7 @@
             "type": "null"
           },
           "results": {
+            "description": "The rows. A row holding anything SproutsData does not itself hold lists it in `sources`: each `{column, kind, name, tool_id, url, as_of}`, where `kind` is `marketplace` or `web`, `name` the site, `url` the page when there is one, `as_of` the day it was read, and `column` the value it gave (`null`: the source named the company itself).",
             "items": {
               "additionalProperties": true,
               "type": "object"
@@ -11800,6 +12002,17 @@
             "title": "Has More",
             "type": "boolean"
           },
+          "marketplace": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MarketplaceAnswer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Set when a search with no `category` was answered with live public data. `results` are then the source's records, each under `record`."
+          },
           "meta": {
             "$ref": "#/components/schemas/ResponseMeta"
           },
@@ -12001,7 +12214,7 @@
         "type": "string"
       },
       "SearchSuggestion": {
-        "description": "Advisory, never an error.\n\n- ``kind: \"search\"``: a different ``category`` would probably answer this better.\n- ``kind: \"relax\"``: the search found nothing, and the same search without one of its filters\n  finds something. ``without`` lists those filters, fewest records first (the smallest change\n  to the ask). Only on an empty first page, when no ``search`` suggestion applies;\n  ``category`` is null.",
+        "description": "Advisory, never an error.\n\n- ``kind: \"search\"``: a different ``category`` would probably answer this better.\n- ``kind: \"agent\"``: no single search answers this, whatever the category: it needs several\n  steps or more than one data source, so an agent run (``POST /v1/agents/runs``) fits;\n  ``category`` is null.\n- ``kind: \"relax\"``: the search found nothing, and the same search without one of its filters\n  finds something. ``without`` lists those filters, fewest records first (the smallest change\n  to the ask). Only on an empty first page, when no ``search`` or ``agent`` suggestion applies;\n  ``category`` is null.",
         "properties": {
           "category": {
             "anyOf": [
@@ -12018,6 +12231,7 @@
             "default": "search",
             "enum": [
               "search",
+              "agent",
               "relax"
             ],
             "title": "Kind",
@@ -12550,6 +12764,32 @@
         ],
         "title": "SourceCorpus",
         "type": "string"
+      },
+      "SourceTried": {
+        "properties": {
+          "outcome": {
+            "description": "`answered`, `nothing_found`, `failed`, `refused` or `running`. Only `answered` is charged.",
+            "title": "Outcome",
+            "type": "string"
+          },
+          "source": {
+            "description": "The site or register.",
+            "title": "Source",
+            "type": "string"
+          },
+          "tool_id": {
+            "description": "The tool, as the Tools catalog names it.",
+            "title": "Tool Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "tool_id",
+          "outcome"
+        ],
+        "title": "SourceTried",
+        "type": "object"
       },
       "SparseFilter": {
         "description": "An applied filter with low coverage: few records hold its field.",
@@ -13907,7 +14147,7 @@
         "type": "object"
       },
       "WalletsOut": {
-        "description": "The workspace's three wallets. Search, lookups, enrichment, org charts, relationships and\nagent runs spend free platform credits first, then global; Tools spend free marketplace\ncredits first, then global. Bought credits are global.",
+        "description": "The workspace's three wallets. Search, lookups, org charts, relationships and agent runs\nspend free platform credits first, then global; Tools and enrichment spend free marketplace\ncredits first, then global. Bought credits are global.",
         "properties": {
           "free_marketplace": {
             "$ref": "#/components/schemas/WalletCreditsOut"

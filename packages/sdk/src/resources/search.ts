@@ -14,14 +14,25 @@ export class Search extends Resource {
    * costs only the rows it adds beyond those (often nothing). Calling for page 1 again opens a
    * new session and is charged again; `meta.charged_usd` is what the page cost. A search
    * that may have reached the server without an answer is retried with the `Idempotency-Key` it
-   * was sent with, so the server charges it once.
+   * was sent with, so the server charges it once (a `marketplace` search is thrown instead).
    *
    * `category` defaults to `company`; `auto` lets the question pick it (and takes only `query`,
-   * `mode`, `partial_matches`, `fields`, `limit` and `cursor`). Document categories take their own `filters` and `sort`.
+   * `mode`, `partial_matches`, `marketplace`, `fields`, `limit` and `cursor`). Document categories
+   * take their own `filters` and `sort`.
+   *
+   * `marketplace: true` (with `auto` only, and off unless sent) answers a question none of
+   * SproutsData's own data does (a product's price, reviews, a share price) with live public
+   * data: each row holds its source's `record`, and the answer's `marketplace` names the source.
+   * That answer costs $0.001 for picking the source and the source's Tools price for up to 10
+   * records (`marketplace.charged_usd`, on top of `meta.charged_usd`); a source that finds
+   * nothing is free. The key needs the `dsp.tools.write` scope. A call that may have run is
+   * thrown, never repeated: a repeat could be charged again.
    *
    * @throws {ClientValidationError} The server would refuse these parameters (nothing is sent).
    * @throws {InsufficientFundsError} Not enough balance for the call.
    * @throws {CursorExpiredError} The cursor is older than 24 hours.
+   * @throws {PermissionDeniedError} `marketplace` without the `dsp.tools.write` scope.
+   * @throws {FeatureNotAvailableError} `marketplace` where the API does not offer it (501).
    */
   async search(params: SearchParams, options?: RequestOptions): Promise<W.SearchEnvelope> {
     return this.json('search', { body: searchBody(params) }, options);

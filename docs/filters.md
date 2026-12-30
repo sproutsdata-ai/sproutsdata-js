@@ -57,7 +57,7 @@ employment_history, and more) is built from a few value shapes:
 |---|---|---|
 | `TermsFilter` | `include`, `exclude`, `include_groups`, `match_all` | industry, technology, seniority, governance_level, employment_type, has_direct_access_to_c_suite, ... |
 | `RangeFilter` | `gte`, `lte` (inclusive; at least one, low before high) | employee_count, revenue, tenure, ... |
-| `DateBound` | `gte` / `lte`, or a `preset` such as `'last_90_days'` (not both) | last_funding_date, hiring_recency, last_job_changed |
+| `DateBound` | `gte` / `lte`, or a `preset` such as `'last_90_days'` (not both) | last_funding_date, hiring_recency, last_job_changed, current_role_started |
 | `EntityFilter` | `include` / `exclude` of `{ value, by? }` | company, investors, owned_by_organization |
 | `TextFilter` | `include`, `exclude`, `exact` | title, hiring_role, person |
 | `GeoFilter` | `places` of `{ value, level, scope?, negate?, group? }`; `level` is `country`, `state`, `city` or `region` | geo |

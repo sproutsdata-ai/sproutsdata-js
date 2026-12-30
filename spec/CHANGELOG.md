@@ -10,6 +10,36 @@ in `tools/` and the behavioural cases in `conformance/`.
 
 ---
 
+## 2026-12-30 — Live public data, `current_role_started`, several run statuses
+
+- **openapi.json**: `marketplace` (off by default) on a search with no category
+  (`AutoSearchRequest`), an agent run (`RunRequest`) and an agent run's quote (`QuoteIn`).
+  Answers gain `SearchEnvelope.marketplace` and `RunDetail.marketplace`
+  (`MarketplaceAnswer`), `RunResult.marketplace` (`MarketplaceSource`), and
+  `QuoteOut.marketplace_budget` and `marketplace_budget_usd`. `ResultCategory` gains
+  `marketplace`, whose rows hold their source's own `record` (so it has no shape in
+  `records.schema.json`), and `DegradationReason` gains `still_running`.
+- **openapi.json**: the company and person filter `current_role_started` (a bare
+  `DateBound`); `SearchSuggestion.kind` gains `agent`; an agent run's rows say where a value
+  SproutsData does not hold came from (`sources`).
+- **tools-api.json**: a failed run's `error.reason` (`ToolFailureReason`); a price's `label`;
+  `max_usd` on every quote; the run list's `status` takes several, separated by commas;
+  `GET /tools/v1/usage` is retired.
+- **error-codes.json** (version 12): `credits.free_paused` and `tools.usage_retired`.
+- **retry-policy.json** (version 8): `credits.free_paused` is never retried. A search sent
+  with `marketplace: true` is decided as `billed`: its live source is charged by its own run,
+  which the `Idempotency-Key` does not name. **routes.json** (version 8) says so too.
+- **conformance:** `free_paused_is_never_retried`.
+
+---
+
+## 2026-12-30 — An unknown value never loses an answer
+
+- **conformance:** `unknown_enum_member_does_not_break_parsing` also sends a degradation
+  `impact` and a `suggestion.kind` no version has heard of. Both must pass through as strings.
+
+---
+
 ## 2026-12-29 — Enrichment spends the free marketplace balance
 
 - **Behaviour, no file changed:** enrichment (lookups and jobs) spends the free marketplace

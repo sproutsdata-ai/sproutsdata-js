@@ -1,6 +1,6 @@
 {
   "name": "unknown_enum_member_does_not_break_parsing",
-  "description": "A category or degradation reason this version has never heard of must pass through as a string, not raise.",
+  "description": "A category, a degradation reason or impact, or a suggestion kind this version has never heard of must pass through as a string, not raise: the answer has been charged for.",
   "responses": [
     {
       "status": 200,
@@ -18,12 +18,16 @@
         "has_more": false,
         "next_cursor": null,
         "resolved_search": null,
+        "suggestion": {
+          "kind": "a_kind_invented_later",
+          "message": "…"
+        },
         "attribution": [],
         "degradation": [
           {
             "reason": "a_reason_invented_later",
             "detail": "…",
-            "impact": "recall"
+            "impact": "an_impact_invented_later"
           }
         ],
         "meta": {
@@ -44,7 +48,9 @@
     }
   },
   "off_spec": [
+    "$.degradation[0].impact",
     "$.degradation[0].reason",
-    "$.results[0].category"
+    "$.results[0].category",
+    "$.suggestion"
   ]
 }

@@ -275,6 +275,17 @@ export interface AutoSearchRequest {
    */
   readonly fields?: readonly string[] | null;
   readonly limit?: number;
+  /**
+   * Off unless you send `true`. When none of SproutsData's own data answers the
+   * question (a product's price, reviews, a share price, a public register),
+   * answer it with live public data from the Tools marketplace: `results` hold
+   * the records and `marketplace` names the source. **Charged only then**:
+   * $0.001 for picking the source and its Tools price for up to 10 records; a
+   * source that fails or finds nothing is free, and another is tried. A
+   * question our data answers is an ordinary search. An API key also needs the
+   * `dsp.tools.write` scope: without it `true` is refused.
+   */
+  readonly marketplace?: boolean;
   readonly mode?: SearchModeInput;
   /**
    * When the question is answered with companies or people: also return the
@@ -868,6 +879,7 @@ export type DegradationReason =
   | "no_match"
   | "topic_not_required"
   | "sparse_filter"
+  | "still_running"
   | "anchor_not_exact"
   | (string & {});
 
@@ -937,6 +949,7 @@ export interface DiscoverFilters {
   readonly certifications?: TermsFilter | null;
   readonly company?: EntityFilter | null;
   readonly company_keyword?: TermsFilter | null;
+  readonly current_role_started?: DateBound | null;
   readonly degree?: TermsFilter | null;
   readonly department?: TermsFilter | null;
   readonly domain_presence?: TermsFilter | null;
@@ -1722,6 +1735,7 @@ export type FilterName =
   | "tenure"
   | "years_worked"
   | "last_job_changed"
+  | "current_role_started"
   | "linkedin_connections";
 
 export interface FilterValues {
@@ -2455,6 +2469,61 @@ export interface MarketReportSort {
 export type MarketReportSortField =
   | "published_date"
   | "obtained_at";
+
+/**
+ * Where a marketplace answer came from, and what the source was charged.
+ */
+export interface MarketplaceAnswer {
+  /**
+   * What the source's data cost. `meta` has what picking the source cost.
+   */
+  readonly charged_usd: string | null;
+  /**
+   * The tool's run: `GET /tools/v1/runs/{run_id}`.
+   */
+  readonly run_id: string | null;
+  /**
+   * The site or register that answered.
+   */
+  readonly source: string | null;
+  readonly status: MarketplaceStatus;
+  readonly tool_id: string | null;
+  /**
+   * Every source tried, in order.
+   */
+  readonly tried: readonly SourceTried[];
+  /**
+   * The page it was read on, when it has one.
+   */
+  readonly url: string | null;
+}
+
+/**
+ * One live source a run used.
+ */
+export interface MarketplaceSource {
+  /**
+   * What its runs were charged, in dollars.
+   */
+  readonly charged_usd: number;
+  readonly records: number;
+  readonly runs: number;
+  /**
+   * The site or register the data came from.
+   */
+  readonly source: string;
+  /**
+   * The tool, as the Tools catalog names it.
+   */
+  readonly tool_id: string;
+}
+
+export type MarketplaceStatus =
+  | "answered"
+  | "nothing_found"
+  | "running"
+  | "no_source"
+  | (string & {});
 
 /**
  * An `EntityFilter` on a field one record holds several entities in (a round's
@@ -3334,6 +3403,11 @@ export interface QuoteIn {
    * number costs more than an email).
    */
   readonly fields?: readonly ("EMAIL" | "PHONE" | "DOMAIN" | "LINKEDIN_URL")[] | null;
+  /**
+   * `agent_run` only: the run may use live sources (`marketplace: true` on the
+   * run). The quote then adds `marketplace_budget`, and `covered` counts it.
+   */
+  readonly marketplace?: boolean;
   readonly operation: OperationInput;
   /**
    * Rows on the page (paged operations, up to 100), records found (`lookup`, up
@@ -3368,13 +3442,24 @@ export interface QuoteOut {
    */
   readonly basis: "page" | "records" | "call" | "run" | "run_up_to" | "values_up_to" | (string & {});
   /**
-   * Whether `available` covers this quote; `null` when not known.
+   * Whether the balance covers this quote, `marketplace_budget` included;
+   * `null` when not known.
    */
   readonly covered: boolean | null;
   /**
    * What the call would be charged, in credits.
    */
   readonly credits: number;
+  /**
+   * The most the run's live sources may cost on top of `credits`, in credits:
+   * held when the run starts, and what they do not use is released when it
+   * ends. `null` unless `marketplace` was asked for.
+   */
+  readonly marketplace_budget: number | null;
+  /**
+   * `marketplace_budget` in US dollars, as an exact decimal string.
+   */
+  readonly marketplace_budget_usd: string | null;
   readonly operation: Operation;
   /**
    * The price list this quote is from.
@@ -3729,6 +3814,7 @@ export type ResultCategory =
   | "trend"
   | "funding_round"
   | "job_opening"
+  | "marketplace"
   | (string & {});
 
 /**
@@ -3743,7 +3829,8 @@ export type ResultCategoryInput =
   | "market_report"
   | "trend"
   | "funding_round"
-  | "job_opening";
+  | "job_opening"
+  | "marketplace";
 
 /**
  * ``{"min", "max"}`` annual revenue band; either side may be absent.
@@ -3767,6 +3854,11 @@ export interface RunDetail {
   readonly error_reason: string | null;
   readonly id: string;
   readonly latency_ms: number | null;
+  /**
+   * For a search the marketplace answered: its source, as served. Read its rows
+   * again, free, with `GET /tools/v1/runs/{run_id}`.
+   */
+  readonly marketplace: MarketplaceAnswer | null;
   readonly occurred_at: string;
   readonly query: string | null;
   readonly request: Readonly<Record<string, unknown>> | null;
@@ -3872,6 +3964,19 @@ export interface RunRequest {
    */
   readonly exclusion?: readonly string[];
   /**
+   * Optional, off unless you turn it on. Lets the run use live public data
+   * SproutsData does not hold (app ratings, reviews, company registers, public
+   * contracts, share prices) through the Tools marketplace. **Each tool run is
+   * charged on top of the run**, at its Tools price for up to 10 records, from
+   * a budget locked when it starts: quick $0.18, basic $0.36, standard and auto
+   * $0.69, detailed $1.95, maximum $4.74. What is not used is released when it
+   * ends, and a run that needs no tool pays for none. A balance that does not
+   * cover the run and its budget is refused (402). Each value says where it
+   * came from (a row's `sources`), and the run lists what it used
+   * (`marketplace`). An API key also needs the `dsp.tools.write` scope.
+   */
+  readonly marketplace?: boolean;
+  /**
    * The question, in plain words. It is the only field a run needs: the run
    * reads from it whether to find companies or people, the requirements to
    * check on every row and the columns to fill.
@@ -3910,6 +4015,12 @@ export interface RunResult {
    * and trends. Never a matching row.
    */
   readonly insights: readonly Readonly<Record<string, unknown>>[];
+  /**
+   * The live sources the run used, when it was started with `marketplace:
+   * true`. They are charged as they run and are not part of `credits_charged`,
+   * which is the run's own price.
+   */
+  readonly marketplace: readonly MarketplaceSource[];
   readonly meta: ResponseMeta;
   /**
    * How far the run has got: its stage, the percent done, the seconds left and
@@ -3933,7 +4044,9 @@ export interface RunResultsEnvelope {
   readonly attribution: readonly unknown[];
   /**
    * The answer's extra columns in order, when the run adds any: each is `{name,
-   * description, source}`, and its value sits on every row under `name`.
+   * description, source}`, and its value sits on every row under `name`. One
+   * the run's effort did not fill also has `empty_reason`, which says what
+   * effort fills it.
    */
   readonly columns: readonly Readonly<Record<string, unknown>>[] | null;
   readonly coverage: SearchCoverage | null;
@@ -3958,6 +4071,13 @@ export interface RunResultsEnvelope {
    */
   readonly partial: boolean;
   readonly resolved_search: null;
+  /**
+   * The rows. A row holding anything SproutsData does not itself hold lists it
+   * in `sources`: each `{column, kind, name, tool_id, url, as_of}`, where
+   * `kind` is `marketplace` or `web`, `name` the site, `url` the page when
+   * there is one, `as_of` the day it was read, and `column` the value it gave
+   * (`null`: the source named the company itself).
+   */
   readonly results: readonly Readonly<Record<string, unknown>>[];
   readonly suggestion: null;
   /**
@@ -4109,6 +4229,11 @@ export interface SearchEnvelope {
   readonly columns: readonly Readonly<Record<string, unknown>>[] | null;
   readonly degradation: readonly Degradation[];
   readonly has_more: boolean;
+  /**
+   * Set when a search with no `category` was answered with live public data.
+   * `results` are then the source's records, each under `record`.
+   */
+  readonly marketplace: MarketplaceAnswer | null;
   readonly meta: ResponseMeta;
   /**
    * Opaque and signed. `has_more` is true exactly when it is set.
@@ -4217,18 +4342,21 @@ export type SearchModeInput =
 
 /**
  * Advisory, never an error. - ``kind: "search"``: a different ``category``
- * would probably answer this better. - ``kind: "relax"``: the search found
- * nothing, and the same search without one of its filters finds something.
- * ``without`` lists those filters, fewest records first (the smallest change to
- * the ask). Only on an empty first page, when no ``search`` suggestion applies;
- * ``category`` is null.
+ * would probably answer this better. - ``kind: "agent"``: no single search
+ * answers this, whatever the category: it needs several steps or more than one
+ * data source, so an agent run (``POST /v1/agents/runs``) fits; ``category`` is
+ * null. - ``kind: "relax"``: the search found nothing, and the same search
+ * without one of its filters finds something. ``without`` lists those filters,
+ * fewest records first (the smallest change to the ask). Only on an empty first
+ * page, when no ``search`` or ``agent`` suggestion applies; ``category`` is
+ * null.
  */
 export interface SearchSuggestion {
   /**
    * The category to search instead. Set iff `kind` is `search`.
    */
   readonly category: ResultCategory | null;
-  readonly kind: "search" | "relax" | (string & {});
+  readonly kind: "search" | "agent" | "relax" | (string & {});
   readonly message: string;
   /**
    * Set iff `kind` is `relax`: the filters to leave out, fewest records first.
@@ -4392,6 +4520,22 @@ export type SourceCorpus =
   | "job_openings"
   | (string & {});
 
+export interface SourceTried {
+  /**
+   * `answered`, `nothing_found`, `failed`, `refused` or `running`. Only
+   * `answered` is charged.
+   */
+  readonly outcome: string;
+  /**
+   * The site or register.
+   */
+  readonly source: string;
+  /**
+   * The tool, as the Tools catalog names it.
+   */
+  readonly tool_id: string;
+}
+
 /**
  * An applied filter with low coverage: few records hold its field.
  */
@@ -4544,6 +4688,20 @@ export interface ToolDetail {
   readonly units: ToolUnits;
 }
 
+/**
+ * Why a `failed` run failed, for the person who started it. Branch on it; the
+ * run's error says the same in words. Reasons may be added.
+ */
+export type ToolFailureReason =
+  | "source_blocked"
+  | "page_not_found"
+  | "source_changed"
+  | "timed_out"
+  | "input_not_supported"
+  | "tool_unavailable"
+  | "source_error"
+  | (string & {});
+
 export interface ToolGroupDetail {
   readonly category: string;
   readonly logo: string | null;
@@ -4604,6 +4762,13 @@ export interface ToolPrice {
   readonly basis: string;
   readonly charged: boolean;
   readonly credits: number;
+  /**
+   * The price in words: `$0.03 per 10 records`. `from $0.03 per 10 records`:
+   * the tool has several prices and `usd` is the lowest, so a run may be
+   * charged more, never past its quote's `max_usd`. Absent on a tool with no
+   * price.
+   */
+  readonly label: string;
   readonly max_credits: number;
   /**
    * `max_credits` in US dollars, as an exact decimal string (`"0.00595"`).
@@ -4673,6 +4838,7 @@ export interface ToolRunCost {
 export interface ToolRunError {
   readonly code: string;
   readonly message: string;
+  readonly reason: ToolFailureReason | null;
 }
 
 export interface ToolRunEvent {
@@ -4758,14 +4924,16 @@ export interface ToolUnits {
 }
 
 /**
- * Deprecated: runs and credit figures per tool and UTC day from the Tools
- * service's own records, not what was charged. Tools usage is read at
- * `/v1/usage/*` (`action` `dsp.tools.run`).
+ * Retired: answers `410 tools.usage_retired`. What Tools runs were charged is
+ * read with every other call's, at `/v1/usage/*` (`action` `dsp.tools.run`) and
+ * `/v1/credits/transactions`.
  */
 export interface ToolUsage {
+  readonly charged_usd: string;
   readonly credits_charged: number;
   readonly days: readonly ToolUsageDay[];
   readonly price_credits: number;
+  readonly price_usd: string;
   readonly runs: number;
   readonly since: string;
   readonly succeeded: number;
@@ -4773,9 +4941,11 @@ export interface ToolUsage {
 }
 
 export interface ToolUsageDay {
+  readonly charged_usd: string;
   readonly credits_charged: number;
   readonly day: string;
   readonly price_credits: number;
+  readonly price_usd: string;
   readonly runs: number;
   readonly succeeded: number;
   readonly tool: string;
@@ -5207,10 +5377,10 @@ export interface WalletCreditsOut {
 }
 
 /**
- * The workspace's three wallets. Search, lookups, enrichment, org charts,
- * relationships and agent runs spend free platform credits first, then global;
- * Tools spend free marketplace credits first, then global. Bought credits are
- * global.
+ * The workspace's three wallets. Search, lookups, org charts, relationships and
+ * agent runs spend free platform credits first, then global; Tools and
+ * enrichment spend free marketplace credits first, then global. Bought credits
+ * are global.
  */
 export interface WalletsOut {
   readonly free_marketplace: WalletCreditsOut;

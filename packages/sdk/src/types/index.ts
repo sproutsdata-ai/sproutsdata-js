@@ -47,7 +47,7 @@ export type ExportResult = ExportFile | ExportJob;
 /** A company or person search. `category` defaults to `company`. */
 export type EntitySearchParams = Omit<W.EntitySearchRequest, 'category'> & { readonly category?: 'company' | 'person' };
 
-/** A search with the category left to the question: `query` and paging only, `auto` mode. */
+/** A search with the category left to the question: `query` and paging, `auto` mode, and `marketplace` for live public data. */
 export type AutoSearchParams = W.AutoSearchRequest & { readonly category: 'auto' };
 
 /** A document category's search: its own `filters` and `sort`, typed per category. */
@@ -129,7 +129,7 @@ export type ToolListParams = OperationMap['toolsList']['query'];
 /** `tools.runs.start`: the tool's id (`<area>/<name>`), its `input`, and how long the API waits. */
 export type ToolRunStartParams = W.ToolRunRequest;
 
-/** `tools.runs.list`: the runs this key may read, by `tool` and `status`, a page at a time. */
+/** `tools.runs.list`: the runs this key may read, by `tool` and `status` (one, or several separated by commas), a page at a time. */
 export type ToolRunsParams = OperationMap['toolsRuns']['query'];
 
 /** A page of a cursor-paged list. */

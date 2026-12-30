@@ -33,7 +33,8 @@ export class Balance extends Resource {
    * the rows on the page (up to 100), records found for `lookup` (up to 1,000) or the records to
    * enrich (up to 10,000), default 10; `start` the rows of the same search already paid for;
    * `effort` is required for `agent_run` and refused otherwise (`auto` quotes what it holds:
-   * `basis` `run_up_to`); `fields` is for `enrichment` only, the fields asked of each record, each
+   * `basis` `run_up_to`); `marketplace` is for `agent_run` only and adds `marketplace_budget_usd`, the
+   * most the run's live sources may cost on top of `usd` (`covered` counts both); `fields` is for `enrichment` only, the fields asked of each record, each
    * at its own price (a phone number costs more than an email): what a job holds, `basis`
    * `values_up_to`, and only values newly found are charged. `usd` is the price in US dollars, an
    * exact decimal string (a page of search can cost a fraction of a cent: `"0.00595"`); `credits`
@@ -41,7 +42,7 @@ export class Balance extends Resource {
    * and are `null` when there is none.
    *
    * @throws {ClientValidationError} `effort` missing for `agent_run` or given for another
-   *   operation, `fields` given for another operation or repeated, or more rows than a page
+   *   operation, `marketplace` or `fields` given for another operation, `fields` repeated, or more rows than a page
    *   holds, a lookup takes or a job takes. Nothing is sent.
    * @throws {InvalidRequestError} an enrichment quote over the $300 a job may hold.
    */

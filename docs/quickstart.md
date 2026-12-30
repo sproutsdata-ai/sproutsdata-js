@@ -102,13 +102,32 @@ category is a document corpus with its own filter and sort types, and refuses
 company and person filters. See [Filters](filters.md).
 
 To let the question pick the category, pass `category: 'auto'`. Such a search
-takes only `query`, `mode`, `limit` and `cursor`, and runs in `auto` mode, its
-only mode; the SDK refuses anything else locally.
+takes only `query`, `mode`, `partial_matches`, `marketplace`, `fields`, `limit` and
+`cursor`, and runs in `auto` mode, its only mode; the SDK refuses anything else locally.
 
 ```ts
 const page = await client.search({ category: 'auto', query: 'recent funding rounds in the payments space' });
 console.log(page.resolved_search?.category);
 ```
+
+Some questions no category holds: a product's price, its reviews, a share price, a
+public register. Add `marketplace: true` and the search answers those with live public
+data. It is off unless you ask, and needs a key with the `dsp.tools.write` scope:
+
+```ts
+const live = await client.search({ category: 'auto', query: "Notion's rating in the App Store", marketplace: true });
+if (live.marketplace) {
+  console.log(live.marketplace.status, live.marketplace.source, live.marketplace.charged_usd);
+  for (const hit of live.results) console.log(hit['record']); // the source's own fields
+}
+```
+
+`marketplace` is set when no category answered. Its `status` is `answered`,
+`nothing_found`, `no_source`, or `running` when the source needs longer: read its rows
+with `client.tools.runs.wait(live.marketplace.run_id)` rather than searching again. An
+answer costs $0.001 (`meta.charged_usd`) and the source's Tools price for up to 10
+records (`marketplace.charged_usd`); a source that finds nothing is free. A question a
+category does answer is an ordinary search.
 
 ### Query, filters, or both
 
@@ -295,7 +314,7 @@ The answer carries fields that say how far to trust it:
 | `has_more`, `next_cursor` | Whether another page exists, and the cursor to fetch it. See [Pagination](pagination.md). |
 | `degradation` | What the server could not do for this request, each with a `reason`, a `detail` and an `impact` (`recall`, `precision`, `freshness`, `fields`). Empty means checked and nothing degraded. |
 | `resolved_search` | What the server decided the request meant: the filters an `auto` reading inferred (`filters_source`), the sort applied, any conflicts. |
-| `suggestion` | Advisory, or `null`: a different `category` would probably have answered better (`kind: 'search'`; the rows still come from the search you asked for), or, on an empty first page, filters to leave out (`kind: 'relax'`, with `without`). |
+| `suggestion` | Advisory, or `null`: a different `category` would probably have answered better (`kind: 'search'`; the rows still come from the search you asked for), no single search answers it, so an [agent run](runs.md) fits (`kind: 'agent'`), or, on an empty first page, filters to leave out (`kind: 'relax'`, with `without`). |
 | `attribution` | Which corpora the content came from, and how fresh each is. |
 | `meta` | `request_id` (quote it to support), `as_of`, `credential`, `charged_usd` (and the deprecated `credits_charged`), `balance_usd`. |
 
@@ -325,12 +344,15 @@ if (empty.suggestion?.kind === 'relax') {
 ```
 
 `examples/relax-search.ts` runs the search again without the first filter
-listed. Two more reasons qualify an answer that has rows:
+listed. More reasons qualify an answer:
 
 - `sparse_filter`: an applied filter's field is held by few records (under
   5%), so a small `total` may reflect missing data rather than a narrow ask.
   The numbers are in `resolved_search.sparse_filters` (`filter`, `record_type`,
   `populated`, `of`, `share`).
+- `still_running`: a live source is still answering a `marketplace` search. Its rows
+  are at `client.tools.runs.wait(page.marketplace.run_id)`; searching again would run,
+  and charge for, another.
 - `topic_not_required`: none of the records the filters match mention the
   query's topic, so they are ranked by how close they come to it.
 

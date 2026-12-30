@@ -24,8 +24,8 @@ const ENRICHMENT_FIELDS: readonly string[] = [...new Set([...FIELDS.contacts, ..
 
 /**
  * A quote body: `effort` with an agent run and only with one (an earlier tier name sent as its
- * new one), `fields` with enrichment and only with it, and a page's rows, a lookup's records and
- * a job's rows capped as the server caps them. Whether an enrichment quote is over the 30,000
+ * new one), `marketplace` only with one too, `fields` with enrichment and only with it, and a
+ * page's rows, a lookup's records and a job's rows capped as the server caps them. Whether an enrichment quote is over the 30,000
  * amount a job may hold depends on the price list, so the server alone says so.
  */
 export function quoteBody(what: string, params: W.QuoteIn): W.QuoteIn {
@@ -43,11 +43,20 @@ function quoteRules(params: W.QuoteIn): readonly (readonly [boolean, string])[] 
   const named = fields !== undefined;
   return [
     [!(fields ?? []).every((field) => ENRICHMENT_FIELDS.includes(field)), `fields: each is one of ${ENRICHMENT_FIELDS.join(', ')}`],
-    [(params.operation === 'agent_run') !== (params.effort !== undefined && params.effort !== null), '`effort` is required for agent_run, and only for it'],
+    ...agentRunRules(params),
     [PAGED.has(params.operation) && rows > MAX_PAGE, `rows: a page holds at most ${String(MAX_PAGE)} rows (got ${String(rows)})`],
     [named && params.operation !== 'enrichment', '`fields` applies to enrichment only'],
     [named && new Set(fields).size !== fields.length, '`fields` must not repeat'],
     [params.operation === 'lookup' && rows > MAX_LOOKUP, `rows: a lookup takes at most 1,000 records (got ${String(rows)})`],
     [named && rows > MAX_ENRICHMENT_ROWS, `rows: a job takes at most 10,000 rows; split it (got ${String(rows)})`],
+  ];
+}
+
+/** The rules on what only an agent run takes. */
+function agentRunRules({ operation, effort, marketplace }: W.QuoteIn): readonly (readonly [boolean, string])[] {
+  const run = operation === 'agent_run';
+  return [
+    [run !== (effort !== undefined && effort !== null), '`effort` is required for agent_run, and only for it'],
+    [marketplace === true && !run, '`marketplace` applies to agent_run only'],
   ];
 }

@@ -42,6 +42,30 @@ read is not billed; once rows were read while it ran (see
 [The rows](#the-rows)), a cancel is charged its tier, as if the run had
 completed. A failed run is not billed.
 
+**Live public data.** `marketplace: true` lets a run also use data SproutsData does not
+hold: app ratings, reviews, company registers, public contracts, share prices. The key
+needs the `dsp.tools.write` scope too. Each source the run uses is charged on top of the
+run, from a budget held when it starts; what is not used is released. Ask for the price
+first:
+
+```ts
+const quote = await client.balance.quote({ operation: 'agent_run', effort: 'basic', marketplace: true });
+console.log(quote.usd, '+ up to', quote.marketplace_budget_usd, 'covered:', quote.covered);
+
+const live = await client.runs.create({
+  query: 'Meditation apps rated above 4.5 in the App Store',
+  effort: 'basic',
+  marketplace: true,
+});
+const done = await client.runs.wait(live.run_id);
+console.log(done.charged_usd); // the run itself
+for (const used of done.marketplace ?? []) console.log(used.source, used.records, used.charged_usd); // on top of it
+```
+
+A row holding anything SproutsData does not itself hold lists it in `sources`: each entry
+has the `column` it filled, its `kind` (`marketplace` or `web`), the site's `name`, the
+page's `url` when there is one, and `as_of`, the day it was read.
+
 **Every create starts a new run.** The API reads no `Idempotency-Key` on this
 route, so `idempotencyKey` is refused here, and the SDK never repeats a create
 that may have reached the API: a timeout after sending, a 500, or the API's own

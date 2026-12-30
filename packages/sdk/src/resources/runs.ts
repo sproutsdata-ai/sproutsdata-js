@@ -19,13 +19,20 @@ export class Runs extends Resource {
    * before any of its rows were read is not charged; once rows were read while it ran
    * (`results` with `partial` true), a cancel is charged its tier, as if it had completed.
    *
+   * `marketplace: true` lets the run use live public data SproutsData does not hold (app ratings,
+   * reviews, company registers, share prices). Each source it runs is charged on top of the run,
+   * from a budget held when it starts (`balance.quote` says how much); what is not used is
+   * released. The result's `marketplace` lists the sources used, and a row's `sources` says where
+   * each value came from.
+   *
    * Every call starts a new run: the API reads no Idempotency-Key here (`options.idempotencyKey`
    * is refused), so a start is never repeated after it may have reached the API (a timeout, a
    * 500, the API's own 504). The error then says a run may have started: find it with `list`
    * before starting again.
    *
    * @throws {PermissionDeniedError} The key lacks the `dsp.agents.*` scopes (a key made with
-   *   the default scopes has none).
+   *   the default scopes has none), or `dsp.tools.write` for `marketplace`.
+   * @throws {InsufficientFundsError} The balance does not cover the run and its budget.
    */
   async create(params: RunCreateParams, options?: RequestOptions): Promise<W.RunHandle> {
     return this.json('runsCreate', { body: runBody(params) }, options);

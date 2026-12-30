@@ -91,6 +91,7 @@ if (run.covered === false) console.warn(`An agent run at detailed effort costs $
 | `rows` | Rows on the page (up to 100), values found for `lookup` (up to 1,000), or the records to enrich with `enrichment` and `fields` (up to 10,000). Default 10; flat operations and agent runs ignore it. |
 | `start` | Rows of the same search already paid for (the next page's offset): only the rows beyond them are charged. |
 | `effort` | Required for `agent_run`, and refused for any other operation. The earlier tier names are still accepted and sent as the new ones. |
+| `marketplace` | `agent_run` only: quote a run started with `marketplace: true`. The answer adds `marketplace_budget_usd`, held on top of `usd`, and `covered` counts both. |
 | `fields` | `enrichment` only: the fields asked of each record, each at its own price (a phone number costs more than an email). A quote over the $300 a request may hold is refused. |
 
 The answer has `usd`, its `basis` (`page`, `records`, `call`, `run`,

@@ -1,0 +1,41 @@
+{
+  "name": "free_paused_is_never_retried",
+  "description": "Free balance paused for new workspaces answers 429 credits.free_paused. A 429 is otherwise retried, and this one carries a Retry-After, but the pause ends only when the day does, so it is raised at once, with its `extra`.",
+  "request": {
+    "method": "POST",
+    "path": "/v1/search",
+    "body": {
+      "category": "company",
+      "query": "fintech in Berlin"
+    }
+  },
+  "responses": [
+    {
+      "status": 429,
+      "headers": {
+        "X-Request-Id": "req_paused",
+        "Retry-After": "30"
+      },
+      "body": {
+        "type": "https://dashboard.sproutsdata.ai/errors/credits-free-paused",
+        "title": "Free credit is paused",
+        "status": 429,
+        "code": "credits.free_paused",
+        "detail": "Free credit is paused for new accounts today because it is in unusually high demand.",
+        "extra": {
+          "resets_at": "2026-12-31T08:00:00Z"
+        }
+      }
+    }
+  ],
+  "expect": {
+    "attempts": 1,
+    "no_sleep": true,
+    "error": {
+      "concept": "rate_limit",
+      "status": 429,
+      "code": "credits.free_paused",
+      "request_id": "req_paused"
+    }
+  }
+}

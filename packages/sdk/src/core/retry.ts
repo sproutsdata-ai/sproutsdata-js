@@ -52,6 +52,22 @@ export function backoffMs(attempt: number, retryAfter: number | undefined, rando
   return random() * ceiling;
 }
 
+const BILLED_NOTE =
+  'Its work may have run, and this call charges for the records it shows before it unlocks them, so it may ' +
+  'have been charged. It was not repeated, because a repeat could be charged again; check ' +
+  'client.balance.transactions() before trying again.';
+/** What a thrown `billed` call may have done, where it is not charging for the records it shows. */
+const BILLED_NOTES: Readonly<Record<string, string>> = {
+  runsCreate:
+    'Its work may have run, so a run may have started and be holding its tier. It was not repeated, ' +
+    'because every start is a new run; check client.runs.list() for it (and cancel it if you do not want ' +
+    'it) before starting again.',
+  search:
+    'Its work may have run, and the live source a marketplace search runs may have been charged. It was not ' +
+    'repeated, because a repeat could run and charge another; check client.balance.transactions() before ' +
+    'trying again.',
+};
+
 /**
  * What a caller must know about a thrown call whose work may have run: where the matching row
  * says so (`mayHaveRun`: a request that may have reached the API without its answer, a 500, or
@@ -59,7 +75,7 @@ export function backoffMs(attempt: number, retryAfter: number | undefined, rando
  * charge or act twice; a `keyed` call was repeated with its key until its retries ran out, and
  * the same key is what lets a repeat the caller sends be recognised too. `operation` (the
  * operation's SDK name) tells an agent run start, which starts a run rather than charging for
- * records, from the other `billed` operations.
+ * records, and a marketplace search, which runs a live source, from the other `billed` operations.
  */
 export function consequence(
   error: SproutsDataError,
@@ -68,20 +84,7 @@ export function consequence(
   operation?: string,
 ): string | undefined {
   if (outcomeFor(error)?.mayHaveRun !== true) return undefined;
-  if (routeClass === 'billed' && operation === 'runsCreate') {
-    return (
-      'Its work may have run, so a run may have started and be holding its tier. It was not repeated, ' +
-      'because every start is a new run; check client.runs.list() for it (and cancel it if you do not want ' +
-      'it) before starting again.'
-    );
-  }
-  if (routeClass === 'billed') {
-    return (
-      'Its work may have run, and this call charges for the records it shows before it unlocks them, so it may ' +
-      'have been charged. It was not repeated, because a repeat could be charged again; check ' +
-      'client.balance.transactions() before trying again.'
-    );
-  }
+  if (routeClass === 'billed') return BILLED_NOTES[operation ?? ''] ?? BILLED_NOTE;
   if (routeClass === 'once') {
     return (
       'Its work may have run, so what it asked for may already be done. It was not repeated (a second list ' +

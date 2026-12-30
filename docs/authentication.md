@@ -61,7 +61,7 @@ that capability.
 | `dsp.agents.read` or `dsp.agents.write` | `runs.retrieve`, `runs.wait`, `runs.list`, `runs.results`, `runs.events` |
 | `dsp.enrichment.write` | `enrichment.create`, `enrichment.cancel`, `enrichment.lookup` |
 | `dsp.enrichment.read` or `dsp.enrichment.write` | `enrichment.retrieve`, `enrichment.wait`, `enrichment.list`, `enrichment.results` |
-| `dsp.tools.write` | `tools.runs.start`, `tools.runs.cancel` |
+| `dsp.tools.write` | `tools.runs.start`, `tools.runs.cancel`, and `marketplace: true` on `search` and `runs.create` |
 | `dsp.tools.read` or `dsp.tools.write` | `tools.categories`, `tools.groups`, `tools.group`, `tools.list`, `tools.retrieve`, `tools.quote`, `tools.runs.retrieve`, `tools.runs.wait`, `tools.runs.list` |
 | `dsp.lists.read` | `lists.list`, `lists.items`, `lists.iterItems`, `lists.export` |
 | `dsp.lists.write` | `lists.create`, `lists.rename`, `lists.delete`, `lists.addItems`, `lists.removeItems` |

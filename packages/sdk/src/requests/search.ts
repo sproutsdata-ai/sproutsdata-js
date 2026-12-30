@@ -27,7 +27,7 @@ const TYPES: Readonly<Record<string, string>> = {
   funding_round: 'FundingSearchRequest',
   job_opening: 'JobOpeningSearchRequest',
 };
-const AUTO_FIELDS = new Set(['category', 'query', 'mode', 'partial_matches', 'fields', 'limit', 'cursor']);
+const AUTO_FIELDS = new Set(['category', 'query', 'mode', 'partial_matches', 'marketplace', 'fields', 'limit', 'cursor']);
 const DOMAIN_CATEGORIES = new Set(['company', 'person', 'job_opening']);
 // The sort fields that order only one of the two entity categories (API: `SortClause`).
 const COMPANY_ONLY_SORTS = new Set(['domain', 'revenue', 'employee_count', 'employee_range', 'founded_year', 'linkedin_followers', 'total_funding', 'last_funding_amount', 'last_funding_date', 'funding_stage', 'industry', 'primary_industry', 'sub_industry', 'other_industries', 'global_presence']);
@@ -49,7 +49,7 @@ export function searchBody(params: SearchParams): W.SearchBody {
   if (mode === 'deep') refuse(WHAT, NO_DEEP);
   const given = new Set(Object.entries(body).flatMap(([name, value]) => (value === undefined ? [] : [name])));
   if (category === 'auto') checkAutoFields(given, body.mode);
-  else checkDocumentFields(category, given);
+  else checkCategoryFields(category, given);
   checkShape(WHAT, body, type);
   if (typeof body.query === 'string' && isBlank(body.query)) refuse(WHAT, category === 'auto' ? BLANK_AUTO_QUERY : BLANK_QUERY);
   if (body.category === 'company' || body.category === 'person') checkEntitySearch(body);
@@ -86,11 +86,19 @@ function anchor(value: AnchorParam): W.Anchor {
 function checkAutoFields(given: ReadonlySet<string>, mode: string | undefined): void {
   const extra = [...given].filter((name) => !AUTO_FIELDS.has(name)).sort();
   if (extra.length > 0) {
-    refuse(WHAT, `category 'auto' takes only query, mode, partial_matches, fields, limit and cursor (got ${extra.join(', ')}): the API picks the category from the question, and filters, sort and domains belong to one category; name it to send them`);
+    refuse(WHAT, `category 'auto' takes only query, mode, partial_matches, marketplace, fields, limit and cursor (got ${extra.join(', ')}): the API picks the category from the question, and filters, sort and domains belong to one category; name it to send them`);
   }
   if (mode !== undefined && mode !== 'auto') {
     refuse(WHAT, 'a search with no category is read by the API, so it runs in `auto` mode only; send a `category` to search in `fast` mode'); // API: AutoSearchRequest.mode
   }
+}
+
+function checkCategoryFields(category: string, given: ReadonlySet<string>): void {
+  if (given.has('marketplace')) {
+    // API: only AutoSearchRequest has `marketplace`.
+    refuse(WHAT, `\`marketplace\` answers a question no category holds: send it with category 'auto' (got ${JSON.stringify(category)})`);
+  }
+  checkDocumentFields(category, given);
 }
 
 function checkDocumentFields(category: string, given: ReadonlySet<string>): void {

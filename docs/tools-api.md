@@ -39,7 +39,9 @@ instead: the quote's `max_usd` is what that run holds, and the most it can be ch
 A tool with `runnable: false` cannot run, and `not_runnable_reason` says why:
 `not_priced` (a start answers 503 `tools.not_priced`) or `unavailable` (retired,
 paused or switched off). `price.source` is `admin` (a price set for the tool) or
-`catalog` (the Tools service's own).
+`catalog` (the Tools service's own). `price.label` is the price in words, `$0.03 per 10
+records`; a tool with several prices says `from $0.03 per 10 records`: `usd` is then the
+lowest, and a run may be charged more, never past its quote's `max_usd`.
 
 ## Find a tool, quote it, run it
 
@@ -67,8 +69,10 @@ is the run as last read; the run goes on server-side either way.
 
 A run ends `succeeded`, `no_match` (nothing found), `rejected` (the input was refused),
 `failed`, `cancelled`, `expired` (past its `deadline_at`) or `unresolved` (its outcome is
-being reviewed). One that did not succeed is returned, not thrown: `run.error` says why, and
-it is not charged. **Only a `succeeded` run is charged**, for the records it returned: the
+being reviewed). One that did not succeed is returned, not thrown: `run.error` says why (a
+failed run's `reason` is one of `source_blocked`, `page_not_found`, `source_changed`,
+`timed_out`, `input_not_supported`, `tool_unavailable` or `source_error`; reasons may be
+added), and it is not charged. **Only a `succeeded` run is charged**, for the records it returned: the
 first read that sees a run ended settles it, and `cost.charged_usd` (`"0.00"` until then) says
 what it cost. The `output` is the tool's own shape, described by its `output_schema`.
 
@@ -96,6 +100,8 @@ another tool, or from another key, `tools.idempotency_key_reused`.
 for await (const past of client.tools.runs.iterList({ tool: 'amazon/product', maxResults: 50 })) {
   console.log(past.run_id, past.status, past.cost.charged_usd);
 }
+const going = await client.tools.runs.list({ status: 'queued,running' }); // several, separated by commas
+console.log(going.items.length);
 
 const pending = await client.tools.runs.start({
   tool: 'linkedin/job-find-by-keyword',

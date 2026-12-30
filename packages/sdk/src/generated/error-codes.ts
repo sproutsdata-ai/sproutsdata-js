@@ -14,6 +14,7 @@ export type ErrorCode =
   | "auth.workspace_required"
   | "company.not_found"
   | "credits.free_daily_cap"
+  | "credits.free_paused"
   | "credits.idempotency_key_reused"
   | "credits.insufficient"
   | "credits.no_card_on_file"
@@ -71,6 +72,7 @@ export type ErrorCode =
   | "tools.tool_disabled"
   | "tools.tool_not_found"
   | "tools.units_mismatch"
+  | "tools.usage_retired"
   | "upstream.timeout"
   | "upstream.unavailable";
 
@@ -178,6 +180,13 @@ export const ERROR_CODES: Readonly<Record<ErrorCode, CodeInfo>> = {
    * limit.
    */
   "credits.free_daily_cap": { status: 429, concept: "rate_limit" },
+  /**
+   * Free balance is paused for the day for new workspaces that have never added
+   * funds. Nothing was charged and the answer is withheld. `extra` carries
+   * `resets_at`, when it works again; its Retry-After says the same. Adding
+   * funds lifts it at once.
+   */
+  "credits.free_paused": { status: 429, concept: "rate_limit" },
   /**
    * This Idempotency-Key already started another top-up. Top-ups are
    * dashboard-only; an API key never gets this far.
@@ -492,6 +501,11 @@ export const ERROR_CODES: Readonly<Record<ErrorCode, CodeInfo>> = {
    * cancelled and nothing was charged. Never retried.
    */
   "tools.units_mismatch": { status: 503, concept: "service_unavailable" },
+  /**
+   * `GET /tools/v1/usage` is gone. A Tools run's charge is in the workspace's
+   * history and ledger with every other call's. No SDK method calls it.
+   */
+  "tools.usage_retired": { status: 410, concept: "feature_not_available" },
   /**
    * The work did not finish within the request's time budget. It may have run
    * part of the way: a keyed call is retried with its key, which the server

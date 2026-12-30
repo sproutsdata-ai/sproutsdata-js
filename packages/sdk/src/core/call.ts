@@ -39,9 +39,14 @@ export interface Typed<K extends OperationName> {
   readonly meta: AnswerMeta;
 }
 
-/** Operation `K` as the transport takes it. */
-export function operation(name: OperationName): Operation {
-  return { ...OPERATIONS[name], name };
+/**
+ * Operation `K` as the transport takes it, as this body may be repeated. The API charges a search
+ * once per `Idempotency-Key`, except the live source a `marketplace` search runs: a repeat runs,
+ * and charges for, another. So one that may have run is thrown (`billed`), never repeated.
+ */
+export function operation(name: OperationName, body?: unknown): Operation {
+  const liveSource = name === 'search' && isRecord(body) && body['marketplace'] === true;
+  return { ...OPERATIONS[name], name, ...(liveSource ? { routeClass: 'billed' } : {}) };
 }
 
 /** Call an operation that answers with JSON, and get its typed body. */
@@ -51,7 +56,7 @@ export async function callJson<K extends OperationName>(
   input: Input<K> = {},
   options?: RequestOptions,
 ): Promise<Typed<K>> {
-  const answer = await transport.send(operation(name), input, options);
+  const answer = await transport.send(operation(name, input.body), input, options);
   if (answer.kind !== 'json' || !isRecord(answer.json)) {
     throw new APIResponseValidationError(`${name} answered without the JSON object it answers with.`, {
       status: answer.meta.status,

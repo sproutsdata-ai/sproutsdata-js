@@ -6,7 +6,7 @@
 
 import { describe, expect, it } from 'vitest';
 
-import { FeatureNotAvailableError, PermissionDeniedError } from '../../src/core/errors.js';
+import { PermissionDeniedError } from '../../src/core/errors.js';
 import type { SproutsData } from '../../src/index.js';
 import { arm, client, setting, STACK } from './stack.js';
 
@@ -14,7 +14,7 @@ const PRICE = 3;
 const PRODUCT = { tool: 'amazon/product', input: { asin: 'B0CP9YB3Q4' } };
 const JOBS = { tool: 'linkedin/job-find-by-keyword', input: { keyword: 'product manager', location: 'Paris', country: 'FR', time_range: 'month', limit: 3 } };
 const NO_MATCH = { tool: 'amazon/product', input: { asin: 'B000000000' } };
-const UNPRICED = { tool: 'linkedin/company', input: { url: 'https://www.linkedin.com/company/sprouts-ai' } };
+const DEFAULT_PRICED = { tool: 'linkedin/company', input: { url: 'https://www.linkedin.com/company/sprouts-ai' } };
 
 const available = async (sdk: SproutsData): Promise<number> => (await sdk.balance.retrieve()).available;
 const key = (name: string): string => `e2e-js-${name}-${Math.random().toString(16).slice(2, 10)}`;
@@ -25,12 +25,12 @@ describe.skipIf(STACK === undefined)('the Tools API on the stack', () => {
     const categories = await sdk.tools.categories();
     const found = await sdk.tools.list({ q: 'amazon product', limit: 3 });
     const priced = await sdk.tools.retrieve(PRODUCT.tool);
-    const unpriced = await sdk.tools.retrieve(UNPRICED.tool);
+    const byDefault = await sdk.tools.retrieve(DEFAULT_PRICED.tool);
     const quote = await sdk.tools.quote(JOBS.tool, JOBS.input);
     expect(categories.items.length).toBeGreaterThan(0);
     expect(found.items.length).toBeGreaterThan(0);
     expect([priced.price.basis, priced.price.credits, priced.available]).toEqual(['per_call', 3, true]);
-    expect(unpriced.available).toBe(false);
+    expect([byDefault.price.source, byDefault.available]).toEqual(['catalog', true]);
     expect([quote.max_credits, quote.price.basis, quote.available]).toEqual([3, 'per_10_records', true]);
   });
 
@@ -97,11 +97,8 @@ describe.skipIf(STACK === undefined)('the Tools API on the stack', () => {
     expect(walked).toHaveLength(2);
   });
 
-  it('an unpriced tool and a key without the scope are refused', async () => {
-    const unpriced = await client().tools.runs.start(UNPRICED).catch((err: unknown) => err);
+  it('a key without the scope is refused', async () => {
     const searchOnly = client({ key: setting('SPROUTSDATA_E2E_SEARCH_ONLY_KEY') });
-    expect(unpriced).toBeInstanceOf(FeatureNotAvailableError);
-    expect((unpriced as FeatureNotAvailableError).code).toBe('tools.not_priced');
     await expect(searchOnly.tools.runs.start(PRODUCT)).rejects.toBeInstanceOf(PermissionDeniedError);
   });
 });
